@@ -16,6 +16,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { publishedGuides, getGuide, type Guide } from '../../lib/content';
 import { href } from '../../lib/links';
 import { ROUTES, route } from '../../data/site';
+import { webPage } from '../../lib/schema';
 
 interface Group {
   id: string;
@@ -97,6 +98,16 @@ const showJump = groups.length > 2;
   description="Plain guides to home watch for Texas owners: what it is, what it costs, vacant home insurance and how to judge a provider. Read a guide or book a free consult."
   breadcrumbs={[{ label: 'Learn' }]}
   breadcrumbTone="green"
+  jsonLd={[
+    webPage({
+      type: 'CollectionPage',
+      name: 'Home watch guides for owners of empty homes',
+      description:
+        'Plain guides to home watch for Texas owners: what it is, what it costs, vacant home insurance and how to judge a provider.',
+      path: ROUTES.learn,
+      items: publishedGuides.map((g) => ({ name: g.data.h1, path: route.guide(g.data.slug) })),
+    }),
+  ]}
 >
   <Hero
     title="Home watch guides for owners of empty homes"

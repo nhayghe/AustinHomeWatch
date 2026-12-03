@@ -5,7 +5,7 @@
  * self-hosted fontsource files, so the image never depends on system fonts.
  * No network access.
  */
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -115,3 +115,22 @@ const out = join(root, 'public', 'og-default.png');
 const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 writeFileSync(out, png);
 console.log(`og-default.png written (${Math.round(png.length / 1024)} KB)`);
+
+// Square brand mark from the favicon artwork, on the stock ground so it reads
+// on any background: logo.png (512, schema.org `logo`) and the 180px
+// apple-touch-icon.
+const favicon = readFileSync(join(root, 'public', 'favicon.svg'), 'utf8');
+const inner = favicon.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
+const square = (size) =>
+  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32"><rect width="32" height="32" fill="${C.stock}"/><g transform="translate(3.2 3.2) scale(0.8)">${inner}</g></svg>`;
+for (const [file, size] of [
+  ['logo.png', 512],
+  ['apple-touch-icon.png', 180],
+]) {
+  const buf = await sharp(Buffer.from(square(size)), { density: 72 * (size / 32) })
+    .resize(size, size)
+    .png({ compressionLevel: 9 })
+    .toBuffer();
+  writeFileSync(join(root, 'public', file), buf);
+  console.log(`${file} written (${Math.round(buf.length / 1024)} KB)`);
+}

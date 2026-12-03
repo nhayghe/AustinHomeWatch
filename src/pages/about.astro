@@ -16,6 +16,7 @@ import CityTags from '../components/CityTags.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { checklistItemCount } from '../data/checklist';
 import { ROUTES, SITE } from '../data/site';
+import { webPage } from '../lib/schema';
 import { href } from '../lib/links';
 
 const title = 'About Austin Managed: Home Watch Run Like a System';
@@ -51,7 +52,12 @@ const areasLink = href(ROUTES.serviceAreas);
 const faqLink = href(ROUTES.faq);
 ---
 
-<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'About' }]}>
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'About' }]}
+  jsonLd={[webPage({ type: 'AboutPage', name: title, description, path: ROUTES.about })]}
+>
   <Hero
     title="About Austin Managed Home Watch"
     lede="Home watch is a scheduled visual inspection of your unoccupied home. We run it the way good IT teams run systems nobody is looking at: the same checklist every time, a written record of every check, and a clear plan when something is off."

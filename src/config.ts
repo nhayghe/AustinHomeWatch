@@ -40,6 +40,13 @@ export const config = {
   bookingEmbedUrl: read('PUBLIC_BOOKING_EMBED_URL'),
   responseCommitment: read('RESPONSE_COMMITMENT'),
   gbpReviewUrl: read('GBP_REVIEW_URL'),
+  /**
+   * Public profile URLs for schema `sameAs` (Google Business Profile, Facebook,
+   * LinkedIn and so on). Comma or space separated; only https URLs are kept.
+   */
+  sameAs: read('BUSINESS_SAME_AS')
+    .split(/[\s,]+/)
+    .filter((u) => /^https:\/\/\S+$/.test(u)),
 } as const;
 
 export const hasPhone = config.phoneHref !== '';

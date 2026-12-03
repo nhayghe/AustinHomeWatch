@@ -12,6 +12,7 @@ import CoverageNote from '../components/CoverageNote.astro';
 import ConsultForm from '../components/forms/ConsultForm.astro';
 import { config } from '../config';
 import { HOME_WATCH_DEFINITION, NAP, ROUTES } from '../data/site';
+import { webPage } from '../lib/schema';
 import { href } from '../lib/links';
 
 const title = 'Contact Austin Managed Home Watch | Austin and Lake Travis';
@@ -23,7 +24,13 @@ const areas = href(ROUTES.serviceAreas);
 const pricing = href(ROUTES.pricing);
 ---
 
-<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'Contact' }]} breadcrumbTone="stock">
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Contact' }]}
+  breadcrumbTone="stock"
+  jsonLd={[webPage({ type: 'ContactPage', name: title, description, path: ROUTES.contact })]}
+>
   <section class="contact tone-stock" aria-labelledby="page-title">
     <div class="wrap contact__inner">
       <div class="contact__intro">

@@ -17,6 +17,8 @@ export const SITE = {
   /** Byline used on guides. */
   byline: 'Nick Hayghe, founder',
   defaultOgImage: '/og-default.png',
+  /** Square 512px brand mark for schema `logo` (scripts/build-og.mjs). */
+  logo: '/logo.png',
   defaultDescription:
     'Austin Managed Home Watch checks your empty Austin-area home on a set schedule and sends a timestamped, GPS-verified photo report. Book a free consult.',
 } as const;

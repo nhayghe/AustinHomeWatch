@@ -1,7 +1,7 @@
 /**
  * A deliberately small markdown renderer for frontmatter strings (location
  * blocks, FAQ answers, summaries). Supports: paragraphs (blank line), "- "
- * bullet lists, **bold**, *italic*, [label](/internal/path/) and
+ * bullet lists, "1. " numbered lists, **bold**, *italic*, [label](/internal/path/) and
  * [label](https://external). Internal links go through href(): a link to a
  * page that does not exist yet renders as its plain label.
  *
@@ -12,6 +12,9 @@ import { href } from './links';
 
 const escapeHtml = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+/** "1. " at the start of a line: a numbered list item. */
+const ORDERED = /^\d+\. /;
 
 const LINK = /\[([^\]]+)\]\(([^)\s]+)\)/g;
 
@@ -39,6 +42,9 @@ export function renderBlocks(md: string): string {
       if (lines.length && lines.every((l) => /^[-*] /.test(l))) {
         return `<ul>${lines.map((l) => `<li>${renderInline(l.slice(2))}</li>`).join('')}</ul>`;
       }
+      if (lines.length && lines.every((l) => ORDERED.test(l))) {
+        return `<ol>${lines.map((l) => `<li>${renderInline(l.replace(ORDERED, ''))}</li>`).join('')}</ol>`;
+      }
       return `<p>${renderInline(lines.join(' '))}</p>`;
     })
     .join('\n');
@@ -49,7 +55,16 @@ export function toPlainText(md: string): string {
     .replace(LINK, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\w)/g, '$1$2')
-    .replace(/^[-*] /gm, '')
+    .trim()
+    .split(/\n\s*\n/)
+    .map((block) => {
+      // Mirror renderBlocks: list markers vanish only when the whole block is a list.
+      const lines = block.split('\n').map((l) => l.trim()).filter(Boolean);
+      if (lines.every((l) => /^[-*] /.test(l))) return lines.map((l) => l.slice(2)).join(' ');
+      if (lines.every((l) => ORDERED.test(l))) return lines.map((l) => l.replace(ORDERED, '')).join(' ');
+      return lines.join(' ');
+    })
+    .join(' ')
     .replace(/\s+/g, ' ')
     .trim();
 }

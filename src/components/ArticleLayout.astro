@@ -54,6 +54,11 @@ const checklistEnd = d.primaryCta === 'checklist' && href(ROUTES.checklist);
   breadcrumbs={[{ label: 'Learn', href: ROUTES.learn }, { label: d.h1 }]}
   jsonLd={[article({ headline: d.h1, description: d.description, path, datePublished: d.publishDate, dateModified: d.updatedDate })]}
 >
+  <Fragment slot="head">
+    <meta property="article:published_time" content={iso(d.publishDate)} />
+    <meta property="article:modified_time" content={iso(d.updatedDate ?? d.publishDate)} />
+    <meta property="article:author" content={SITE.founder.name} />
+  </Fragment>
   <article class="guide tone-stock">
     <header class="guide__head wrap-narrow">
       <h1>{d.h1}</h1>

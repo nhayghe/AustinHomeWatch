@@ -83,7 +83,12 @@ const faqs = [
     lede="Home watch is a scheduled visual inspection of your unoccupied home. The home watch report is how you see it happened: timestamped, GPS-verified, photographed, item by item. Here is a full sample, annotated."
   />
 
-  <Section tone="paper" heading="A full sample report, annotated" intro={`${SAMPLE_LABEL} It uses the real checklist, so it reads exactly like yours would.`} id="report">
+  <Section
+    tone="paper"
+    heading="What is in a home watch report?"
+    intro={`Arrival and departure times, a GPS check-in at the house, temperatures, photos of key readings, any flagged item at the top with its next step, and all ${checklistItemCount} checklist items marked clear, flagged, or not at this house. Below is a full sample, annotated. ${SAMPLE_LABEL}`}
+    id="report"
+  >
     <div class="rp-annotated">
       <aside class="rp-notes" aria-labelledby="rp-notes-heading">
         <h3 id="rp-notes-heading">How to read it, top to bottom</h3>
@@ -148,7 +153,12 @@ const faqs = [
     </div>
   </Section>
 
-  <Section tone="stock-deep" heading="What happens when a visit finds a problem?" id="escalation">
+  <Section
+    tone="stock-deep"
+    heading="What happens when a visit finds a problem?"
+    intro="It is flagged at the top of the report with a photo, you are notified, a licensed vendor is coordinated with your approval, and the next visit photographs the fix."
+    id="escalation"
+  >
     <ol class="rp-steps" role="list">
       {
         escalation.map((s, i) => (

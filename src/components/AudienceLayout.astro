@@ -92,7 +92,7 @@ const related = [...guideLinks(d.guides), ...d.related];
 
   {
     cities.length > 0 && (
-      <Section heading={`Where ${d.name.toLowerCase()} use home watch`} id="areas" space="tight">
+      <Section heading="Where owners like you use home watch" id="areas" space="tight">
         <HookRail label="Service areas" gap="tight">
           {cities.map((c) => (
             <Tag as="li" hang size="sm" tone="outline" href={c.href}>

@@ -9,7 +9,9 @@
  *   Service:       name, provider, and areaServed or serviceType
  *   FAQPage:       mainEntity[] of Question { name, acceptedAnswer.text }
  *   BreadcrumbList: itemListElement[] with position 1..n and absolute item URLs
- *   Article:       headline, author, datePublished
+ *   Article:       headline (in visible text), author.name, datePublished,
+ *                  dateModified, image, publisher.logo, mainEntityOfPage
+ *   AboutPage / ContactPage / CollectionPage: name, absolute url, ItemList shape
  *   Offer (anywhere): price, priceCurrency
  */
 import { isRedirectStub, jsonLdBlocks, pages, requireDist, visibleText } from './lib/html.mjs';
@@ -38,6 +40,8 @@ function checkNode(route, node, visible) {
     counts[t] = (counts[t] ?? 0) + 1;
     if (t === 'LocalBusiness' || t.endsWith('Business')) {
       for (const k of ['name', 'url', 'areaServed']) if (!node[k]) fail(route, `${t} missing ${k}`);
+      if (node['@id'] && node.description && !node.logo?.url && !node.logo) fail(route, `${t} (full node) missing logo`);
+      if (node.sameAs && !(Array.isArray(node.sameAs) && node.sameAs.every(isAbs))) fail(route, `${t} sameAs must be absolute https URLs`);
       for (const k of ['address', 'aggregateRating', 'review', 'award', 'hasCredential', 'memberOf'])
         if (node[k]) fail(route, `${t} must not have ${k}`);
     }
@@ -68,7 +72,23 @@ function checkNode(route, node, visible) {
           if (!isAbs(it.item)) fail(route, `BreadcrumbList item URL not absolute: ${it.item}`);
         });
     }
-    if (t === 'Article') for (const k of ['headline', 'author', 'datePublished']) if (!node[k]) fail(route, `Article missing ${k}`);
+    if (t === 'Article') {
+      for (const k of ['headline', 'author', 'datePublished', 'dateModified', 'image', 'publisher', 'mainEntityOfPage'])
+        if (!node[k]) fail(route, `Article missing ${k}`);
+      if (node.headline && String(node.headline).length > 110) fail(route, 'Article headline over 110 characters');
+      if (node.author && !node.author.name) fail(route, 'Article author missing name');
+      if (node.publisher && !node.publisher.logo?.url) fail(route, 'Article publisher missing logo.url');
+      if (node.headline && !visible.includes(norm(node.headline))) fail(route, 'Article headline not in visible text');
+    }
+    if (t === 'WebSite') for (const k of ['name', 'url']) if (!node[k]) fail(route, `WebSite missing ${k}`);
+    if (['AboutPage', 'ContactPage', 'CollectionPage'].includes(t)) {
+      for (const k of ['name', 'url']) if (!node[k]) fail(route, `${t} missing ${k}`);
+      if (!isAbs(node.url)) fail(route, `${t} url not absolute`);
+      const list = node.mainEntity?.itemListElement;
+      if (list) list.forEach((it, i) => {
+        if (it.position !== i + 1 || !it.name || !isAbs(it.url)) fail(route, `${t} ItemList entry ${i + 1} is malformed`);
+      });
+    }
   }
   walkOffers(node, (offer) => {
     if (offer.price === undefined || offer.price === '') fail(route, 'Offer missing price');

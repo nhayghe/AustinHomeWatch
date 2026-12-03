@@ -95,7 +95,7 @@ const faqs = [
     </Tag>
   </Hero>
 
-  <Section heading="Pick how often someone walks the house" intro="Same checklist, same report, same vendor coordination on all three. The only difference is how often the house gets a visit." id="plans">
+  <Section heading="How much does each home watch plan cost?" intro={`$${plans[0].price} a month for one visit, $${plans[1].price} a month for two visits, or $${plans[2].price} a month for weekly visits. Same checklist, same report, same vendor coordination on all three. The only difference is how often the house gets a visit.`} id="plans">
     <PricingTags />
   </Section>
 
@@ -164,7 +164,7 @@ const faqs = [
     </Prose>
   </Section>
 
-  <Section heading="Add-on services" intro={`One-time visits on top of your plan, each ${from}.`} id="add-ons">
+  <Section heading="What do add-on services cost?" intro={`One-time visits on top of your plan, each ${from}.`} id="add-ons">
     <CompareTable caption="Add-on price list" columns={['Add-on', 'What it covers', 'Price']} rows={addOns} class="pr-addons" />
     <p class="pr-more">
       <SafeLink href={ROUTES.addOns}>More about each add-on service</SafeLink>

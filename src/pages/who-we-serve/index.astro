@@ -14,7 +14,8 @@ import AudienceTags from '../../components/AudienceTags.astro';
 import NotWhatWeDo from '../../components/NotWhatWeDo.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { AUDIENCES } from '../../data/audiences';
-import { getAudience } from '../../lib/content';
+import { getAudience, publishedAudiences } from '../../lib/content';
+import { webPage } from '../../lib/schema';
 import { href } from '../../lib/links';
 import { ROUTES, route } from '../../data/site';
 import { renderInline } from '../../lib/markdown';
@@ -102,6 +103,16 @@ const pillar = href(ROUTES.pillar);
   title="Who We Serve: Home Watch for Empty Homes | Austin Managed"
   description="Home watch for second homes, snowbirds, vacant listings, estate homes, relocating owners and long trips around Austin. Find your fit and book a free consult."
   breadcrumbs={[{ label: 'Who We Serve' }]}
+  jsonLd={[
+    webPage({
+      type: 'CollectionPage',
+      name: 'Who uses home watch in Austin?',
+      description:
+        'Home watch for second homes, snowbirds, vacant listings, estate homes, relocating owners and long trips around Austin.',
+      path: ROUTES.whoWeServe,
+      items: publishedAudiences.map((a) => ({ name: a.data.name, path: route.audience(a.data.slug) })),
+    }),
+  ]}
 >
   <Hero
     title="Who uses home watch in Austin?"

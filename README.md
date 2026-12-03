@@ -35,8 +35,17 @@ All read at build time through `src/config.ts`. Empty means the dependent UI ren
 | `PUBLIC_BOOKING_EMBED_URL` | For the /book-a-consult/ embed slot (tool undecided) | Omitted |
 | `RESPONSE_COMMITMENT` | Printed on thank-you pages and form success states | Nothing printed |
 | `GBP_REVIEW_URL` | "Leave a review" link in the reviews empty state | Omitted |
+| `BUSINESS_SAME_AS` | Comma-separated https profile URLs (Google Business Profile, Facebook, LinkedIn) published as schema.org `sameAs` on the home page | No `sameAs` |
 
 Form action order: test mode, then webhook, then `mailto:BUSINESS_EMAIL` (text/plain, no JS enhancement), then none (submit disabled with a plain "not connected" note).
+
+## Crawler files and server config
+
+- `/robots.txt` (`src/pages/robots.txt.ts`): everything allowed, AI crawlers named explicitly, sitemap reference.
+- `/llms.txt` (`src/pages/llms.txt.ts`): generated from the same data as the pages (plans, checklist, published cities, audiences, guides), so it cannot drift from the site. An unpublished city never appears.
+- `/sitemap-index.xml`: published, indexable pages only. `lastmod` is written for Learn guides from `updatedDate` / `publishDate`; bump `updatedDate` when a guide changes materially.
+- `public/logo.png` and `public/apple-touch-icon.png` are generated with the OG image by `scripts/build-og.mjs` (prebuild).
+- `nginx.conf`: gzip, cache headers, security headers, real 404, a 301 for `/pricing/`, `/index.html` to folder redirects and a `www` to apex redirect. TLS and http to https belong to the Dokploy proxy. For the `www` redirect to fire, `www.austinmanaged.com` must also be routed to the container.
 
 ## Forms and webhook payloads
 

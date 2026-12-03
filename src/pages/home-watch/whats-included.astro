@@ -112,7 +112,14 @@ const faqs = [
     </Prose>
   </Section>
 
-  <Section heading="The full home watch checklist" id="full-checklist">
+  <Section
+    heading="What is on the home watch checklist?"
+    intro={`${checklistItemCount} items in ${checklistGroups.length} groups: ${checklistGroups
+      .map((g) => g.title.toLowerCase())
+      .join(', ')
+      .replace(/, ([^,]*)$/, ', and $1')}. Every visit runs the whole list, in the same order.`}
+    id="full-checklist"
+  >
     <ChecklistFull headingLevel={3} />
   </Section>
 
