@@ -127,7 +127,7 @@ const faqs = [
     id="checklist"
     intro={`The same ${checklistItemCount} items across ${checklistGroups.length} groups on every visit, so nothing depends on someone's memory. The ones that matter most in Texas get the closest look.`}
   >
-    <ChecklistSummary />
+    <ChecklistSummary tone="stock" total={false} />
   </Section>
 
   <section class="tone-paper hr" id="report" aria-labelledby="report-heading">
@@ -316,8 +316,12 @@ const faqs = [
     .hh__hook {
       display: none;
     }
+    /* Rest nearly plumb and a little inside the wrap: the tag is tall, so
+       even half a degree swings its foot sideways. The inset keeps the foot
+       and the drop shadow clear of the right edge at 390px. */
     .hh :global(.hh__tag) {
-      --tilt: -0.5deg;
+      --tilt-mobile: -0.3deg;
+      width: calc(100% - 1.25rem);
     }
   }
 

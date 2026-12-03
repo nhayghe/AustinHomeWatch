@@ -54,7 +54,7 @@ const isCompact = variant === 'tag';
     variant === 'phone' && (
       <div class="report__app" aria-hidden="true">
         <span>{SITE.brand}</span>
-        <span class="tnum">{r.sent}</span>
+        <span class="fig">{r.sent}</span>
       </div>
     )
   }
@@ -70,11 +70,20 @@ const isCompact = variant === 'tag';
           </H>
         )
       }
-      <p class="report__sub tnum">
-        {isCompact ? `${r.address}, ${r.city}` : 'Visit report'}
-        <span aria-hidden="true"> &middot; </span>
-        <time datetime={r.dateISO}>{isCompact ? r.dateShort : r.date}</time>
-      </p>
+      {
+        isCompact ? (
+          <p class="report__sub">
+            {r.address}, {r.city}
+            <time class="report__write-on fig" datetime={r.dateISO}>{r.dateShort}</time>
+          </p>
+        ) : (
+          <p class="report__sub tnum">
+            Visit report
+            <span aria-hidden="true"> &middot; </span>
+            <time class="fig" datetime={r.dateISO}>{r.date}</time>
+          </p>
+        )
+      }
     </div>
     <p class="report__stamp">{SAMPLE_LABEL}</p>
   </header>
@@ -129,8 +138,8 @@ const isCompact = variant === 'tag';
       <path d="M24 9 V13 M24 23 V27 M15 18 H19 M29 18 H33" stroke="var(--color-clay-600)" stroke-width="1.5"></path>
     </svg>
     <p>
-      <span class="report__gps-line">GPS check-in at <time class="tnum" datetime={r.arrivedISO}>{r.arrived}</time></span>
-      <span class="report__gps-coords tnum">{r.gps.lat}, {r.gps.lon}</span>
+      <span class="report__gps-line">GPS check-in at <time class="fig" datetime={r.arrivedISO}>{r.arrived}</time></span>
+      <span class="report__gps-coords fig">{r.gps.lat}, {r.gps.lon}</span>
       <span class="report__fine">{r.gps.note}</span>
     </p>
   </div>
@@ -257,7 +266,7 @@ const isCompact = variant === 'tag';
     !isCompact && (
       <footer class="report__foot">
         <p class="tnum">
-          Sent to the owner's phone and email at <time datetime={`${r.dateISO}T10:44`}>{r.sent}</time>.
+          Sent to the owner's phone and email at <time class="fig" datetime={`${r.dateISO}T10:44`}>{r.sent}</time>.
         </p>
         {variant === 'full' && <p class="report__fine">{SAMPLE_LABEL}</p>}
       </footer>
@@ -353,7 +362,27 @@ const isCompact = variant === 'tag';
   }
   .report__meta dd {
     margin: 0.1rem 0 0;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+  /* Figures are tag lettering: Besley, tabular (the .fig utility). */
+  .report__summary strong,
+  .report__action-time,
+  .report__photo-meta,
+  .report__section-count,
+  .report__counts li > span:last-child {
+    font-family: var(--font-display);
+  }
+  .report__write-on {
+    display: block;
+    width: fit-content;
+    min-width: 10rem;
+    margin-top: 0.35rem;
+    padding: 0 0.6rem 0.1rem 0.15rem;
+    border-bottom: 1px solid var(--rule-strong);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: var(--fg);
   }
 
   /* GPS */
@@ -424,10 +453,11 @@ const isCompact = variant === 'tag';
   }
   .report__actions li {
     display: grid;
-    grid-template-columns: 4.75rem 1fr;
+    grid-template-columns: 5.5rem 1fr;
     gap: 0.75rem;
   }
   .report__action-time {
+    white-space: nowrap;
     font-weight: 700;
     color: var(--color-clay-700);
   }
@@ -504,7 +534,6 @@ const isCompact = variant === 'tag';
     font-size: 1.1875rem;
   }
   .report__section-count {
-    font-family: var(--font-sans);
     font-size: var(--text-fine);
     font-weight: 600;
     color: var(--muted);

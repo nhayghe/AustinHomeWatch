@@ -2,7 +2,8 @@
 /**
  * Header: sticky, deep green, with a brass hook rail along its bottom edge.
  * Typeset wordmark (no logo exists). Nav from src/data/nav.ts through the
- * link helper. Phone link only when BUSINESS_PHONE is set. One clay button.
+ * link helper. Phone link only when BUSINESS_PHONE is set. The header CTA is
+ * an outline button: clay is left for the one action in the page itself.
  * Mobile menu is <details>/<summary>: works with JavaScript off.
  *
  * Props
@@ -71,7 +72,7 @@ const isCurrent = (h: string) => (h === '/' ? path === '/' : path === h || path.
       }
       {
         bookHref && (
-          <a class="btn btn-primary header-cta" href={bookHref}>
+          <a class="btn btn-secondary header-cta" href={bookHref}>
             {CTA.primaryShort}
           </a>
         )

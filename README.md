@@ -99,8 +99,9 @@ Collections live in `src/content/{locations,audiences,guides}/`, one `.mdx` file
 
 1. Confirm provider coverage for the city in writing (PLAN 11 item 7).
 2. In its data file set `published: true`.
-3. Rebuild. The city now gets its route, sitemap entry, footer link, map marker, form option, `CityTags` tag and `areaServed` schema entry. No code change.
-4. Run `npm run check:all` and fix any similarity or link failure before deploying.
+3. Rebuild. The city now gets its route, sitemap entry, footer link, map marker, form option, `CityTags` tag and `areaServed` schema entry. No code change. The service-area map keeps its scale: a city south or north of the `MAP_BOUNDS` frame in `src/data/geo.ts` (Wimberley, Kyle, San Marcos, Canyon Lake) makes the map taller, and a city west of it (Fredericksburg) is pinned to the west edge with its label reading "(farther west)". Check the map on `/service-areas/` after flipping; set `mapLabel` in the city's data file if a label lands badly.
+4. Each Tier 3 file lists its two geographically nearest cities in `nearby`, and some of those are other Tier 3 towns. Unpublished neighbors are dropped, so Kyle and San Marcos show no "Near" block until a neighbor of theirs is also live.
+5. Run `npm run check:all` and fix any similarity or link failure before deploying.
 
 ## Checks
 

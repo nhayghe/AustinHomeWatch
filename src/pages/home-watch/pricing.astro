@@ -28,17 +28,11 @@ const title = 'Home Watch Services Cost: Plans and Pricing | Austin Managed';
 const description = `What home watch services cost with Austin Managed: three monthly plans from $${lowestPrice} to $${highestPrice}, a photo report after every visit. Book a free consult.`;
 
 const from = `from $${ADD_ON_FROM}`;
-const yes = 'Included';
-
+// Only what differs between plans goes in the table; what every plan shares
+// is stated once, as the list beside it.
 const planRows = [
   { label: 'Visits', cells: plans.map((p) => p.visits) },
   { label: 'Monthly price', cells: plans.map((p) => `**$${p.price}** a month`) },
-  { label: `Full ${checklistItemCount}-item checklist`, cells: plans.map(() => yes) },
-  { label: 'Photo report after every visit', cells: plans.map(() => yes) },
-  { label: 'GPS and timestamp on every report', cells: plans.map(() => yes) },
-  { label: 'Vendor coordination for repairs', cells: plans.map(() => yes) },
-  { label: 'One monthly bill', cells: plans.map(() => yes) },
-  { label: 'Add-on visits', cells: plans.map(() => `Available, ${from}`) },
 ];
 const popularIndex = plans.findIndex((p) => p.popular);
 
@@ -97,7 +91,7 @@ const faqs = [
           ))
         }
       </ul>
-      <p class="pr-hero-tag__range tnum">{priceRangeLabel}</p>
+      <p class="pr-hero-tag__range fig">{priceRangeLabel}</p>
     </Tag>
   </Hero>
 
@@ -108,7 +102,7 @@ const faqs = [
   <Section tone="paper" heading="What does every plan include?" id="included">
     <div class="pr-included">
       <CompareTable
-        caption="The three plans side by side"
+        caption="Where the three plans differ"
         columns={['', ...plans.map((p) => p.name)]}
         rows={planRows}
         highlight={popularIndex}
@@ -118,11 +112,13 @@ const faqs = [
         <p>
           A plan is more than a visit. You are paying for a system that runs the same way every time, whoever walks the house.
         </p>
+        <p>Every plan includes:</p>
         <ul>
-          <li><strong>One published checklist</strong>, so you know what was looked at.</li>
+          <li><strong>One published checklist</strong> of <span class="fig">{checklistItemCount}</span> items, so you know what was looked at.</li>
           <li><strong>The same photo report</strong> after every visit, timestamped and GPS-verified.</li>
           <li><strong>Vendor coordination</strong> when something needs a licensed repair, with your approval.</li>
           <li><strong>One bill</strong> and one company to deal with.</li>
+          <li><strong>Add-on visits</strong> when you need them, <span class="fig">{from}</span>.</li>
         </ul>
       </Prose>
     </div>
@@ -264,7 +260,16 @@ const faqs = [
   }
   :global(.pr-addons) td:last-child {
     white-space: nowrap;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  /* Prices in the plan table are tag lettering: Besley figures. */
+  :global(.pr-table td strong) {
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums lining-nums;
   }
   @media (min-width: 60rem) {
     .pr-included {

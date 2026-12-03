@@ -101,6 +101,12 @@ const cellHeads = columns.slice(1);
     background: var(--color-stock-50);
     padding-inline: 1rem;
   }
+  /* The cell after the tinted column gets the same inset, so its text never
+     sits flush against the tint. */
+  .ct__hi + th,
+  .ct__hi + td {
+    padding-left: 1rem;
+  }
   :global(.tone-paper) .ct__hi {
     background: var(--color-cabinet-100);
   }
@@ -155,6 +161,9 @@ const cellHeads = columns.slice(1);
       gap: 0.75rem;
       padding: 0.4rem 0;
       border: 0;
+    }
+    .ct__hi + td {
+      padding-left: 0;
     }
     td::before {
       content: attr(data-label);

@@ -4,7 +4,8 @@
  * The Colorado River and Lake Travis are a simple line; each PUBLISHED city
  * is a small tag-shaped marker linking to its page. Coordinates come from
  * each location's data (lat, lon). Labels are placed automatically so they
- * do not collide; override one with `mapLabel` in the location's data.
+ * do not collide; override one with `mapLabel` in the location's data, or
+ * pin it in FIXED below when the automatic estimate lets it touch.
  * Below 40rem the map is replaced by the grouped city tag list.
  *
  * Props
@@ -21,7 +22,7 @@ import CityTags from './CityTags.astro';
 import { publishedLocations } from '../lib/content';
 import { href } from '../lib/links';
 import { route } from '../data/site';
-import { MAP_BOUNDS as B, RIVER, LAKE_TRAVIS_RANGE, WATER_LABELS } from '../data/geo';
+import { MAP_BOUNDS, RIVER, LAKE_TRAVIS_RANGE, WATER_LABELS } from '../data/geo';
 
 export interface MapCity {
   slug: string;
@@ -41,12 +42,24 @@ const source: MapCity[] =
   Astro.props.cities ??
   publishedLocations.map((l) => ({ slug: l.data.slug, name: l.data.name, lat: l.data.lat, lon: l.data.lon, region: l.data.region, mapLabel: l.data.mapLabel }));
 
+// Scale and east-west span always come from MAP_BOUNDS. The frame only grows
+// north or south (taller, same scale) when a published city lies beyond it, so
+// the 16-city map renders exactly as before. A city east or west of the frame
+// is pinned just inside that edge and its label says which way it lies.
+const LAT_PAD = 0.07;
+const B = {
+  ...MAP_BOUNDS,
+  latMin: Math.min(MAP_BOUNDS.latMin, ...source.filter((c) => c.lat < MAP_BOUNDS.latMin).map((c) => c.lat - LAT_PAD)),
+  latMax: Math.max(MAP_BOUNDS.latMax, ...source.filter((c) => c.lat > MAP_BOUNDS.latMax).map((c) => c.lat + LAT_PAD)),
+};
 const W = 800;
-const lat0 = ((B.latMin + B.latMax) / 2) * (Math.PI / 180);
+const lat0 = ((MAP_BOUNDS.latMin + MAP_BOUNDS.latMax) / 2) * (Math.PI / 180);
 const k = W / ((B.lonMax - B.lonMin) * Math.cos(lat0));
 const H = Math.round((B.latMax - B.latMin) * k);
+const EDGE = 26;
+const offMap = (lon: number) => (lon < B.lonMin ? 'west' : lon > B.lonMax ? 'east' : null);
 const px = (lat: number, lon: number): [number, number] => [
-  (lon - B.lonMin) * Math.cos(lat0) * k,
+  offMap(lon) === 'west' ? EDGE : offMap(lon) === 'east' ? W - EDGE : (lon - B.lonMin) * Math.cos(lat0) * k,
   (B.latMax - lat) * k,
 ];
 
@@ -86,7 +99,15 @@ const water = WATER_LABELS.map(([la, lo, text]) => {
 
 const cities = source.map((c) => {
   const [x, y] = px(c.lat, c.lon);
-  return { slug: c.slug, name: c.name, x, y, pref: c.mapLabel, href: href(route.location(c.slug)) };
+  const off = offMap(c.lon);
+  return {
+    slug: c.slug,
+    name: off ? `${c.name} (farther ${off})` : c.name,
+    x,
+    y,
+    pref: c.mapLabel ?? (off === 'west' ? 'right' : off === 'east' ? 'left' : undefined),
+    href: href(route.location(c.slug)),
+  };
 });
 // The water line is an obstacle: sample it densely as small boxes.
 for (let i = 0; i < riverPts.length - 1; i++) {
@@ -103,20 +124,31 @@ for (let i = 0; i < riverPts.length - 1; i++) {
 // Marker boxes are obstacles for every label.
 for (const c of cities) occupied.push({ x1: c.x - 9, y1: c.y - 7, x2: c.x + 9, y2: c.y + 18 });
 
-type Side = 'right' | 'left' | 'above' | 'below';
-const placed = cities.map((c) => {
+type Side = 'right' | 'left' | 'above' | 'below' | 'below-left';
+// Hand placements where the estimate above (or the smoothed river curve) lets
+// a label touch a pin or the water. Placed first, used as given. Checked at
+// 1440 and at 40rem, the smallest width that shows the map (same viewBox).
+const FIXED: Record<string, Side> = {
+  'cedar-park': 'above', // right butts the Round Rock pin
+  lakeway: 'left', // right sits on the river
+  'west-lake-hills': 'below-left', // right sits on the river; left meets Bee Cave
+};
+const ordered = [...cities].sort((a, b) => Number(b.slug in FIXED) - Number(a.slug in FIXED));
+const placed = ordered.map((c) => {
   const w = textW(c.name);
   const candidates: Record<Side, { tx: number; ty: number; anchor: 'start' | 'end' | 'middle'; box: Box }> = {
     right: { tx: c.x + 14, ty: c.y + 11, anchor: 'start', box: { x1: c.x + 12, y1: c.y - 6, x2: c.x + 16 + w, y2: c.y + 16 } },
     left: { tx: c.x - 14, ty: c.y + 11, anchor: 'end', box: { x1: c.x - 16 - w, y1: c.y - 6, x2: c.x - 12, y2: c.y + 16 } },
     above: { tx: c.x, ty: c.y - 14, anchor: 'middle', box: { x1: c.x - w / 2 - 2, y1: c.y - 32, x2: c.x + w / 2 + 2, y2: c.y - 9 } },
     below: { tx: c.x, ty: c.y + 40, anchor: 'middle', box: { x1: c.x - w / 2 - 2, y1: c.y + 21, x2: c.x + w / 2 + 2, y2: c.y + 45 } },
+    'below-left': { tx: c.x - 4, ty: c.y + 37, anchor: 'end', box: { x1: c.x - 6 - w, y1: c.y + 22, x2: c.x - 2, y2: c.y + 42 } },
   };
   const order: Side[] = c.pref ? [c.pref, 'right', 'left', 'above', 'below'] : ['right', 'left', 'above', 'below'];
   const own = { x1: c.x - 9, y1: c.y - 7, x2: c.x + 9, y2: c.y + 18 };
   const others = () => occupied.filter((o) => o !== own && !(o.x1 === own.x1 && o.y1 === own.y1));
-  let choice = candidates[order[0]];
-  for (const side of order) {
+  const fixed = FIXED[c.slug];
+  let choice = candidates[fixed ?? order[0]];
+  for (const side of fixed ? [] : order) {
     const cand = candidates[side];
     if (inside(cand.box) && !others().some((o) => overlaps(o, cand.box))) {
       choice = cand;

@@ -41,6 +41,8 @@
  *   cabinet-800 #1b3f36 on stock-100   #f5f1e8  10.29  min 3  focus ring on stock
  *   brass-300   #d8be8e on cabinet-800 #1b3f36   6.45  min 3  focus ring on green
  *   brass-300   #d8be8e on cabinet-900 #14302a   7.86  min 3  focus ring on footer
+ *   brass-600   #8e7240 on stock-50    #fbf8f2   4.28  min 3  eyelet ring on outline tags
+ *   brass-600   #8e7240 on stock-100   #f5f1e8   4.02  min 3  eyelet ring, hooks and rails on stock
  */
 
 @theme static {
@@ -280,6 +282,16 @@
 @utility tnum {
   font-variant-numeric: tabular-nums lining-nums;
 }
+/* Figures as tag lettering: prices, times, tallies. Besley, tabular and
+   lining, so a column of times or counts lines up and reads as written on
+   the tag (Atkinson's slashed zero reads as a terminal). Body copy numerals
+   stay in Atkinson with .tnum. */
+@utility fig {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-feature-settings: 'tnum' 1;
+  letter-spacing: 0;
+}
 @utility wrap {
   width: 100%;
   max-width: 78rem;
@@ -424,6 +436,13 @@
     height: 1px;
     background: var(--rail);
     border: 0;
+  }
+  /* The standard section rule: two regions on the same (or a near-identical)
+     ground are divided by a hook rail instead of running together. */
+  :where(section:is(.tone-stock, .tone-paper)) + :where(section:is(.tone-stock, .tone-paper)),
+  :where(section.tone-stock-deep) + :where(section.tone-stock-deep),
+  :where(section:is(.tone-green, .tone-deep)) + :where(section:is(.tone-green, .tone-deep)) {
+    border-top: 1px solid var(--rail);
   }
 }
 

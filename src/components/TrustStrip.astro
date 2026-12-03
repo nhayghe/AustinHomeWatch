@@ -5,7 +5,7 @@
  * directly under every hero (Hero does this by default) and beside forms.
  *
  * Props
- * - layout: 'row' (default, hairline separated) | 'stack' (beside forms)
+ * - layout: 'row' (default, items spaced apart, wraps cleanly) | 'stack' (beside forms)
  * - class
  *
  * Usage
@@ -38,7 +38,9 @@ const { layout = 'row', class: className } = Astro.props;
   .trust {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 0;
+    /* Items are separated by space, not dividers: a divider dangles at the
+       end of a line whenever the row wraps. The icons mark each item. */
+    gap: 0.5rem 2rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -50,14 +52,6 @@ const { layout = 'row', class: className } = Astro.props;
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    padding-right: 1.25rem;
-    margin-right: 1.25rem;
-    border-right: 1px solid var(--rule);
-  }
-  .trust li:last-child {
-    border-right: 0;
-    margin-right: 0;
-    padding-right: 0;
   }
   .trust :global(.icon) {
     flex: none;
@@ -67,20 +61,10 @@ const { layout = 'row', class: className } = Astro.props;
     flex-direction: column;
     gap: 0.75rem;
   }
-  .trust--stack li {
-    border-right: 0;
-    margin-right: 0;
-    padding-right: 0;
-  }
   @media (max-width: 40rem) {
     .trust--row {
       flex-direction: column;
       gap: 0.6rem;
-    }
-    .trust--row li {
-      border-right: 0;
-      margin-right: 0;
-      padding-right: 0;
     }
   }
 </style>

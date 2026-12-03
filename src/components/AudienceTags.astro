@@ -60,7 +60,7 @@ const sizeOf = (a: Item) =>
 {
   list.length > 0 && (
     <div class="audience-tags">
-    <HookRail label="Who we serve" gap="loose">
+    <HookRail label="Who we serve" gap="loose" layout="grid" min="19rem">
       {list.map((a) => (
         <Tag as="li" hang tone={tone} size={sizeOf(a)} href={a.target ?? route.audience(a.slug)} class:list={['audience-tag', { 'audience-tag--featured': a.slug === featured }]}>
           <span class="tag-title">{a.name}</span>
@@ -73,13 +73,12 @@ const sizeOf = (a: Item) =>
 }
 
 <style>
+  /* The rail is a grid (layout="grid" min="19rem"): full rows hang on full
+     rails, six tags read 3 + 3 at the 78rem wrap, 2-up on tablets, 1-up on
+     phones (19rem columns never fit four across the wrap). Tags keep their
+     own height and size, so a row is not a band of identical cards. */
   .audience-tags :global(.audience-tag) {
-    flex: 1 1 15.5rem;
-    max-width: 22rem;
-  }
-  .audience-tags :global(.audience-tag--featured) {
-    flex: 1.6 1 20rem;
-    max-width: 30rem;
+    min-width: 0;
   }
   .audience-tag__summary {
     display: block;

@@ -9,7 +9,9 @@
  *                      (pricing page, pillar)
  *            'compact' price and visits; each tag links to the pricing page
  *                      (home, locations, audiences)
- * - tone:    'outline' (on stock, default) | 'stock' (on a green field)
+ * - tone:    'outline' (on stock, default) | 'stock' (on a green field).
+ *            The full variant always hangs on its own green cabinet board
+ *            (paper tags on green), so tone applies to compact only.
  * - headingLevel: level for plan names in 'full' (default 3)
  *
  * Usage
@@ -28,13 +30,16 @@ interface Props {
   tone?: 'outline' | 'stock';
   headingLevel?: 2 | 3;
 }
-const { variant = 'full', tone = 'outline', headingLevel = 3 } = Astro.props;
+const { variant = 'full', headingLevel = 3 } = Astro.props;
+// Full: the plan rail hangs on a green board inside whatever section holds it.
+const tone = variant === 'full' ? 'stock' : (Astro.props.tone ?? 'outline');
 const H = `h${headingLevel}` as 'h2' | 'h3';
 const book = href(ROUTES.book);
 const pricing = href(ROUTES.pricing);
 ---
 
 <div class:list={['plans', `plans--${variant}`]}>
+  <div class:list={['plans__board', { 'tone-green': variant === 'full' }]}>
   <HookRail layout="grid" min={variant === 'full' ? '17.5rem' : '13rem'} gap="loose" label="Home watch plans">
     {
       plans.map((plan) => (
@@ -50,8 +55,8 @@ const pricing = href(ROUTES.pricing);
         >
           {plan.popular && <p class="plan__flag">{POPULAR_LABEL}</p>}
           {variant === 'full' ? <H class="plan__name">{plan.name}</H> : <p class="plan__name">{plan.name}</p>}
-          <p class="plan__price tnum">
-            <span class="plan__amount">${plan.price}</span>
+          <p class="plan__price">
+            <span class="plan__amount fig">${plan.price}</span>
             <span class="plan__per">a month</span>
           </p>
           <p class="plan__visits">{plan.visits}</p>
@@ -66,7 +71,7 @@ const pricing = href(ROUTES.pricing);
                   </li>
                 ))}
               </ul>
-              <p class="plan__addon tnum">Add-ons from ${ADD_ON_FROM}</p>
+              <p class="plan__addon">Add-ons from <span class="fig">${ADD_ON_FROM}</span></p>
               {book && (
                 <a
                   class:list={['btn', 'btn-block', plan.popular ? 'btn-primary' : 'btn-secondary']}
@@ -82,6 +87,7 @@ const pricing = href(ROUTES.pricing);
       ))
     }
   </HookRail>
+  </div>
   <p class="plans__note tnum">
     {ADD_ON_NOTE}
     {
@@ -135,7 +141,13 @@ const pricing = href(ROUTES.pricing);
   }
   .plan__visits {
     margin: 0.35rem 0 0;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+  .plans--full .plans__board {
+    padding: clamp(1.75rem, 1.2rem + 2vw, 3rem) clamp(1rem, 0.4rem + 2.4vw, 2.75rem) clamp(2rem, 1.4rem + 2.4vw, 3.25rem);
+    border-radius: 3px;
   }
   .plan__fit {
     margin: 0.75rem 0 0;
@@ -160,6 +172,9 @@ const pricing = href(ROUTES.pricing);
   .plan__includes :global(.icon) {
     margin-top: 0.2rem;
     color: var(--color-cabinet-600);
+  }
+  .plan__addon .fig {
+    font-weight: 650;
   }
   .plan__addon {
     margin: 1rem 0 1.1rem;

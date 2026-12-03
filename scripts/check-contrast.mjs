@@ -43,6 +43,8 @@ const PAIRS = [
   ['cabinet-800', 'stock-100', 3, 'focus ring on stock'],
   ['brass-300', 'cabinet-800', 3, 'focus ring on green'],
   ['brass-300', 'cabinet-900', 3, 'focus ring on footer'],
+  ['brass-600', 'stock-50', 3, 'eyelet ring on outline tags'],
+  ['brass-600', 'stock-100', 3, 'eyelet ring, hooks and rails on stock'],
 ];
 
 const lum = (hex) => {

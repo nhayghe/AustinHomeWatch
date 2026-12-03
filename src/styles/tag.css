@@ -10,6 +10,7 @@
  *       .tag__body                      (clip-path shape + mask punches the eyelet hole)
  *         .tag__eyelet                  (brass ring)
  *         .tag__content                 (slot)
+ *     .tag__shadow::before              (outline only: the dark punched hole)
  *
  * clip-path clips box-shadow, so depth is a filter: drop-shadow() on the
  * unclipped wrapper. The polygon has six vertices.
@@ -22,7 +23,10 @@
   --ring: 2.5px; /* brass ring width */
   --cord-len: 30px;
   --swing: 2.5deg;
-  --tilt: 0deg;
+  /* Resting angle. Tag.astro writes the tilt prop inline as --tilt-base (a
+     default); HookRail sets --tilt-vary; a page may override per breakpoint
+     with --tilt-mobile. */
+  --tilt: var(--tilt-mobile, var(--tilt-base, var(--tilt-vary, 0deg)));
   --pad-x: 1.25rem;
   --pad-b: 1.25rem;
   --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
@@ -162,6 +166,35 @@ a.tag__body:focus-visible {
   );
 }
 
+/* On stock the silhouette has to carry the tag: a deeper corner clip and
+   an eyelet punched through, a dark hole inside a full-strength brass ring. */
+.tag--outline {
+  --c: 20px;
+}
+.tag--outline.tag--sm {
+  --c: 13px;
+}
+.tag--outline.tag--lg {
+  --c: 30px;
+}
+.tag--outline .tag__eyelet {
+  border-color: var(--color-brass-600);
+}
+.tag--outline .tag__shadow::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: calc(var(--eyelet-y) - var(--eyelet-r));
+  width: calc(2 * var(--eyelet-r));
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background: var(--color-ink-700);
+  box-shadow: inset 0 1px 1.5px rgb(14 36 31 / 0.6);
+  pointer-events: none;
+}
+
 /* Green tag on stock. */
 .tag--green .tag__body {
   background: var(--color-cabinet-800);
@@ -201,15 +234,24 @@ a.tag__body:focus-visible {
   left: 50%;
   width: 12px;
   height: 14px;
+  /* The cord is 1.5px wide: without this the base svg max-width rule
+     squeezes the hook to nothing. */
+  max-width: none;
   translate: -3px 0;
   overflow: visible;
   color: var(--rail);
 }
-
 /* Motion: swing on hover and focus, settle once on load ------------------ */
 
-.tag--swing:hover .tag__shadow,
-.tag--swing:focus-within .tag__shadow {
+/* Hover swing only where a real pointer hovers: on touch, a tap must not
+   leave a tag stuck mid-swing. Keyboard focus swings everywhere. */
+@media (hover: hover) {
+  .tag--swing:hover .tag__shadow {
+    rotate: calc(var(--tilt) - var(--swing));
+    transition: rotate 0.55s var(--ease-out-expo);
+  }
+}
+.tag--swing:has(:focus-visible) .tag__shadow {
   rotate: calc(var(--tilt) - var(--swing));
   transition: rotate 0.55s var(--ease-out-expo);
 }
@@ -247,7 +289,7 @@ a.tag__body:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .tag__shadow,
   .tag--swing:hover .tag__shadow,
-  .tag--swing:focus-within .tag__shadow {
+  .tag--swing:has(:focus-visible) .tag__shadow {
     transition: none;
     animation: none;
     rotate: var(--tilt);

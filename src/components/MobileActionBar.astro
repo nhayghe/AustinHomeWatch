@@ -1,9 +1,15 @@
 ---
 /**
- * MobileActionBar: sticky bottom bar under 48rem. Book button always; Call
+ * MobileActionBar: fixed bottom bar under 48rem. Book button always; Call
  * button only when BUSINESS_PHONE is set. BaseLayout renders it (and pads
  * the page bottom so it never covers content) unless `reducedNav` is set or
  * /book-a-consult/ does not exist yet.
+ *
+ * One clay action per viewport: a small progressive enhancement hides the
+ * bar while an in-page .btn-primary or a lead form (consult, checklist,
+ * partner, provider) is on screen, and shows it again otherwise. With
+ * JavaScript off the bar simply stays. It is fixed, so hiding it never moves
+ * the page; the body keeps its bottom padding.
  *
  * Usage: rendered by BaseLayout. Do not place it in pages.
  */
@@ -17,7 +23,7 @@ const bookHref = href(ROUTES.book);
 
 {
   bookHref && (
-    <div class:list={['action-bar', 'tone-deep', { 'action-bar--two': Boolean(config.phoneHref) }]}>
+    <div class:list={['action-bar', 'tone-deep', { 'action-bar--two': Boolean(config.phoneHref) }]} data-action-bar>
       {config.phoneHref && (
         <a class="btn btn-secondary" href={config.phoneHref} data-placement="action-bar">
           <Icon name="phone" size="1.125rem" />
@@ -31,6 +37,33 @@ const bookHref = href(ROUTES.book);
   )
 }
 
+<script>
+  const bar = document.querySelector<HTMLElement>('[data-action-bar]');
+  if (bar && 'IntersectionObserver' in window) {
+    const targets = [...document.querySelectorAll<HTMLElement>('main .btn-primary, [data-lead-form]')].filter(
+      (el) => !bar.contains(el),
+    );
+    if (targets.length > 0) {
+      const visible = new Set<Element>();
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) visible.add(e.target);
+            else visible.delete(e.target);
+          }
+          const hide = visible.size > 0;
+          bar.classList.toggle('is-tucked', hide);
+          bar.toggleAttribute('inert', hide);
+        },
+        // Ignore the strip the bar itself covers, so a button behind it does not count as seen.
+        // (rootMargin takes px or %, about the bar's 5rem height.)
+        { rootMargin: '0px 0px -80px 0px' },
+      );
+      targets.forEach((t) => io.observe(t));
+    }
+  }
+</script>
+
 <style>
   .action-bar {
     position: fixed;
@@ -41,12 +74,28 @@ const bookHref = href(ROUTES.book);
     gap: 0.625rem;
     padding: 0.75rem clamp(1.125rem, 4vw, 2.5rem) calc(0.75rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--color-brass-400);
+    transition:
+      translate 320ms var(--ease-out-expo),
+      visibility 0s linear 0s;
+  }
+  .action-bar.is-tucked {
+    translate: 0 calc(100% + 2px);
+    visibility: hidden;
+    transition:
+      translate 320ms var(--ease-out-expo),
+      visibility 0s linear 320ms;
   }
   .action-bar--two {
     grid-template-columns: minmax(6.5rem, 1fr) 2.4fr;
   }
   .action-bar .btn {
     min-height: 3.25rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .action-bar,
+    .action-bar.is-tucked {
+      transition: none;
+    }
   }
   @media (min-width: 48rem) {
     .action-bar {

@@ -14,7 +14,9 @@
  * - hang:   draws the cord and hook; the tag pivots from its eyelet.
  * - swing:  swing on hover and focus (default: true when hang or href)
  * - settle: one-time settle animation on load (hero tag only)
- * - tilt:   resting angle in degrees, e.g. -1.5 (HookRail varies it)
+ * - tilt:   resting angle in degrees, e.g. -1.5. Written inline as --tilt-base,
+ *           a default: CSS may override it per breakpoint with --tilt-mobile.
+ *           Resolution: --tilt-mobile > tilt prop > HookRail variety > 0.
  * - class:  extra classes on the outer element (width, margins)
  * - bodyAttrs: extra attributes on the body element (data-plan, aria-label)
  *
@@ -67,7 +69,7 @@ const bodyTone = tone === 'green' ? 'tone-green' : 'tone-paper';
     { 'tag--hang': hang, 'tag--swing': swing, 'tag--settle': settle, 'tag--link': Boolean(target) },
     className,
   ]}
-  style={tilt ? `--tilt: ${tilt}deg` : undefined}
+  style={tilt ? `--tilt-base: ${tilt}deg` : undefined}
 >
   {
     hang && (
