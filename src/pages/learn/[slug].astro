@@ -1,0 +1,22 @@
+---
+/**
+ * Guides. One per PUBLISHED entry in src/content/guides/.
+ * InlineCta inside the MDX defaults to the guide's primaryCta.
+ */
+import { render } from 'astro:content';
+import ArticleLayout from '../../components/ArticleLayout.astro';
+import { publishedGuides } from '../../lib/content';
+import { mdxComponents } from '../../components/mdx';
+
+export function getStaticPaths() {
+  return publishedGuides.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+(Astro.locals as { primaryCta?: string }).primaryCta = entry.data.primaryCta;
+const { Content } = await render(entry);
+---
+
+<ArticleLayout entry={entry}>
+  <Content components={mdxComponents} />
+</ArticleLayout>

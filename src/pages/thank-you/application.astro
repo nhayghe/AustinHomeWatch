@@ -1,0 +1,15 @@
+---
+import ThankYou from '../../components/ThankYou.astro';
+import { ROUTES } from '../../data/site';
+---
+
+<ThankYou
+  title="Application Received | Austin Managed Home Watch Partners"
+  description="Your application to work with Austin Managed Home Watch arrived. We read every one. Meanwhile, read the visit checklist and see a sample visit report."
+  heading="Application received."
+  lede="We read every application. If your area and experience fit, we will reach out to talk."
+  links={[
+    { href: ROUTES.whatsIncluded, label: 'The checklist every visit follows' },
+    { href: ROUTES.reports, label: 'The report format every visit ends with' },
+  ]}
+/>

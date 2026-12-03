@@ -1,0 +1,117 @@
+---
+/**
+ * 404: links to the pillar, pricing, the consult and the top (Tier 1)
+ * published locations, all through the link helper.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import RelatedLinks from '../components/RelatedLinks.astro';
+import Tag from '../components/Tag.astro';
+import HookRail from '../components/HookRail.astro';
+import { publishedLocations } from '../lib/content';
+import { ROUTES, CTA, route } from '../data/site';
+import { href } from '../lib/links';
+
+const top = publishedLocations.filter((l) => l.data.tier === 1);
+const home = href(ROUTES.home);
+const book = href(ROUTES.book);
+---
+
+<BaseLayout
+  title="Page Not Found | Austin Managed Home Watch, Austin Texas"
+  description="That page is not here. Find home watch services, plans and pricing, or the Austin-area city you need, and book a free home watch consult when ready."
+  noindex
+>
+  <section class="nf tone-green" aria-labelledby="page-title">
+    <div class="nf__inner wrap">
+      <div>
+        <h1 id="page-title">Nothing hangs on this hook.</h1>
+        <p class="lead nf__lede">The page you asked for is not here. It may have moved, or the link had a typo.</p>
+        <div class="nf__actions">
+          {home && <a class="btn btn-secondary btn-lg" href={home}>Go to the home page</a>}
+          {book && <a class="btn btn-primary btn-lg" href={book}>{CTA.primary}</a>}
+        </div>
+      </div>
+      <div class="nf__rail" aria-hidden="true">
+        <svg viewBox="0 0 240 90" class="nf__hooks">
+          <path d="M0 10 H240" />
+          <path d="M60 10 V22 C60 28 64 31 68 31 C72 31 75 28 75 24" />
+          <path d="M120 10 V22 C120 28 124 31 128 31 C132 31 135 28 135 24" />
+          <path d="M180 10 V22 C180 28 184 31 188 31 C192 31 195 28 195 24" />
+        </svg>
+      </div>
+    </div>
+  </section>
+  <section class="tone-stock">
+    <div class="wrap section-y-tight nf__next">
+      <RelatedLinks
+        heading="Try one of these"
+        items={[
+          { href: ROUTES.pillar, label: 'Home watch services', description: 'What a visit is, what it checks, and what you get back.' },
+          { href: ROUTES.pricing, label: 'Plans and pricing', description: 'Three monthly plans, every one with a photo report after each visit.' },
+          { href: ROUTES.serviceAreas, label: 'Service areas', description: 'The Austin metro, Lake Travis and the near Hill Country.' },
+        ]}
+      />
+      {
+        top.length > 0 && (
+          <div>
+            <h2 class="nf__h2">Home watch near you</h2>
+            <HookRail gap="tight" label="Service areas">
+              {top.map((l) => (
+                <Tag as="li" hang size="sm" tone="outline" href={route.location(l.data.slug)}>
+                  <span class="tag-title">{l.data.name}</span>
+                </Tag>
+              ))}
+            </HookRail>
+          </div>
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nf__inner {
+    display: grid;
+    gap: 2rem;
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
+    align-items: center;
+  }
+  .nf h1 {
+    margin: 0;
+    color: var(--color-stock-50);
+  }
+  .nf__lede {
+    margin: 1rem 0 0;
+    max-width: 32em;
+  }
+  .nf__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .nf__hooks {
+    width: 100%;
+    max-width: 22rem;
+    fill: none;
+    stroke: var(--color-brass-400);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .nf__next {
+    display: grid;
+    gap: 3rem;
+  }
+  .nf__h2 {
+    margin: 0 0 1rem;
+    font-size: var(--text-h3);
+  }
+  @media (min-width: 52rem) {
+    .nf__inner {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    }
+    .nf__next {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

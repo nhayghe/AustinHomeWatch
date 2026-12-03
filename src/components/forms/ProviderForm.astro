@@ -1,0 +1,89 @@
+---
+/**
+ * ProviderForm: provider application for /join-our-team/ (PLAN 7.3):
+ * name*, area(s) served*, experience, insured (yes/no), background-check
+ * consent, phone*, email*, message. The insurance question is about the
+ * APPLICANT's own coverage (allowed use, CONVENTIONS section 1).
+ *
+ * Props
+ * - id: unique id prefix (default 'provider')
+ *
+ * Usage
+ *   <ProviderForm />
+ */
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import { ROUTES } from '../../data/site';
+
+interface Props {
+  id?: string;
+}
+const { id = 'provider' } = Astro.props;
+---
+
+<FormShell
+  formType="provider"
+  id={id}
+  thankYou={ROUTES.thankYouApplication}
+  submitLabel="Send application"
+  layout="two"
+  successTitle="Application received."
+  successBody="We read every application. If your area and experience fit, we will reach out to talk."
+>
+  <Field idPrefix={id} name="name" label="Your name" required autocomplete="name" errorMissing="Enter your name." />
+  <Field
+    idPrefix={id}
+    name="areas"
+    label="Area or areas you can cover"
+    hint="Cities or parts of town, for example Lakeway and Bee Cave."
+    required
+    errorMissing="Tell us which cities or parts of town you can cover."
+  />
+  <Field
+    idPrefix={id}
+    name="experience"
+    label="Your experience"
+    type="textarea"
+    rows={3}
+    hint="Home watch, inspections, property care, concierge, trades: whatever applies."
+  />
+  <Field
+    idPrefix={id}
+    name="insured"
+    label="Do you carry your own liability insurance?"
+    type="radio"
+    options={[
+      { value: 'yes', label: 'Yes' },
+      { value: 'no', label: 'No' },
+    ]}
+  />
+  <Field
+    idPrefix={id}
+    name="background_check_consent"
+    label="I am willing to complete a background check before my first visit."
+    type="checkbox"
+  />
+  <Field
+    idPrefix={id}
+    name="phone"
+    label="Phone"
+    type="tel"
+    required
+    autocomplete="tel"
+    inputmode="tel"
+    errorMissing="Enter your phone number so we can reach you."
+    errorInvalid="Enter a 10-digit phone number, area code first."
+  />
+  <Field
+    idPrefix={id}
+    name="email"
+    label="Email"
+    type="email"
+    required
+    autocomplete="email"
+    inputmode="email"
+    errorMissing="Enter your email so we can follow up in writing."
+    errorInvalid="Enter an email address with an @ and a domain, like name@example.com."
+  />
+  <Field idPrefix={id} name="message" label="Anything else" type="textarea" rows={3} />
+</FormShell>

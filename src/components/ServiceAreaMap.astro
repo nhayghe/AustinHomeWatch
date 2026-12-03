@@ -1,0 +1,300 @@
+---
+/**
+ * ServiceAreaMap: an authored, not-to-scale schematic of the service area.
+ * The Colorado River and Lake Travis are a simple line; each PUBLISHED city
+ * is a small tag-shaped marker linking to its page. Coordinates come from
+ * each location's data (lat, lon). Labels are placed automatically so they
+ * do not collide; override one with `mapLabel` in the location's data.
+ * Below 40rem the map is replaced by the grouped city tag list.
+ *
+ * Props
+ * - current: slug of the current city (its marker is the clay "live" tag)
+ * - caption: visible caption (default explains the schematic)
+ * - cities:  override the city list (styleguide demos only). Cities whose
+ *            page does not exist render as unlinked markers.
+ *
+ * Usage
+ *   <ServiceAreaMap />
+ *   <ServiceAreaMap current="lakeway" />
+ */
+import CityTags from './CityTags.astro';
+import { publishedLocations } from '../lib/content';
+import { href } from '../lib/links';
+import { route } from '../data/site';
+import { MAP_BOUNDS as B, RIVER, LAKE_TRAVIS_RANGE, WATER_LABELS } from '../data/geo';
+
+export interface MapCity {
+  slug: string;
+  name: string;
+  lat: number;
+  lon: number;
+  region?: string;
+  mapLabel?: 'right' | 'left' | 'above' | 'below';
+}
+interface Props {
+  current?: string;
+  caption?: string;
+  cities?: MapCity[];
+}
+const { current, caption = 'Schematic of the area we serve, not to scale. Select a city to see its page.' } = Astro.props;
+const source: MapCity[] =
+  Astro.props.cities ??
+  publishedLocations.map((l) => ({ slug: l.data.slug, name: l.data.name, lat: l.data.lat, lon: l.data.lon, region: l.data.region, mapLabel: l.data.mapLabel }));
+
+const W = 800;
+const lat0 = ((B.latMin + B.latMax) / 2) * (Math.PI / 180);
+const k = W / ((B.lonMax - B.lonMin) * Math.cos(lat0));
+const H = Math.round((B.latMax - B.latMin) * k);
+const px = (lat: number, lon: number): [number, number] => [
+  (lon - B.lonMin) * Math.cos(lat0) * k,
+  (B.latMax - lat) * k,
+];
+
+// Smooth path through points (Catmull-Rom to cubic Bezier).
+function smooth(points: [number, number][]): string {
+  if (points.length < 2) return '';
+  const d = [`M${points[0][0].toFixed(1)} ${points[0][1].toFixed(1)}`];
+  for (let i = 0; i < points.length - 1; i++) {
+    const p0 = points[i - 1] ?? points[i];
+    const p1 = points[i];
+    const p2 = points[i + 1];
+    const p3 = points[i + 2] ?? p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6];
+    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d.push(`C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`);
+  }
+  return d.join(' ');
+}
+const riverPts = RIVER.map(([la, lo]) => px(la, lo));
+const riverPath = smooth(riverPts);
+const lakePath = smooth(riverPts.slice(LAKE_TRAVIS_RANGE[0], LAKE_TRAVIS_RANGE[1] + 1));
+
+// Label placement ------------------------------------------------------------
+type Box = { x1: number; y1: number; x2: number; y2: number };
+const FS = 17; // label font size in viewBox units
+const textW = (s: string, fs = FS) => s.length * fs * 0.56;
+const overlaps = (a: Box, b: Box) => a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
+const inside = (b: Box) => b.x1 >= 4 && b.y1 >= 4 && b.x2 <= W - 4 && b.y2 <= H - 4;
+
+const occupied: Box[] = [];
+const water = WATER_LABELS.map(([la, lo, text]) => {
+  const [x, y] = px(la, lo);
+  const w = textW(text, 16);
+  occupied.push({ x1: x - w / 2 - 4, y1: y - 16, x2: x + w / 2 + 4, y2: y + 6 });
+  return { x, y, text };
+});
+
+const cities = source.map((c) => {
+  const [x, y] = px(c.lat, c.lon);
+  return { slug: c.slug, name: c.name, x, y, pref: c.mapLabel, href: href(route.location(c.slug)) };
+});
+// The water line is an obstacle: sample it densely as small boxes.
+for (let i = 0; i < riverPts.length - 1; i++) {
+  const [x1, y1] = riverPts[i];
+  const [x2, y2] = riverPts[i + 1];
+  const steps = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 8);
+  const r = i >= LAKE_TRAVIS_RANGE[0] && i < LAKE_TRAVIS_RANGE[1] ? 7 : 3;
+  for (let t = 0; t <= steps; t++) {
+    const x = x1 + ((x2 - x1) * t) / steps;
+    const y = y1 + ((y2 - y1) * t) / steps;
+    occupied.push({ x1: x - r, y1: y - r, x2: x + r, y2: y + r });
+  }
+}
+// Marker boxes are obstacles for every label.
+for (const c of cities) occupied.push({ x1: c.x - 9, y1: c.y - 7, x2: c.x + 9, y2: c.y + 18 });
+
+type Side = 'right' | 'left' | 'above' | 'below';
+const placed = cities.map((c) => {
+  const w = textW(c.name);
+  const candidates: Record<Side, { tx: number; ty: number; anchor: 'start' | 'end' | 'middle'; box: Box }> = {
+    right: { tx: c.x + 14, ty: c.y + 11, anchor: 'start', box: { x1: c.x + 12, y1: c.y - 6, x2: c.x + 16 + w, y2: c.y + 16 } },
+    left: { tx: c.x - 14, ty: c.y + 11, anchor: 'end', box: { x1: c.x - 16 - w, y1: c.y - 6, x2: c.x - 12, y2: c.y + 16 } },
+    above: { tx: c.x, ty: c.y - 14, anchor: 'middle', box: { x1: c.x - w / 2 - 2, y1: c.y - 32, x2: c.x + w / 2 + 2, y2: c.y - 9 } },
+    below: { tx: c.x, ty: c.y + 40, anchor: 'middle', box: { x1: c.x - w / 2 - 2, y1: c.y + 21, x2: c.x + w / 2 + 2, y2: c.y + 45 } },
+  };
+  const order: Side[] = c.pref ? [c.pref, 'right', 'left', 'above', 'below'] : ['right', 'left', 'above', 'below'];
+  const own = { x1: c.x - 9, y1: c.y - 7, x2: c.x + 9, y2: c.y + 18 };
+  const others = () => occupied.filter((o) => o !== own && !(o.x1 === own.x1 && o.y1 === own.y1));
+  let choice = candidates[order[0]];
+  for (const side of order) {
+    const cand = candidates[side];
+    if (inside(cand.box) && !others().some((o) => overlaps(o, cand.box))) {
+      choice = cand;
+      break;
+    }
+  }
+  occupied.push(choice.box);
+  return { ...c, ...choice };
+});
+---
+
+{
+  placed.length > 0 && (
+    <figure class="area-map">
+      <div class="area-map__svg">
+        <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Service area map, not to scale">
+          <rect x="0.5" y="0.5" width={W - 1} height={H - 1} class="area-map__frame" />
+          <path d={riverPath} class="area-map__river" />
+          {lakePath && <path d={lakePath} class="area-map__lake" />}
+          {water.map((w) => (
+            <text x={w.x} y={w.y} class="area-map__water" text-anchor="middle">
+              {w.text}
+            </text>
+          ))}
+          <g class="area-map__north" transform={`translate(${W - 46} 52)`} aria-hidden="true">
+            <path d="M0 -26 L8 4 L0 -2 L-8 4 Z" />
+            <text x="0" y="24" text-anchor="middle">N</text>
+          </g>
+          <text x="20" y={H - 20} class="area-map__note">
+            Not to scale
+          </text>
+          {placed.map((c) => {
+            const El = c.href ? 'a' : 'g';
+            return (
+              <El
+                href={c.href ?? undefined}
+                class:list={['area-map__city', { 'is-current': c.slug === current }]}
+                aria-current={c.href && c.slug === current ? 'page' : undefined}
+              >
+                <g class="area-map__marker">
+                  <path d={`M${c.x - 5} ${c.y - 7} h10 l4 4 v20 h-18 v-20 z`} class="area-map__tag" />
+                  <circle cx={c.x} cy={c.y} r="2.6" class="area-map__eyelet" />
+                </g>
+                <text x={c.tx} y={c.ty} text-anchor={c.anchor} class="area-map__label">
+                  {c.name}
+                </text>
+              </El>
+            );
+          })}
+        </svg>
+      </div>
+      <div class="area-map__list">
+        <CityTags cities={Astro.props.cities?.map((c) => ({ slug: c.slug, name: c.name, region: c.region ?? 'austin' }))} />
+      </div>
+      <figcaption>{caption}</figcaption>
+    </figure>
+  )
+}
+
+<style>
+  .area-map {
+    margin: 0;
+    max-width: 56rem;
+  }
+  .area-map__svg svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .area-map__frame {
+    fill: var(--color-stock-50);
+    stroke: var(--color-stock-400);
+    stroke-width: 1;
+  }
+  .area-map__river {
+    fill: none;
+    stroke: var(--color-cabinet-300);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .area-map__lake {
+    fill: none;
+    stroke: var(--color-cabinet-300);
+    stroke-width: 13;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .area-map__water {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 16px;
+    fill: var(--color-cabinet-600);
+  }
+  .area-map__north path {
+    fill: var(--color-ink-600);
+  }
+  .area-map__north text,
+  .area-map__note {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    fill: var(--color-ink-600);
+  }
+  .area-map__city {
+    text-decoration: none;
+  }
+  .area-map__tag {
+    fill: var(--color-cabinet-800);
+    stroke: var(--color-stock-50);
+    stroke-width: 1.5;
+  }
+  .area-map__eyelet {
+    fill: var(--color-stock-50);
+    stroke: var(--color-brass-400);
+    stroke-width: 1.5;
+  }
+  .area-map__label {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 650;
+    fill: var(--color-ink-900);
+    paint-order: stroke;
+    stroke: var(--color-stock-50);
+    stroke-width: 5px;
+    stroke-linejoin: round;
+  }
+  .area-map__city.is-current .area-map__tag {
+    fill: var(--color-clay-600);
+  }
+  .area-map__marker {
+    transform-box: fill-box;
+    transform-origin: 50% 25%;
+    transition: rotate 0.9s var(--ease-out-expo);
+  }
+  .area-map__city:hover .area-map__marker,
+  .area-map__city:focus-visible .area-map__marker {
+    rotate: -8deg;
+    transition: rotate 0.45s var(--ease-out-expo);
+  }
+  .area-map__city:hover .area-map__label {
+    text-decoration: underline;
+  }
+  .area-map__city:focus-visible {
+    outline: none;
+  }
+  .area-map__city:focus-visible .area-map__label {
+    fill: var(--color-cabinet-800);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+  }
+  .area-map__city:focus-visible .area-map__tag {
+    stroke: var(--color-clay-600);
+    stroke-width: 2.5;
+  }
+  .area-map figcaption {
+    margin-top: 0.75rem;
+    font-size: var(--text-fine);
+    color: var(--fine);
+  }
+  .area-map__list {
+    display: none;
+  }
+  @media (max-width: 39.99rem) {
+    .area-map__svg {
+      display: none;
+    }
+    .area-map__list {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .area-map__marker {
+      transition: none;
+    }
+    .area-map__city:hover .area-map__marker,
+    .area-map__city:focus-visible .area-map__marker {
+      rotate: 0deg;
+    }
+  }
+</style>

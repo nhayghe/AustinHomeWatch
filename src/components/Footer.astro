@@ -1,0 +1,253 @@
+---
+/**
+ * Footer: deep green. Pillar columns, company and legal links, published
+ * service-area cities by region, the plain "what we are not" line, and the
+ * NAP string (phone only when BUSINESS_PHONE is set). No trust badges.
+ * Every link passes through the link helper; empty columns are dropped.
+ *
+ * Props
+ * - compact: legal links and NAP only (reducedNav pages).
+ *
+ * Usage: rendered by BaseLayout. Do not place it in pages.
+ */
+import { config } from '../config';
+import { NAP, NOT_WHAT_WE_DO_LINE, ROUTES, SITE } from '../data/site';
+import { footerColumns, legalNav } from '../data/nav';
+import { href, links } from '../lib/links';
+import { locationsByRegion } from '../lib/content';
+import { route } from '../data/site';
+
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+
+const columns = compact
+  ? []
+  : footerColumns
+      .map((col) => ({ heading: col.heading, href: col.href ? href(col.href) : null, items: links(col.items) }))
+      .filter((col) => col.items.length > 0 || col.href);
+
+const regions = compact
+  ? []
+  : locationsByRegion().map((r) => ({
+      label: r.label,
+      items: r.locations.map((l) => ({ href: route.location(l.data.slug), label: l.data.name })),
+    }));
+const areasHref = href(ROUTES.serviceAreas);
+const legal = links(legalNav);
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer tone-deep">
+  <div class="wrap">
+    {
+      !compact && (
+        <div class="site-footer__top">
+          <p class="site-footer__brand">
+            <span class="site-footer__wordmark">{SITE.brand}</span>
+            <span>Home watch for empty houses in and around Austin.</span>
+          </p>
+        </div>
+      )
+    }
+
+    {
+      (columns.length > 0 || regions.length > 0) && (
+        <div class="site-footer__grid">
+          {columns.map((col) => (
+            <nav class="site-footer__col" aria-label={col.heading}>
+              <h2 class="site-footer__heading">{col.href ? <a href={col.href}>{col.heading}</a> : col.heading}</h2>
+              {col.items.length > 0 && (
+                <ul role="list">
+                  {col.items.map((item) => (
+                    <li>
+                      <a href={item.href}>{item.label}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </nav>
+          ))}
+          {regions.length > 0 && (
+            <nav class="site-footer__col site-footer__areas" aria-label="Service areas">
+              <h2 class="site-footer__heading">{areasHref ? <a href={areasHref}>Service Areas</a> : 'Service Areas'}</h2>
+              {regions.map((region) => (
+                <div class="site-footer__region">
+                  <h3>{region.label}</h3>
+                  <ul role="list">
+                    {region.items.map((item) => (
+                      <li>
+                        <a href={item.href}>{item.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </nav>
+          )}
+        </div>
+      )
+    }
+
+    <div class="site-footer__base">
+      <p class="site-footer__not">{NOT_WHAT_WE_DO_LINE}</p>
+      <p class="site-footer__nap">
+        <span>{NAP.name}</span>
+        <span>{NAP.area}</span>
+        {config.phoneHref && (
+          <a class="tnum" href={config.phoneHref} data-placement="footer">
+            {config.phoneDisplay}
+          </a>
+        )}
+        {config.email && <a href={`mailto:${config.email}`}>{config.email}</a>}
+        <span>{NAP.web}</span>
+      </p>
+      <div class="site-footer__legal">
+        <p class="tnum">&copy; {year} {SITE.name}</p>
+        {
+          legal.length > 0 && (
+            <ul role="list">
+              {legal.map((item) => (
+                <li>
+                  <a href={item.href}>{item.label}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: clamp(3rem, 2.2rem + 3vw, 5rem) 2rem;
+    border-top: 1px solid var(--color-brass-400);
+    font-size: var(--text-meta);
+  }
+  .site-footer a {
+    color: var(--color-stock-100);
+    text-decoration-color: var(--color-cabinet-500);
+  }
+  .site-footer a:hover {
+    text-decoration-color: var(--color-brass-300);
+  }
+  .site-footer__top {
+    padding-bottom: 2.25rem;
+  }
+  .site-footer__brand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin: 0;
+    color: var(--muted);
+  }
+  .site-footer__wordmark {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--color-stock-50);
+  }
+  .site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr));
+    gap: 2.25rem 2rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--color-cabinet-700);
+  }
+  .site-footer__heading {
+    margin: 0 0 0.75rem;
+    font-family: var(--font-display);
+    font-size: 1.1875rem;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+    color: var(--color-stock-50);
+  }
+  .site-footer__heading a {
+    text-decoration: none;
+  }
+  .site-footer ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-footer__col li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    text-decoration: none;
+    color: var(--color-cabinet-200);
+  }
+  .site-footer__col li a:hover {
+    color: var(--color-stock-50);
+    text-decoration: underline;
+  }
+  .site-footer__areas {
+    grid-column: 1 / -1;
+  }
+  .site-footer__region {
+    display: grid;
+    grid-template-columns: minmax(9rem, 12rem) 1fr;
+    gap: 0.25rem 1.5rem;
+    align-items: baseline;
+    padding-block: 0.25rem;
+  }
+  .site-footer__region h3 {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-fine);
+    font-weight: 700;
+    color: var(--color-stock-100);
+  }
+  .site-footer__region ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+  }
+  .site-footer__base {
+    display: grid;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-cabinet-700);
+    color: var(--muted);
+  }
+  .site-footer__not {
+    margin: 0;
+    max-width: 68ch;
+    color: var(--color-stock-100);
+  }
+  .site-footer__nap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 0;
+  }
+  .site-footer__legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+  }
+  .site-footer__legal p {
+    margin: 0;
+  }
+  .site-footer__legal ul {
+    display: flex;
+    gap: 1.25rem;
+  }
+  .site-footer__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  @media (max-width: 40rem) {
+    .site-footer__region {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

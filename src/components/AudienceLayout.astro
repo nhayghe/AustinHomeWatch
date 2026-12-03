@@ -1,0 +1,144 @@
+---
+/**
+ * AudienceLayout: the audience template (PLAN 5.3). An audience page is a
+ * data file + MDX body in src/content/audiences/; this layout renders it.
+ * Used by src/pages/who-we-serve/[slug].astro.
+ *
+ * Order: Hero (h1, lede, audience tag) > MDX body (the core content) >
+ * sample report teaser (proof) > mid CTA > how it works > pricing summary >
+ * compact form (when showCompactForm) > locations for this audience >
+ * FAQ > related guides and links > closing CTA.
+ *
+ * Schema: Service + BreadcrumbList + FAQPage (from faqs).
+ *
+ * Props
+ * - entry: CollectionEntry<'audiences'>
+ * Slot: default = the rendered MDX body
+ */
+import BaseLayout from './BaseLayout.astro';
+import Hero from './Hero.astro';
+import Tag from './Tag.astro';
+import HookRail from './HookRail.astro';
+import Section from './Section.astro';
+import Prose from './Prose.astro';
+import CtaBand from './CtaBand.astro';
+import HowItWorksSteps from './HowItWorksSteps.astro';
+import SampleReport from './SampleReport.astro';
+import PricingTags from './PricingTags.astro';
+import CoverageNote from './CoverageNote.astro';
+import TrustStrip from './TrustStrip.astro';
+import Faq from './Faq.astro';
+import RelatedLinks from './RelatedLinks.astro';
+import ConsultForm from './forms/ConsultForm.astro';
+import { type Audience } from '../lib/content';
+import { guideLinks, locationLinks } from '../lib/links';
+import { service } from '../lib/schema';
+import { ROUTES, route } from '../data/site';
+
+interface Props {
+  entry: Audience;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const path = route.audience(d.slug);
+const cities = locationLinks(d.locations);
+const related = [...guideLinks(d.guides), ...d.related];
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  breadcrumbs={[{ label: 'Who We Serve', href: ROUTES.whoWeServe }, { label: d.name }]}
+  jsonLd={[service({ name: d.h1, description: d.description, path, serviceType: 'Home watch' })]}
+>
+  <Hero title={d.h1} lede={d.lede}>
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="aud-tag">
+      <p class="tag-title">{d.name}</p>
+      <p class="aud-tag__summary">{d.summary}</p>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper">
+    <Prose><slot /></Prose>
+  </Section>
+
+  <Section heading="What you get back after every visit" id="report">
+    <SampleReport variant="teaser" />
+  </Section>
+
+  <CtaBand variant="mid" />
+
+  <Section tone="paper" heading="How does home watch work?" id="how">
+    <HowItWorksSteps />
+  </Section>
+
+  <Section heading="Plans and pricing" id="pricing">
+    <PricingTags variant="compact" />
+  </Section>
+
+  {
+    d.showCompactForm && (
+      <Section tone="paper" heading="Book a free consult" id="consult">
+        <div class="aud-form">
+          <ConsultForm variant="compact" id={`consult-${d.slug}`} />
+          <div class="aud-form__aside">
+            <CoverageNote />
+            <TrustStrip layout="stack" />
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  {
+    cities.length > 0 && (
+      <Section heading={`Where ${d.name.toLowerCase()} use home watch`} id="areas" space="tight">
+        <HookRail label="Service areas" gap="tight">
+          {cities.map((c) => (
+            <Tag as="li" hang size="sm" tone="outline" href={c.href}>
+              <span class="tag-title">{c.label}</span>
+            </Tag>
+          ))}
+        </HookRail>
+      </Section>
+    )
+  }
+
+  <Faq items={d.faqs} tone="stock-deep" />
+
+  {
+    related.length > 0 && (
+      <Section id="related" space="tight">
+        <RelatedLinks heading="Keep reading" items={related} />
+      </Section>
+    )
+  }
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.aud-tag) {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .aud-tag__summary {
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+  }
+  .aud-form {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .aud-form__aside {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  @media (min-width: 60rem) {
+    .aud-form {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+  }
+</style>

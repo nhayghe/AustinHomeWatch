@@ -1,0 +1,283 @@
+/*
+ * The tag: the site's component language (CONVENTIONS section 3).
+ * An off-white label with clipped top corners and a punched eyelet, flat,
+ * optionally hanging from a hook rail by a short cord.
+ *
+ * Structure (rendered by src/components/Tag.astro):
+ *   .tag [.tag--sm|md|lg] [.tag--stock|outline|green] [.tag--hang] [.tag--swing] [.tag--settle]
+ *     .tag__cord > svg.tag__hook        (hang only, does not rotate)
+ *     .tag__shadow                      (drop-shadow filter; rotates around the eyelet)
+ *       .tag__body                      (clip-path shape + mask punches the eyelet hole)
+ *         .tag__eyelet                  (brass ring)
+ *         .tag__content                 (slot)
+ *
+ * clip-path clips box-shadow, so depth is a filter: drop-shadow() on the
+ * unclipped wrapper. The polygon has six vertices.
+ */
+
+.tag {
+  --c: 14px; /* corner clip */
+  --eyelet-y: 21px; /* eyelet centre from the top edge */
+  --eyelet-r: 5px; /* hole radius */
+  --ring: 2.5px; /* brass ring width */
+  --cord-len: 30px;
+  --swing: 2.5deg;
+  --tilt: 0deg;
+  --pad-x: 1.25rem;
+  --pad-b: 1.25rem;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  display: block;
+  min-width: 0;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  .tag {
+    /* Damped return swing: overshoots, comes back, settles. */
+    --ease-spring: linear(
+      0,
+      0.36 6%,
+      0.84 13%,
+      1.14 20%,
+      1.22 25%,
+      1.17 30%,
+      1.04 38%,
+      0.95 46%,
+      0.93 52%,
+      0.97 61%,
+      1.01 71%,
+      1.02 80%,
+      1
+    );
+  }
+}
+
+.tag--sm {
+  --c: 9px;
+  --eyelet-y: 14px;
+  --eyelet-r: 3.5px;
+  --ring: 2px;
+  --cord-len: 22px;
+  --swing: 4deg;
+  --pad-x: 0.9rem;
+  --pad-b: 0.8rem;
+}
+.tag--lg {
+  --c: 22px;
+  --eyelet-y: 31px;
+  --eyelet-r: 7px;
+  --ring: 3px;
+  --cord-len: 40px;
+  --swing: 1.2deg;
+  --pad-x: clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  --pad-b: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+}
+
+.tag__shadow {
+  position: relative;
+  z-index: 1;
+  filter: var(--tag-shadow);
+  transform-origin: 50% var(--eyelet-y);
+  rotate: var(--tilt);
+  transition: rotate 1.3s var(--ease-spring);
+}
+
+.tag__body {
+  --shape: polygon(
+    var(--c) 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% 100%,
+    0 100%,
+    0 var(--c)
+  );
+  position: relative;
+  display: block;
+  clip-path: var(--shape);
+  -webkit-mask: radial-gradient(
+    circle at 50% var(--eyelet-y),
+    transparent calc(var(--eyelet-r) - 0.5px),
+    #000 var(--eyelet-r)
+  );
+  mask: radial-gradient(circle at 50% var(--eyelet-y), transparent calc(var(--eyelet-r) - 0.5px), #000 var(--eyelet-r));
+  color: var(--fg);
+  text-decoration: none;
+}
+a.tag__body:hover {
+  text-decoration: none;
+}
+a.tag__body:focus-visible {
+  outline: none;
+}
+.tag__body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.tag__eyelet {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(var(--eyelet-y) - var(--eyelet-r) - var(--ring));
+  width: calc(2 * (var(--eyelet-r) + var(--ring)));
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  border: var(--ring) solid var(--color-brass-400);
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.tag__content {
+  position: relative;
+  z-index: 1;
+  padding: calc(var(--eyelet-y) + var(--eyelet-r) + var(--ring) + 0.7rem) var(--pad-x) var(--pad-b);
+}
+.tag--sm .tag__content {
+  padding-top: calc(var(--eyelet-y) + var(--eyelet-r) + var(--ring) + 0.45rem);
+}
+
+/* Tones ----------------------------------------------------------------- */
+
+/* Paper tag on a green field. */
+.tag--stock .tag__body {
+  background: var(--color-stock-50);
+}
+
+/* Paper tag on stock: hairline border drawn as an inset layer. */
+.tag--outline .tag__body {
+  background: var(--color-stock-400);
+}
+.tag--outline .tag__body::before {
+  inset: 1px;
+  background: var(--color-stock-50);
+  clip-path: polygon(
+    calc(var(--c) - 0.4px) 0,
+    calc(100% - var(--c) + 0.4px) 0,
+    100% calc(var(--c) - 0.4px),
+    100% 100%,
+    0 100%,
+    0 calc(var(--c) - 0.4px)
+  );
+}
+
+/* Green tag on stock. */
+.tag--green .tag__body {
+  background: var(--color-cabinet-800);
+}
+
+/* Hanging ---------------------------------------------------------------- */
+
+.tag--hang {
+  padding-top: var(--cord-len);
+}
+/* A standalone hanging tag gets a short rail stub; HookRail replaces it
+   with a full rail segment (its li::before rule wins). */
+.tag--hang::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5rem;
+  height: 1px;
+  translate: -50% 0;
+  background: var(--rail);
+}
+.tag__cord {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 1.5px;
+  height: calc(var(--cord-len) + var(--eyelet-y));
+  translate: -50% 0;
+  background: var(--cord);
+  pointer-events: none;
+}
+.tag__hook {
+  position: absolute;
+  top: -1px;
+  left: 50%;
+  width: 12px;
+  height: 14px;
+  translate: -3px 0;
+  overflow: visible;
+  color: var(--rail);
+}
+
+/* Motion: swing on hover and focus, settle once on load ------------------ */
+
+.tag--swing:hover .tag__shadow,
+.tag--swing:focus-within .tag__shadow {
+  rotate: calc(var(--tilt) - var(--swing));
+  transition: rotate 0.55s var(--ease-out-expo);
+}
+
+.tag--link:has(.tag__body:focus-visible) .tag__shadow {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+.tag--settle .tag__shadow {
+  animation: tag-settle 1.9s var(--ease-out-quart) 0.2s backwards;
+}
+
+@keyframes tag-settle {
+  0% {
+    rotate: calc(var(--tilt) + 6deg);
+  }
+  28% {
+    rotate: calc(var(--tilt) - 3deg);
+  }
+  50% {
+    rotate: calc(var(--tilt) + 1.5deg);
+  }
+  68% {
+    rotate: calc(var(--tilt) - 0.7deg);
+  }
+  84% {
+    rotate: calc(var(--tilt) + 0.25deg);
+  }
+  100% {
+    rotate: var(--tilt);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tag__shadow,
+  .tag--swing:hover .tag__shadow,
+  .tag--swing:focus-within .tag__shadow {
+    transition: none;
+    animation: none;
+    rotate: var(--tilt);
+  }
+}
+
+/* Lettering helpers for tag content -------------------------------------- */
+
+.tag-title {
+  display: block;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.tag--sm .tag-title {
+  font-size: 1.0625rem;
+}
+.tag--md .tag-title {
+  font-size: var(--text-h4);
+}
+.tag--lg .tag-title {
+  font-size: var(--text-h3);
+}
+.tag-meta {
+  display: block;
+  margin: 0.3rem 0 0;
+  font-size: var(--text-fine);
+  line-height: 1.4;
+  color: var(--muted);
+}

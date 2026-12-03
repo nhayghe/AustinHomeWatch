@@ -1,0 +1,143 @@
+---
+/**
+ * Hero for interior pages: full-bleed green field, H1, lede, the CTA pair,
+ * the trust strip, and an optional `aside` slot for a hanging tag. The home
+ * page composes its own hero from the same parts (Tag, HookRail,
+ * SampleReport variant="tag", TrustStrip, the .btn classes).
+ *
+ * Props
+ * - title:          the page H1 (exactly one per page)
+ * - lede:           one or two sentences under the H1
+ * - primaryHref:    default /book-a-consult/   (dropped if the page does not exist)
+ * - primaryLabel:   default CTA.primary        (fixed label; do not invent wording)
+ * - secondaryHref:  default /home-watch/pricing/; pass null to hide
+ * - secondaryLabel: default CTA.secondary
+ * - trust:          show TrustStrip under the CTAs (default true)
+ *
+ * Slots
+ * - default: extra content under the lede (a short list, a note)
+ * - aside:   a hanging tag, e.g. <Tag hang settle size="lg">...</Tag>
+ *
+ * Usage
+ *   <Hero title="Home Watch in Lakeway, TX" lede={entry.data.angle}>
+ *     <Tag slot="aside" hang settle size="lg">...</Tag>
+ *   </Hero>
+ */
+import TrustStrip from './TrustStrip.astro';
+import { CTA, ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+interface Props {
+  title: string;
+  lede?: string;
+  primaryHref?: string;
+  primaryLabel?: string;
+  secondaryHref?: string | null;
+  secondaryLabel?: string;
+  trust?: boolean;
+}
+
+const {
+  title,
+  lede,
+  primaryHref = ROUTES.book,
+  primaryLabel = CTA.primary,
+  secondaryHref = ROUTES.pricing,
+  secondaryLabel = CTA.secondary,
+  trust = true,
+} = Astro.props;
+
+const primary = href(primaryHref);
+const secondary = secondaryHref === null ? null : href(secondaryHref);
+const hasAside = Astro.slots.has('aside');
+---
+
+<section class:list={['hero', 'tone-green', { 'hero--aside': hasAside }]} aria-labelledby="page-title">
+  <div class="hero__inner wrap">
+    <div class="hero__text">
+      <h1 id="page-title">{title}</h1>
+      {lede && <p class="hero__lede lead">{lede}</p>}
+      {Astro.slots.has('default') && <div class="hero__extra"><slot /></div>}
+      {
+        (primary || secondary) && (
+          <div class="hero__actions">
+            {primary && (
+              <a class="btn btn-primary btn-lg" href={primary}>
+                {primaryLabel}
+              </a>
+            )}
+            {secondary && (
+              <a class="btn btn-secondary btn-lg" href={secondary}>
+                {secondaryLabel}
+              </a>
+            )}
+          </div>
+        )
+      }
+      {trust && <TrustStrip class="hero__trust" />}
+    </div>
+    {
+      hasAside && (
+        <div class="hero__aside">
+          <slot name="aside" />
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .hero {
+    overflow-x: clip;
+  }
+  .hero__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2rem, 1.4rem + 2.6vw, 4rem) clamp(3rem, 2.2rem + 3.5vw, 5.5rem);
+  }
+  .hero__text {
+    max-width: 46rem;
+  }
+  .hero h1 {
+    margin: 0;
+    color: var(--color-stock-50);
+  }
+  .hero__lede {
+    margin: 1.25rem 0 0;
+    max-width: 36em;
+    color: var(--color-stock-100);
+  }
+  .hero__extra {
+    margin-top: 1.25rem;
+    color: var(--color-stock-100);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+  .hero :global(.hero__trust) {
+    margin-top: 2.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  .hero__aside {
+    min-width: 0;
+  }
+  @media (max-width: 30rem) {
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+  @media (min-width: 60rem) {
+    .hero--aside .hero__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(2.5rem, 4vw, 5rem);
+      align-items: start;
+    }
+    .hero--aside .hero__aside {
+      margin-top: calc(-1 * clamp(2rem, 1.4rem + 2.6vw, 4rem));
+    }
+  }
+</style>

@@ -1,0 +1,139 @@
+---
+/**
+ * ConsultForm: the booked-consult lead form (PLAN 7.3). Address is NOT asked.
+ * Fields: name*, phone*, email, city* (published service areas + Other),
+ * home status*, preferred contact, message, plus a texting consent line.
+ * A hidden `plan` field is filled from ?plan= (pricing CTAs link with it).
+ *
+ * Props
+ * - variant: 'full' (default, /book-a-consult/ and /contact/)
+ *            'compact' (embedded on the pillar and top locations: drops the
+ *            optional preferred-contact and message fields)
+ * - city:    preselect a city name (location pages)
+ * - id:      unique id prefix if two forms share a page (default 'consult')
+ *
+ * Usage
+ *   <ConsultForm />
+ *   <ConsultForm variant="compact" city="Lakeway" />
+ */
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import { publishedLocations } from '../../lib/content';
+import { CTA, ROUTES } from '../../data/site';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  city?: string;
+  id?: string;
+}
+const { variant = 'full', city, id = 'consult' } = Astro.props;
+
+const cityOptions = [
+  ...publishedLocations.map((l) => ({ value: l.data.name, label: l.data.name })).sort((a, b) => a.label.localeCompare(b.label)),
+  { value: 'Other', label: 'Somewhere else nearby' },
+];
+const homeStatus = [
+  { value: 'second-home', label: 'Second home' },
+  { value: 'vacant-for-sale', label: 'Vacant and for sale' },
+  { value: 'estate', label: 'Estate or probate home' },
+  { value: 'traveling', label: 'I am traveling' },
+  { value: 'relocating', label: 'I moved and the house has not sold' },
+];
+const contact = [
+  { value: 'call', label: 'Call' },
+  { value: 'text', label: 'Text' },
+  { value: 'email', label: 'Email' },
+];
+---
+
+<FormShell
+  formType="consult"
+  id={id}
+  thankYou={ROUTES.thankYouConsult}
+  submitLabel={CTA.primaryShort}
+  layout="two"
+  successTitle="Got it. We will be in touch to set up your consult."
+  successBody="We will reach you the way you asked. At the consult we confirm your address is covered and go over your house, before any payment."
+>
+  <Field
+    idPrefix={id}
+    name="name"
+    label="Your name"
+    required
+    autocomplete="name"
+    errorMissing="Enter your name so we know who to ask for."
+  />
+  <Field
+    idPrefix={id}
+    name="phone"
+    label="Phone"
+    type="tel"
+    required
+    autocomplete="tel"
+    inputmode="tel"
+    errorMissing="Enter your phone number so we can reach you about the consult."
+    errorInvalid="Enter a 10-digit phone number, area code first."
+  />
+  <Field
+    idPrefix={id}
+    name="email"
+    label="Email"
+    type="email"
+    autocomplete="email"
+    inputmode="email"
+    errorInvalid="Enter an email address with an @ and a domain, like name@example.com."
+  />
+  {
+    cityOptions.length > 1 ? (
+      <Field
+        idPrefix={id}
+        name="city"
+        label="Where is the house?"
+        hint="Just the city. We ask for the address on the call."
+        type="select"
+        required
+        options={cityOptions}
+        value={city}
+        errorMissing="Choose the city the house is in, or Somewhere else nearby."
+      />
+    ) : (
+      <Field
+        idPrefix={id}
+        name="city"
+        label="Where is the house?"
+        hint="Just the city. We ask for the address on the call."
+        required
+        autocomplete="address-level2"
+        errorMissing="Enter the city the house is in."
+      />
+    )
+  }
+  <Field
+    idPrefix={id}
+    name="home_status"
+    label="What is going on with the house?"
+    type="select"
+    required
+    options={homeStatus}
+    wide={variant === 'compact'}
+    errorMissing="Choose the one that fits best. You can explain more on the call."
+  />
+  {
+    variant === 'full' && (
+      <>
+        <Field
+          idPrefix={id}
+          name="preferred_contact"
+          label="How should we reach you?"
+          type="radio"
+          options={contact}
+        />
+        <Field idPrefix={id} name="message" label="Anything we should know?" type="textarea" rows={4} />
+      </>
+    )
+  }
+  <p class="form__consent field--wide" slot="after-submit">
+    If you choose text, you agree we may text you about your consult. Message and data rates may apply.
+  </p>
+</FormShell>
+

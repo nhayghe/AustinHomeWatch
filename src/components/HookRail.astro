@@ -1,0 +1,100 @@
+---
+/**
+ * HookRail: a hairline brass rail with tags hanging from it. Each wrapped row
+ * draws its own rail, so it reads on a 375px phone and on desktop.
+ *
+ * Children must be <Tag as="li" hang ...> elements.
+ *
+ * Props
+ * - layout: 'flow' (tags size to content, wrap; default)
+ *           'grid' (equal columns of at least `min`, stack on phones)
+ * - min:    minimum column width for grid, CSS length (default '16rem')
+ * - gap:    'tight' | 'normal' (default) | 'loose'
+ * - vary:   vary the resting tilt of each tag slightly (default true)
+ * - label:  accessible name for the list (aria-label)
+ * - class
+ *
+ * Usage
+ *   <HookRail label="Service areas near Lakeway">
+ *     <Tag as="li" hang size="sm" tone="outline" href="/service-areas/bee-cave/">
+ *       <span class="tag-title">Bee Cave</span>
+ *     </Tag>
+ *   </HookRail>
+ */
+interface Props {
+  layout?: 'flow' | 'grid';
+  min?: string;
+  gap?: 'tight' | 'normal' | 'loose';
+  vary?: boolean;
+  label?: string;
+  class?: string;
+}
+const { layout = 'flow', min = '16rem', gap = 'normal', vary = true, label, class: className } = Astro.props;
+---
+
+<ul
+  class:list={['hook-rail', `hook-rail--${layout}`, `hook-rail--gap-${gap}`, { 'hook-rail--vary': vary }, className]}
+  style={layout === 'grid' ? `--rail-min: ${min}` : undefined}
+  aria-label={label}
+  role="list"
+>
+  <slot />
+</ul>
+
+<style>
+  .hook-rail {
+    --gap-x: 1rem;
+    --gap-y: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--gap-y) var(--gap-x);
+  }
+  .hook-rail--gap-tight {
+    --gap-x: 0.75rem;
+    --gap-y: 1.25rem;
+  }
+  .hook-rail--gap-loose {
+    --gap-x: 1.5rem;
+    --gap-y: 2.5rem;
+  }
+  .hook-rail--grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--rail-min)), 1fr));
+    align-items: start;
+  }
+  .hook-rail > :global(li) {
+    position: relative;
+  }
+  /* The rail: each tag carries its own segment, overlapping half the gap on
+     both sides so a row reads as one continuous rail. */
+  .hook-rail > :global(li)::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: calc(var(--gap-x) / -2);
+    right: calc(var(--gap-x) / -2);
+    width: auto;
+    translate: none;
+    height: 1px;
+    background: var(--rail);
+  }
+  .hook-rail--vary > :global(li:nth-child(4n + 1)) {
+    --tilt: -1.2deg;
+  }
+  .hook-rail--vary > :global(li:nth-child(4n + 2)) {
+    --tilt: 0.8deg;
+  }
+  .hook-rail--vary > :global(li:nth-child(4n + 3)) {
+    --tilt: -0.4deg;
+  }
+  .hook-rail--vary > :global(li:nth-child(4n + 4)) {
+    --tilt: 1.4deg;
+  }
+  .hook-rail--grid.hook-rail--vary > :global(li) {
+    --tilt: 0deg;
+  }
+</style>

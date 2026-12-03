@@ -1,0 +1,439 @@
+@import 'tailwindcss';
+@import './tag.css';
+@import './forms.css';
+
+/*
+ * Austin Managed design tokens: the key cabinet.
+ * Green owns whole regions (hero, CTA bands, footer). Stock is the reading
+ * ground and tag paper. Clay is the one live thing in view. Brass is
+ * decorative only (eyelets, hook rails), never text.
+ *
+ * Contrast (WCAG 2.1 AA), verified by scripts/check-contrast.mjs (runs in
+ * `npm run check:all`, fails below the minimum). Pairs in use:
+ *
+ *   fg          hex     on bg          hex      ratio  min    usage
+ *   ink-900     #1a2420 on stock-50    #fbf8f2  15.04  min 4.5  body on tag paper
+ *   ink-900     #1a2420 on stock-100   #f5f1e8  14.14  min 4.5  body on reading ground
+ *   ink-900     #1a2420 on stock-200   #ece6d8  12.81  min 4.5  body on deep stock band
+ *   ink-600     #485650 on stock-50    #fbf8f2   7.28  min 4.5  secondary text
+ *   ink-600     #485650 on stock-100   #f5f1e8   6.84  min 4.5  secondary text
+ *   ink-600     #485650 on stock-200   #ece6d8   6.20  min 4.5  secondary text
+ *   ink-500     #5b6862 on stock-50    #fbf8f2   5.50  min 4.5  placeholder, fine print
+ *   ink-500     #5b6862 on stock-100   #f5f1e8   5.17  min 4.5  fine print
+ *   cabinet-800 #1b3f36 on stock-50    #fbf8f2  10.94  min 4.5  links, green text on paper
+ *   cabinet-800 #1b3f36 on stock-100   #f5f1e8  10.29  min 4.5  links, green text
+ *   cabinet-800 #1b3f36 on stock-200   #ece6d8   9.32  min 4.5  links on deep stock
+ *   clay-700    #9a4220 on stock-50    #fbf8f2   6.24  min 4.5  clay text, flags
+ *   clay-700    #9a4220 on stock-100   #f5f1e8   5.87  min 4.5  clay text, flags
+ *   clay-700    #9a4220 on stock-200   #ece6d8   5.32  min 4.5  clay text, flags
+ *   stock-50    #fbf8f2 on cabinet-800 #1b3f36  10.94  min 4.5  text on green tag
+ *   stock-50    #fbf8f2 on clay-600    #b4532a   4.70  min 4.5  primary button
+ *   stock-50    #fbf8f2 on clay-700    #9a4220   6.24  min 4.5  primary button hover
+ *   clay-700    #9a4220 on clay-100    #f6e1d4   5.24  min 4.5  flag text on clay tint
+ *   stock-100   #f5f1e8 on cabinet-800 #1b3f36  10.29  min 4.5  body on field
+ *   stock-100   #f5f1e8 on cabinet-900 #14302a  12.54  min 4.5  body on footer
+ *   cabinet-200 #bcd3c7 on cabinet-800 #1b3f36   7.33  min 4.5  secondary text on field
+ *   cabinet-200 #bcd3c7 on cabinet-900 #14302a   8.94  min 4.5  secondary text on footer
+ *   cabinet-200 #bcd3c7 on cabinet-700 #24503f   5.79  min 4.5  secondary text on raised green
+ *   clay-300    #eba582 on cabinet-800 #1b3f36   5.65  min 4.5  live marker text on green
+ *   ink-400     #76817c on stock-50    #fbf8f2   3.81  min 3  form field borders
+ *   ink-400     #76817c on stock-100   #f5f1e8   3.58  min 3  form field borders
+ *   cabinet-800 #1b3f36 on stock-100   #f5f1e8  10.29  min 3  focus ring on stock
+ *   brass-300   #d8be8e on cabinet-800 #1b3f36   6.45  min 3  focus ring on green
+ *   brass-300   #d8be8e on cabinet-900 #14302a   7.86  min 3  focus ring on footer
+ */
+
+@theme static {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+
+  --color-cabinet-950: #0e241f;
+  --color-cabinet-900: #14302a;
+  --color-cabinet-800: #1b3f36;
+  --color-cabinet-700: #24503f;
+  --color-cabinet-600: #33664f;
+  --color-cabinet-500: #4f7d69;
+  --color-cabinet-300: #9db8ab;
+  --color-cabinet-200: #bcd3c7;
+  --color-cabinet-100: #dde9e2;
+  --color-cabinet-50: #eef4f0;
+
+  --color-stock-50: #fbf8f2;
+  --color-stock-100: #f5f1e8;
+  --color-stock-200: #ece6d8;
+  --color-stock-300: #ddd4c1;
+  --color-stock-400: #c4b89e;
+
+  --color-ink-900: #1a2420;
+  --color-ink-700: #33403a;
+  --color-ink-600: #485650;
+  --color-ink-500: #5b6862;
+  --color-ink-400: #76817c;
+
+  --color-clay-300: #eba582;
+  --color-clay-500: #c25f33;
+  --color-clay-600: #b4532a;
+  --color-clay-700: #9a4220;
+  --color-clay-100: #f6e1d4;
+
+  --color-brass-300: #d8be8e;
+  --color-brass-400: #b9975b;
+  --color-brass-600: #8e7240;
+
+  --font-display: var(--font-besley), Georgia, serif;
+  --font-sans: var(--font-atkinson), Arial, sans-serif;
+
+  --text-*: initial;
+  --text-fine: 0.875rem;
+  --text-fine--line-height: 1.45;
+  --text-meta: 1rem;
+  --text-meta--line-height: 1.5;
+  --text-body: clamp(1.125rem, 1.08rem + 0.2vw, 1.1875rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 1.14rem + 0.48vw, 1.4375rem);
+  --text-lead--line-height: 1.5;
+  --text-h4: clamp(1.25rem, 1.18rem + 0.3vw, 1.375rem);
+  --text-h4--line-height: 1.3;
+  --text-h3: clamp(1.4375rem, 1.24rem + 0.85vw, 1.875rem);
+  --text-h3--line-height: 1.2;
+  --text-h2: clamp(1.875rem, 1.42rem + 1.9vw, 2.875rem);
+  --text-h2--line-height: 1.1;
+  --text-h1: clamp(2.375rem, 1.55rem + 3.5vw, 4.25rem);
+  --text-h1--line-height: 1.04;
+  --text-display: clamp(2.75rem, 1.55rem + 5.1vw, 6rem);
+  --text-display--line-height: 1;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+  --breakpoint-sm: 30rem;
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+  --breakpoint-xl: 80rem;
+}
+
+/* ------------------------------------------------------------------
+ * Ground tones. Every region declares its ground; components read the
+ * semantic variables so they work on green and on stock without props.
+ * ------------------------------------------------------------------ */
+@layer base {
+  :root,
+  .tone-stock,
+  .tone-paper,
+  .tone-stock-deep {
+    --ground: var(--color-stock-100);
+    --fg: var(--color-ink-900);
+    --muted: var(--color-ink-600);
+    --fine: var(--color-ink-500);
+    --rule: var(--color-stock-300);
+    --rule-strong: var(--color-stock-400);
+    --link: var(--color-cabinet-800);
+    --link-deco: var(--color-cabinet-500);
+    --accent: var(--color-clay-700);
+    --focus: var(--color-cabinet-800);
+    --rail: var(--color-brass-600);
+    --cord: var(--color-ink-600);
+    --tag-shadow: drop-shadow(0 1px 1px rgb(26 36 32 / 0.12)) drop-shadow(0 6px 10px rgb(26 36 32 / 0.12));
+  }
+  .tone-paper {
+    --ground: var(--color-stock-50);
+  }
+  .tone-stock-deep {
+    --ground: var(--color-stock-200);
+    --rule: var(--color-stock-400);
+  }
+  .tone-green,
+  .tone-deep {
+    --ground: var(--color-cabinet-800);
+    --fg: var(--color-stock-100);
+    --muted: var(--color-cabinet-200);
+    --fine: var(--color-cabinet-200);
+    --rule: var(--color-cabinet-600);
+    --rule-strong: var(--color-cabinet-500);
+    --link: var(--color-stock-50);
+    --link-deco: var(--color-brass-300);
+    --accent: var(--color-clay-300);
+    --focus: var(--color-brass-300);
+    --rail: var(--color-brass-400);
+    --cord: var(--color-cabinet-200);
+    --tag-shadow: drop-shadow(0 1px 1px rgb(6 18 15 / 0.35)) drop-shadow(0 10px 14px rgb(6 18 15 / 0.38));
+  }
+  .tone-deep {
+    --ground: var(--color-cabinet-900);
+  }
+  .tone-stock,
+  .tone-paper,
+  .tone-stock-deep,
+  .tone-green,
+  .tone-deep {
+    background-color: var(--ground);
+    color: var(--fg);
+  }
+
+  html {
+    background: var(--color-stock-100);
+    color: var(--color-ink-900);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scrollbar-color: var(--color-cabinet-600) var(--color-stock-200);
+    scroll-padding-top: 6rem;
+    hanging-punctuation: first last;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html:focus-within {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    font-weight: 400;
+    caret-color: var(--color-clay-600);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background-color: var(--color-brass-300);
+    color: var(--color-ink-900);
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+    letter-spacing: -0.012em;
+    color: inherit;
+  }
+  h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: -0.022em;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: -0.018em;
+  }
+  h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  h4 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+  }
+  p,
+  li,
+  dd {
+    text-wrap: pretty;
+  }
+  a {
+    color: var(--link);
+    text-decoration-line: underline;
+    text-decoration-color: var(--link-deco);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition: text-decoration-color 160ms var(--ease-out-quart), text-decoration-thickness 160ms var(--ease-out-quart);
+  }
+  a:hover {
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+  strong,
+  b {
+    font-weight: 700;
+  }
+  hr {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  input,
+  select,
+  textarea,
+  button {
+    font: inherit;
+    color: inherit;
+  }
+  summary {
+    cursor: pointer;
+  }
+  img,
+  svg {
+    max-width: 100%;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Utilities shared by every page author.
+ * ------------------------------------------------------------------ */
+@utility tnum {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@utility wrap {
+  width: 100%;
+  max-width: 78rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+}
+@utility wrap-narrow {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.125rem, 4vw, 2.5rem);
+}
+@utility measure {
+  max-width: 68ch;
+}
+@utility muted {
+  color: var(--muted);
+}
+@utility fine {
+  font-size: var(--text-fine);
+  line-height: var(--text-fine--line-height);
+  color: var(--fine);
+}
+@utility lead {
+  font-size: var(--text-lead);
+  line-height: var(--text-lead--line-height);
+}
+@utility display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: var(--text-display--line-height);
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+@utility visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+@utility section-y {
+  padding-block: clamp(3.5rem, 2.4rem + 4.5vw, 7rem);
+}
+@utility section-y-tight {
+  padding-block: clamp(2.5rem, 1.9rem + 2.5vw, 4.25rem);
+}
+@utility stack {
+  & > * + * {
+    margin-block-start: 1em;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Buttons. One clay button per view: .btn-primary. Everything else is
+ * .btn-secondary or a text link.
+ * ------------------------------------------------------------------ */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55em;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border-radius: 3px;
+    border: 2px solid transparent;
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.005em;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background-color 180ms var(--ease-out-quart),
+      border-color 180ms var(--ease-out-quart),
+      color 180ms var(--ease-out-quart),
+      translate 180ms var(--ease-out-quart);
+  }
+  .btn:hover {
+    text-decoration: none;
+  }
+  .btn:active {
+    translate: 0 1px;
+  }
+  .btn-primary {
+    background-color: var(--color-clay-600);
+    color: var(--color-stock-50);
+  }
+  .btn-primary:hover {
+    background-color: var(--color-clay-700);
+    color: var(--color-stock-50);
+  }
+  .btn-secondary {
+    background-color: transparent;
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+  .btn-secondary:hover {
+    background-color: var(--fg);
+    color: var(--ground);
+  }
+  .btn-lg {
+    min-height: 3.5rem;
+    padding: 0.85rem 1.6rem;
+    font-size: 1.0625rem;
+  }
+  .btn-block {
+    width: 100%;
+  }
+  .btn[disabled],
+  .btn[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    translate: none;
+  }
+
+  /* A quiet arrow link: "See the full checklist" */
+  .link-arrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    min-height: 2.75rem;
+    font-weight: 700;
+  }
+  .link-arrow svg {
+    flex: none;
+    transition: translate 200ms var(--ease-out-expo);
+  }
+  .link-arrow:hover svg {
+    translate: 3px 0;
+  }
+
+  /* Hairline hook rail used as a section rule. */
+  .rail-rule {
+    height: 1px;
+    background: var(--rail);
+    border: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

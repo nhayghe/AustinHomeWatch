@@ -1,0 +1,85 @@
+---
+/**
+ * CityTags: published locations grouped by region, each city a small
+ * hanging tag linking to its page. Unpublished (Tier 3) cities never appear.
+ *
+ * Props
+ * - tone:         'outline' (on stock, default) | 'stock' (on green)
+ * - exclude:      slug to leave out (the current city)
+ * - headingLevel: level for region names (default 3)
+ * - regions:      show region headings (default true)
+ * - cities:       override the list (styleguide demos only); unlinked when
+ *                 the city page does not exist
+ *
+ * Usage
+ *   <CityTags />
+ *   <CityTags tone="stock" exclude="lakeway" />
+ */
+import Tag from './Tag.astro';
+import HookRail from './HookRail.astro';
+import { REGIONS, locationsByRegion } from '../lib/content';
+import { route } from '../data/site';
+
+interface Props {
+  tone?: 'outline' | 'stock';
+  exclude?: string;
+  headingLevel?: 2 | 3 | 4;
+  regions?: boolean;
+  cities?: { slug: string; name: string; region: string }[];
+}
+const { tone = 'outline', exclude, headingLevel = 3, regions = true, cities } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3' | 'h4';
+type Item = { slug: string; name: string };
+const source: { label: string; locations: Item[] }[] = cities
+  ? REGIONS.map((r) => ({
+      label: r.label,
+      locations: cities.filter((c) => c.region === r.id).sort((a, b) => a.name.localeCompare(b.name)),
+    }))
+  : locationsByRegion().map((g) => ({
+      label: g.label,
+      locations: g.locations.map((l) => ({ slug: l.data.slug, name: l.data.name })),
+    }));
+const groups = source
+  .map((g) => ({ ...g, locations: g.locations.filter((l) => l.slug !== exclude) }))
+  .filter((g) => g.locations.length > 0);
+---
+
+{
+  groups.length > 0 && (
+    <div class="city-tags">
+      {groups.map((g) => (
+        <div class="city-tags__region">
+          {regions && <H class="city-tags__heading">{g.label}</H>}
+          <HookRail gap="tight" label={`${g.label} service areas`}>
+            {g.locations.map((l) => (
+              <Tag as="li" hang size="sm" tone={tone} href={route.location(l.slug)}>
+                <span class="tag-title">{l.name}</span>
+              </Tag>
+            ))}
+          </HookRail>
+        </div>
+      ))}
+    </div>
+  )
+}
+
+<style>
+  .city-tags {
+    display: grid;
+    gap: 2rem;
+  }
+  .city-tags__heading {
+    margin: 0 0 0.85rem;
+    font-size: var(--text-h4);
+  }
+  .city-tags :global(.tag) {
+    min-width: 7.5rem;
+  }
+  .city-tags :global(.tag__content) {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 4.5rem;
+    text-align: center;
+  }
+</style>

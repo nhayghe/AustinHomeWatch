@@ -1,0 +1,15 @@
+---
+/** Shell only. The real terms are written in Phase 1 (see CHECKPOINT.md). */
+import LegalShell from '../components/LegalShell.astro';
+import { TERMS_AT_CONSULT } from '../data/site';
+---
+
+<LegalShell
+  heading="Terms"
+  title="Website Terms of Use | Austin Managed Home Watch, Austin TX"
+  description="Read the terms for using the Austin Managed Home Watch website. Service terms for home watch clients are confirmed in writing at the consult, before service."
+>
+  <p>
+    We are writing the terms for using this website now. {TERMS_AT_CONSULT}
+  </p>
+</LegalShell>

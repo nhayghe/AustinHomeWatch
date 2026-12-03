@@ -1,0 +1,68 @@
+---
+/**
+ * Icon: the authored icon set. There is deliberately no shield or badge icon
+ * (CONVENTIONS section 1). One stroke weight (1.75 on a 24 grid), round
+ * caps and joins, currentColor. Never use emoji or unicode glyphs as icons.
+ *
+ * Props
+ * - name:  see ICONS below
+ * - size:  CSS length (default '1.25em')
+ * - label: accessible name; omit for decorative icons (aria-hidden)
+ * - class
+ *
+ * Usage
+ *   <Icon name="check" />
+ *   <Icon name="pin" label="GPS check-in" />
+ */
+const ICONS = {
+  check: '<path d="M4.5 12.5l4.5 4.5L19.5 6.5"/>',
+  flag: '<path d="M5.5 21V3.5"/><path d="M5.5 4h11.2l-2.4 4.25 2.4 4.25H5.5"/>',
+  camera:
+    '<path d="M3.5 8.5A1.5 1.5 0 0 1 5 7h2.6l1.6-2.5h5.6L16.4 7H19a1.5 1.5 0 0 1 1.5 1.5v9A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/><circle cx="12" cy="12.75" r="3.5"/>',
+  pin: '<path d="M12 21s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.25"/>',
+  home: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.75 9.5V20h12.5V9.5"/><path d="M10 20v-5.5h4V20"/>',
+  'arrow-right': '<path d="M4.5 12h14.5"/><path d="M13.5 6.5 19 12l-5.5 5.5"/>',
+  menu: '<path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/>',
+  close: '<path d="M6 6l12 12"/><path d="M18 6 6 18"/>',
+  phone:
+    '<path d="M6.6 3.5h2.6l1.4 4.2-2 1.3a11 11 0 0 0 6.4 6.4l1.3-2 4.2 1.4v2.6a2 2 0 0 1-2.2 2A16.5 16.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/>',
+  clock: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  calendar:
+    '<rect x="3.75" y="5.25" width="16.5" height="15" rx="1.5"/><path d="M3.75 9.75h16.5"/><path d="M8 3.25v4"/><path d="M16 3.25v4"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="m4 6.5 8 6.25 8-6.25"/>',
+  thermometer:
+    '<path d="M10 14.2V5a2 2 0 0 1 4 0v9.2a4 4 0 1 1-4 0z"/><path d="M12 10.5v6"/>',
+  doc: '<path d="M6.5 3.5h7.5l4 4v13h-11.5z"/><path d="M13.5 3.5v4.5h4.5"/><path d="M9.5 12.5h5"/><path d="M9.5 16h5"/>',
+  key: '<circle cx="8" cy="15.5" r="4"/><path d="m11 12.5 8.5-8.5"/><path d="m16.5 7 2.5 2.5"/><path d="m14 9.5 2 2"/>',
+  alert: '<path d="M12 4 21 19.5H3z"/><path d="M12 10v4.25"/><path d="M12 17v.01"/>',
+} as const;
+
+export type IconName = keyof typeof ICONS;
+
+interface Props {
+  name: IconName;
+  size?: string;
+  label?: string;
+  class?: string;
+}
+
+const { name, size = '1.25em', label, class: className } = Astro.props;
+const body = ICONS[name];
+---
+
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  focusable="false"
+  set:html={body}
+/>

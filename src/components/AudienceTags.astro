@@ -1,0 +1,65 @@
+---
+/**
+ * AudienceTags: published audience pages as hanging tags (name + summary).
+ * Tag size follows the content, so a rail of audiences is not a row of
+ * identical cards. Renders nothing until an audience is published.
+ *
+ * Props
+ * - slugs: which audiences, in this order (default: all published)
+ * - tone:  'outline' (on stock, default) | 'stock' (on green) | 'green'
+ * - summaries: show the one-line summary (default true)
+ * - items: override the list (styleguide demos only); unlinked when the page does not exist
+ *
+ * Usage
+ *   <AudienceTags />
+ *   <AudienceTags slugs={['second-home-owners', 'snowbirds']} />
+ */
+import Tag from './Tag.astro';
+import HookRail from './HookRail.astro';
+import { publishedAudiences } from '../lib/content';
+import { route } from '../data/site';
+
+interface Item {
+  slug: string;
+  name: string;
+  summary: string;
+}
+interface Props {
+  slugs?: string[];
+  tone?: 'outline' | 'stock' | 'green';
+  summaries?: boolean;
+  items?: Item[];
+}
+const { slugs, tone = 'outline', summaries = true, items } = Astro.props;
+const all: Item[] = items ?? publishedAudiences.map((a) => ({ slug: a.data.slug, name: a.data.name, summary: a.data.summary }));
+const list = slugs ? slugs.map((s) => all.find((a) => a.slug === s)).filter((a): a is Item => Boolean(a)) : all;
+---
+
+{
+  list.length > 0 && (
+    <div class="audience-tags">
+    <HookRail label="Who we serve" gap="loose">
+      {list.map((a) => (
+        <Tag as="li" hang tone={tone} size={summaries && a.summary.length > 90 ? 'md' : 'sm'} href={route.audience(a.slug)} class="audience-tag">
+          <span class="tag-title">{a.name}</span>
+          {summaries && <span class="audience-tag__summary">{a.summary}</span>}
+        </Tag>
+      ))}
+    </HookRail>
+    </div>
+  )
+}
+
+<style>
+  .audience-tags :global(.audience-tag) {
+    flex: 1 1 15.5rem;
+    max-width: 22rem;
+  }
+  .audience-tag__summary {
+    display: block;
+    margin-top: 0.45rem;
+    font-size: var(--text-meta);
+    line-height: 1.45;
+    color: var(--muted);
+  }
+</style>

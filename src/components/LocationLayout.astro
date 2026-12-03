@@ -1,0 +1,280 @@
+---
+/**
+ * LocationLayout: the mandatory location template (PLAN 5.2). A city page is
+ * a data file in src/content/locations/; this layout renders it. Used by
+ * src/pages/service-areas/[slug].astro. Do not build city pages by hand.
+ *
+ * Order: Hero (H1 "Home Watch in {City}, TX", angle, city tag) > intro +
+ * housing fact > neighborhoods > risk profile > logistics + anchor > who
+ * buys here > MDX body > mid CTA > how it works > checklist summary >
+ * pricing summary > coverage note (+ compact form when showCompactForm) >
+ * FAQ (cityFaqs) > nearby areas + related audiences and guides > closing CTA.
+ *
+ * Schema: Service (areaServed = city) + BreadcrumbList + FAQPage.
+ *
+ * Props
+ * - entry: CollectionEntry<'locations'>
+ * Slot: default = the rendered MDX body (extra unique prose)
+ */
+import BaseLayout from './BaseLayout.astro';
+import Hero from './Hero.astro';
+import Tag from './Tag.astro';
+import Section from './Section.astro';
+import Prose from './Prose.astro';
+import CtaBand from './CtaBand.astro';
+import HowItWorksSteps from './HowItWorksSteps.astro';
+import ChecklistSummary from './ChecklistSummary.astro';
+import PricingTags from './PricingTags.astro';
+import CoverageNote from './CoverageNote.astro';
+import Faq from './Faq.astro';
+import NearbyAreas from './NearbyAreas.astro';
+import RelatedLinks from './RelatedLinks.astro';
+import ConsultForm from './forms/ConsultForm.astro';
+import TrustStrip from './TrustStrip.astro';
+import { regionLabel, type Location } from '../lib/content';
+import { audienceLinks, guideLinks, href } from '../lib/links';
+import { renderBlocks } from '../lib/markdown';
+import { service } from '../lib/schema';
+import { ROUTES, route } from '../data/site';
+
+interface Props {
+  entry: Location;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const city = d.name;
+const path = route.location(d.slug);
+const h = d.headings;
+
+const headings = {
+  neighborhoods: h.neighborhoods ?? `${city} neighborhoods and communities`,
+  housingFact: h.housingFact ?? `Why so many ${city} homes sit empty`,
+  riskProfile: h.riskProfile ?? `What goes wrong in an empty house in ${city}?`,
+  logistics: h.logistics ?? `Utilities, access and distance in ${city}`,
+  whoBuys: h.whoBuys ?? `Who is home watch for in ${city}?`,
+  anchor: h.anchor ?? `Around ${city}`,
+};
+
+const related = [...audienceLinks(d.audiences), ...guideLinks(d.guides)];
+const pillar = href(ROUTES.pillar);
+const hasBody = Astro.slots.has('default');
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  city={city}
+  breadcrumbs={[{ label: 'Service Areas', href: ROUTES.serviceAreas }, { label: city }]}
+  jsonLd={[service({ name: `Home watch in ${city}, TX`, description: d.description, path, areaServed: city })]}
+>
+  <Hero title={`Home Watch in ${city}, TX`} lede={d.angle}>
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="loc-tag">
+      <p class="tag-title">{city}</p>
+      <p class="loc-tag__meta">{d.county} County, {regionLabel(d.region)}</p>
+      <ul class="loc-tag__list" role="list">
+        {d.neighborhoods.slice(0, 5).map((n) => <li>{n}</li>)}
+      </ul>
+      <p class="loc-tag__note">Coverage confirmed address by address, at the free consult.</p>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper">
+    <div class="loc-intro">
+      <div class="loc-intro__text">
+        <Prose><Fragment set:html={renderBlocks(d.intro)} /></Prose>
+        {
+          pillar && (
+            <p class="loc-intro__pillar">
+              New to the idea? Read <a href={pillar}>how home watch services work</a>.
+            </p>
+          )
+        }
+      </div>
+      <aside class="loc-fact" aria-labelledby="loc-fact-heading">
+        <h2 id="loc-fact-heading" class="loc-fact__heading">{headings.housingFact}</h2>
+        <div class="loc-fact__body" set:html={renderBlocks(d.housingFact)} />
+        {d.housingFactSource && <p class="loc-fact__source">Source: {d.housingFactSource}</p>}
+      </aside>
+    </div>
+  </Section>
+
+  <Section heading={headings.neighborhoods} id="neighborhoods">
+    <ul class="loc-hoods" role="list">
+      {d.neighborhoods.map((n) => <li>{n}</li>)}
+    </ul>
+    <CoverageNote city={city} class="loc-coverage" />
+  </Section>
+
+  <Section tone="paper" heading={headings.riskProfile} id="risks">
+    <Prose><Fragment set:html={renderBlocks(d.riskProfile)} /></Prose>
+  </Section>
+
+  <Section id="local-notes">
+    <div class="loc-two">
+      <div>
+        <h2>{headings.logistics}</h2>
+        <Prose><Fragment set:html={renderBlocks(d.logistics)} /></Prose>
+      </div>
+      <div>
+        <h2>{headings.anchor}</h2>
+        <Prose><Fragment set:html={renderBlocks(d.anchor)} /></Prose>
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="paper" heading={headings.whoBuys} id="who">
+    <Prose><Fragment set:html={renderBlocks(d.whoBuys)} /></Prose>
+  </Section>
+
+  {
+    hasBody && (
+      <Section id="more">
+        <Prose>
+          <slot />
+        </Prose>
+      </Section>
+    )
+  }
+
+  <CtaBand variant="mid" city={city} />
+
+  <Section heading={`How does home watch work in ${city}?`} id="how">
+    <HowItWorksSteps />
+  </Section>
+
+  <Section tone="paper" heading="What does every visit check?" id="checklist">
+    <ChecklistSummary examples={1} />
+  </Section>
+
+  <Section heading="Plans and pricing" id="pricing">
+    <PricingTags variant="compact" />
+  </Section>
+
+  {
+    d.showCompactForm && (
+      <Section tone="paper" heading={`Book a free consult for your ${city} home`} id="consult">
+        <div class="loc-form">
+          <ConsultForm variant="compact" city={city} id={`consult-${d.slug}`} />
+          <div class="loc-form__aside">
+            <CoverageNote city={city} />
+            <TrustStrip layout="stack" />
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  <Faq items={d.cityFaqs} heading={`Home watch in ${city}: questions owners ask`} tone="stock-deep" />
+
+  <Section id="nearby">
+    <div class="loc-two">
+      <NearbyAreas slugs={d.nearby} city={city} />
+      <RelatedLinks heading={`More for ${city} owners`} items={related} />
+    </div>
+  </Section>
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.loc-tag) {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .loc-tag__meta {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+  .loc-tag__list {
+    margin: 1rem 0 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+    display: grid;
+    gap: 0.3rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+  }
+  .loc-tag__note {
+    margin: 1rem 0 0;
+    font-size: var(--text-fine);
+    color: var(--muted);
+  }
+  .loc-intro {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .loc-intro__pillar {
+    margin: 1.25rem 0 0;
+    color: var(--muted);
+  }
+  .loc-fact {
+    align-self: start;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rail);
+  }
+  .loc-fact__heading {
+    margin: 0;
+    font-size: var(--text-h4);
+  }
+  .loc-fact__body {
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    line-height: 1.4;
+  }
+  .loc-fact__body :global(p) {
+    margin: 0 0 0.6rem;
+  }
+  .loc-fact__source {
+    margin: 0.5rem 0 0;
+    font-size: var(--text-fine);
+    color: var(--fine);
+  }
+  .loc-hoods {
+    columns: 13rem 3;
+    column-gap: 2rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+  }
+  .loc-hoods li {
+    break-inside: avoid;
+    padding-block: 0.45rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .loc-two {
+    display: grid;
+    gap: 3rem;
+  }
+  .loc-two h2 {
+    margin: 0 0 1rem;
+    font-size: var(--text-h3);
+  }
+  .loc-form {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .loc-form__aside {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+  }
+  @media (min-width: 60rem) {
+    .loc-intro {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .loc-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .loc-form {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+  }
+</style>

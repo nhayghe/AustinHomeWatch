@@ -1,0 +1,81 @@
+---
+/**
+ * Section: a full-bleed band with a ground tone and a centered wrap. Use it
+ * for every page region so spacing and grounds stay consistent.
+ *
+ * Props
+ * - tone:     'stock' (default) | 'paper' | 'stock-deep' | 'green' | 'deep'
+ * - width:    'wide' (78rem, default) | 'narrow' (52rem, reading width)
+ * - space:    'normal' (default) | 'tight' | 'none'
+ * - heading:  optional H2 text (renders the section's H2 with an id)
+ * - intro:    optional paragraph under the heading
+ * - id:       section id (anchor). Default: slug of the heading
+ * - rail:     draw a brass hook-rail hairline at the top edge (default false)
+ * - class:    extra classes on the inner wrap
+ *
+ * Usage
+ *   <Section tone="paper" heading="What does a visit check?" intro="...">
+ *     <ChecklistSummary />
+ *   </Section>
+ */
+interface Props {
+  tone?: 'stock' | 'paper' | 'stock-deep' | 'green' | 'deep';
+  width?: 'wide' | 'narrow';
+  space?: 'normal' | 'tight' | 'none';
+  heading?: string;
+  intro?: string;
+  id?: string;
+  rail?: boolean;
+  class?: string;
+}
+const { tone = 'stock', width = 'wide', space = 'normal', heading, intro, rail = false, class: className } = Astro.props;
+const slugify = (s: string) =>
+  s
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 60);
+const id = Astro.props.id ?? (heading ? slugify(heading) : undefined);
+const headingId = id ? `${id}-heading` : undefined;
+---
+
+<section
+  class:list={[`tone-${tone}`, 'section', { 'section--rail': rail }]}
+  id={id}
+  aria-labelledby={heading ? headingId : undefined}
+>
+  <div
+    class:list={[
+      width === 'narrow' ? 'wrap-narrow' : 'wrap',
+      { 'section-y': space === 'normal', 'section-y-tight': space === 'tight' },
+      className,
+    ]}
+  >
+    {
+      heading && (
+        <header class="section__head">
+          <h2 id={headingId}>{heading}</h2>
+          {intro && <p class="section__intro lead">{intro}</p>}
+        </header>
+      )
+    }
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section--rail {
+    border-top: 1px solid var(--rail);
+  }
+  .section__head {
+    max-width: 46rem;
+    margin-bottom: clamp(1.75rem, 1.3rem + 1.8vw, 3rem);
+  }
+  .section__head h2 {
+    margin: 0;
+  }
+  .section__intro {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+</style>

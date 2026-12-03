@@ -1,0 +1,295 @@
+---
+/**
+ * Header: sticky, deep green, with a brass hook rail along its bottom edge.
+ * Typeset wordmark (no logo exists). Nav from src/data/nav.ts through the
+ * link helper. Phone link only when BUSINESS_PHONE is set. One clay button.
+ * Mobile menu is <details>/<summary>: works with JavaScript off.
+ *
+ * Props
+ * - reducedNav: wordmark (and phone, when set) only. For /book-a-consult/.
+ *
+ * Usage: rendered by BaseLayout. Do not place it in pages.
+ */
+import Icon from './Icon.astro';
+import { config } from '../config';
+import { CTA, ROUTES, SITE } from '../data/site';
+import { primaryNav } from '../data/nav';
+import { href, links } from '../lib/links';
+
+interface Props {
+  reducedNav?: boolean;
+}
+const { reducedNav = false } = Astro.props;
+
+const path = Astro.url.pathname;
+const nav = reducedNav ? [] : links(primaryNav);
+const homeHref = href(ROUTES.home);
+const bookHref = reducedNav ? null : href(ROUTES.book);
+const isCurrent = (h: string) => (h === '/' ? path === '/' : path === h || path.startsWith(h));
+---
+
+<header class="site-header tone-deep">
+  <div class="site-header__bar wrap">
+    {
+      homeHref ? (
+        <a class="wordmark" href={homeHref} aria-label={`${SITE.brand} home`}>
+          <span class="wordmark__name">{SITE.brand}</span>
+          <span class="wordmark__service">Home Watch</span>
+        </a>
+      ) : (
+        <span class="wordmark">
+          <span class="wordmark__name">{SITE.brand}</span>
+          <span class="wordmark__service">Home Watch</span>
+        </span>
+      )
+    }
+
+    {
+      nav.length > 0 && (
+        <nav class="site-nav" aria-label="Main">
+          <ul role="list">
+            {nav.map((item) => (
+              <li>
+                <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    <div class="site-header__actions">
+      {
+        config.phoneHref && (
+          <a class="header-phone tnum" href={config.phoneHref} data-placement="header">
+            <Icon name="phone" size="1.125rem" />
+            <span>{config.phoneDisplay}</span>
+          </a>
+        )
+      }
+      {
+        bookHref && (
+          <a class="btn btn-primary header-cta" href={bookHref}>
+            {CTA.primaryShort}
+          </a>
+        )
+      }
+
+      {
+        nav.length > 0 && (
+          <details class="mobile-menu">
+            <summary class="mobile-menu__toggle">
+              <span class="mobile-menu__open">
+                <Icon name="menu" size="1.375rem" />
+                Menu
+              </span>
+              <span class="mobile-menu__close">
+                <Icon name="close" size="1.375rem" />
+                Close
+              </span>
+            </summary>
+            <nav class="mobile-menu__panel tone-deep" aria-label="Main, mobile">
+              <ul role="list">
+                {nav.map((item) => (
+                  <li>
+                    <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
+                      {item.label}
+                      <Icon name="arrow-right" size="1.25rem" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {bookHref && (
+                <a class="btn btn-primary btn-lg btn-block" href={bookHref}>
+                  {CTA.primary}
+                </a>
+              )}
+              {config.phoneHref && (
+                <a class="btn btn-secondary btn-lg btn-block tnum" href={config.phoneHref} data-placement="menu">
+                  <Icon name="phone" size="1.125rem" />
+                  Call {config.phoneDisplay}
+                </a>
+              )}
+            </nav>
+          </details>
+        )
+      }
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    border-bottom: 1px solid var(--color-brass-400);
+  }
+  .site-header__bar {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 4.25rem;
+  }
+  .wordmark {
+    display: inline-flex;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    min-width: 0;
+    align-items: center;
+    color: var(--color-stock-50);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .wordmark__name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.375rem;
+    letter-spacing: -0.015em;
+    line-height: 1;
+  }
+  .wordmark__service {
+    padding-left: 0.6rem;
+    border-left: 1px solid var(--color-brass-400);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-cabinet-200);
+    line-height: 1.1;
+  }
+  .site-nav {
+    display: none;
+    margin-left: auto;
+  }
+  .site-nav ul {
+    display: flex;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .site-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.7rem;
+    color: var(--color-stock-100);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    background-image: linear-gradient(var(--color-brass-300), var(--color-brass-300));
+    background-size: 0 2px;
+    background-position: 0.7rem calc(100% - 0.55rem);
+    background-repeat: no-repeat;
+    transition: background-size 260ms var(--ease-out-expo);
+  }
+  .site-nav a:hover,
+  .site-nav a[aria-current='page'] {
+    background-size: calc(100% - 1.4rem) 2px;
+  }
+  .site-header__actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-left: auto;
+  }
+  .site-nav + .site-header__actions {
+    margin-left: 0;
+  }
+  .header-phone {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 2.75rem;
+    color: var(--color-stock-100);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .header-cta {
+    display: none;
+  }
+
+  .mobile-menu__toggle {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.85rem;
+    border: 1.5px solid var(--color-cabinet-500);
+    border-radius: 3px;
+    color: var(--color-stock-50);
+    font-weight: 700;
+    list-style: none;
+  }
+  .mobile-menu__toggle::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-menu__toggle span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .mobile-menu__close,
+  .mobile-menu[open] .mobile-menu__open {
+    display: none !important;
+  }
+  .mobile-menu[open] .mobile-menu__close {
+    display: inline-flex !important;
+  }
+  .mobile-menu__panel {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    max-height: calc(100dvh - 4.25rem);
+    overflow-y: auto;
+    padding: 0.5rem clamp(1.125rem, 4vw, 2.5rem) 1.5rem;
+    border-bottom: 1px solid var(--color-brass-400);
+    display: grid;
+    gap: 0.75rem;
+  }
+  .mobile-menu__panel ul {
+    margin: 0 0 0.75rem;
+    padding: 0;
+    list-style: none;
+  }
+  .mobile-menu__panel li + li {
+    border-top: 1px solid var(--color-cabinet-700);
+  }
+  .mobile-menu__panel a:not(.btn) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 3.5rem;
+    color: var(--color-stock-50);
+    font-family: var(--font-display);
+    font-size: 1.3125rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mobile-menu__panel a[aria-current='page'] {
+    color: var(--color-brass-300);
+  }
+
+  @media (min-width: 48rem) {
+    .header-cta {
+      display: inline-flex;
+    }
+  }
+  @media (min-width: 64rem) {
+    .site-nav {
+      display: block;
+    }
+    .mobile-menu {
+      display: none;
+    }
+    .header-phone {
+      display: inline-flex;
+    }
+  }
+  @media (max-width: 29.99rem) {
+    .wordmark__service {
+      display: none;
+    }
+  }
+</style>

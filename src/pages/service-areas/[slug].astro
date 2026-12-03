@@ -1,0 +1,28 @@
+---
+/**
+ * Location pages. One per PUBLISHED entry in src/content/locations/.
+ * Do not edit per city: change the city's data file instead.
+ */
+import { render } from 'astro:content';
+import LocationLayout from '../../components/LocationLayout.astro';
+import { publishedLocations } from '../../lib/content';
+import { mdxComponents } from '../../components/mdx';
+
+export function getStaticPaths() {
+  return publishedLocations.map((entry) => ({ params: { slug: entry.data.slug }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const hasBody = Boolean(entry.body?.trim());
+---
+
+{
+  hasBody ? (
+    <LocationLayout entry={entry}>
+      <Content components={mdxComponents} />
+    </LocationLayout>
+  ) : (
+    <LocationLayout entry={entry} />
+  )
+}

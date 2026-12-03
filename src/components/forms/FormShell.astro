@@ -1,0 +1,127 @@
+---
+/**
+ * FormShell: the shared <form> wrapper for every lead form. Plain HTML POST
+ * that works with JavaScript off; src/scripts/forms.ts enhances it (fetch,
+ * inline validation, designed success and error states, GA4 events).
+ *
+ * Where it posts (src/config.ts formEndpoint):
+ *   PUBLIC_FORM_TEST_MODE=true  -> /__test-webhook (preview server logs it, 303 to `redirect`)
+ *   PUBLIC_FORM_WEBHOOK_URL     -> the n8n webhook
+ *   BUSINESS_EMAIL only         -> mailto: fallback (enctype text/plain). The
+ *                                  visitor's mail app opens with the fields;
+ *                                  no fetch enhancement. Last resort only.
+ *   nothing                     -> submit disabled with a plain "not connected" note.
+ *
+ * Hidden fields on every form: form_type, page, redirect (absolute thank-you
+ * URL), and a honeypot named `website` (bots fill it; the webhook must drop
+ * any submission where it is not empty).
+ *
+ * Props
+ * - formType:   'consult' | 'checklist' | 'partner' | 'provider'
+ * - thankYou:   thank-you path, e.g. '/thank-you/consult/'
+ * - submitLabel
+ * - successTitle / successBody: the inline success state (JS on)
+ * - layout:     'stack' | 'two' (two columns from 40rem)
+ * - id:         form id prefix (unique per page)
+ */
+import { config, formEndpoint } from '../../config';
+import { SITE } from '../../data/site';
+
+interface Props {
+  formType: 'consult' | 'checklist' | 'partner' | 'provider';
+  thankYou: string;
+  submitLabel: string;
+  successTitle: string;
+  successBody: string;
+  layout?: 'stack' | 'two';
+  id: string;
+}
+const { formType, thankYou, submitLabel, successTitle, successBody, layout = 'stack', id } = Astro.props;
+const page = Astro.url.pathname;
+const redirect = new URL(thankYou, SITE.url).toString();
+const disabled = formEndpoint.kind === 'none';
+const mailto = formEndpoint.kind === 'mailto';
+---
+
+<div class="lead-form" data-lead-form={formType}>
+  <form
+    id={id}
+    class:list={['form', `form--${layout}`]}
+    method="post"
+    action={formEndpoint.action || undefined}
+    enctype={mailto ? 'text/plain' : undefined}
+    data-enhance={!mailto && !disabled ? 'true' : undefined}
+    data-form-type={formType}
+    data-email={config.email || undefined}
+  >
+    <input type="hidden" name="form_type" value={formType} />
+    <input type="hidden" name="page" value={page} />
+    <input type="hidden" name="redirect" value={redirect} />
+    {formType === 'consult' && <input type="hidden" name="plan" value="" data-plan-field />}
+    <div class="form__trap" aria-hidden="true">
+      <label for={`${id}-website`}>Leave this field empty</label>
+      <input id={`${id}-website`} type="text" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <div class="form__summary" role="alert" tabindex="-1" hidden>
+      <p class="form__summary-title">Please fix these and send again:</p>
+      <ul></ul>
+    </div>
+
+    <div class="form__fields">
+      <slot />
+    </div>
+
+    {config.turnstileSiteKey && !disabled && <div class="cf-turnstile form__turnstile" data-sitekey={config.turnstileSiteKey} />}
+
+    <div class="form__submit">
+      <button class="btn btn-primary btn-lg" type="submit" disabled={disabled} aria-disabled={disabled ? 'true' : undefined}>
+        <span class="form__submit-label">{submitLabel}</span>
+        <span class="form__submit-busy" hidden>Sending</span>
+      </button>
+      <slot name="after-submit" />
+    </div>
+
+    {
+      disabled && (
+        <p class="form__notice">
+          This form is not connected yet, so it cannot send. Set PUBLIC_FORM_WEBHOOK_URL or PUBLIC_FORM_TEST_MODE to
+          turn it on.
+        </p>
+      )
+    }
+
+    <div class="form__error" role="alert" tabindex="-1" hidden>
+      <p class="form__error-title">That did not send.</p>
+      <p>
+        Your answers are still here. Check your connection and press the button again.
+        {config.email && (
+          <>
+            {' '}
+            Or email us at <a href={`mailto:${config.email}`}>{config.email}</a>.
+          </>
+        )}
+      </p>
+    </div>
+  </form>
+
+  <div class="form__success" role="status" tabindex="-1" hidden>
+    <svg class="form__success-mark" viewBox="0 0 40 56" width="40" height="56" aria-hidden="true">
+      <path d="M9 1h22l8 8v46H1V9z" fill="var(--color-cabinet-800)" />
+      <circle cx="20" cy="12" r="4.5" fill="var(--color-stock-50)" stroke="var(--color-brass-400)" stroke-width="2" />
+      <path d="M11 33l6 6 12-13" fill="none" stroke="var(--color-stock-50)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    </svg>
+    <div>
+      <p class="form__success-title">{successTitle}</p>
+      <p>{successBody}</p>
+      {config.responseCommitment && <p class="form__success-commit">{config.responseCommitment}</p>}
+    </div>
+  </div>
+</div>
+
+{config.turnstileSiteKey && !disabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
+
+<script>
+  import { enhanceForms } from '../../scripts/forms';
+  enhanceForms();
+</script>

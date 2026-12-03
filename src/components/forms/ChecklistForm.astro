@@ -1,0 +1,43 @@
+---
+/**
+ * ChecklistForm: lead-magnet capture (PLAN 7.3): email*, city (optional).
+ * The checklist is delivered by email through the webhook automation.
+ *
+ * Props
+ * - id: unique id prefix (default 'checklist')
+ *
+ * Usage
+ *   <ChecklistForm />
+ */
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import { CTA, ROUTES } from '../../data/site';
+
+interface Props {
+  id?: string;
+}
+const { id = 'checklist' } = Astro.props;
+---
+
+<FormShell
+  formType="checklist"
+  id={id}
+  thankYou={ROUTES.thankYouChecklist}
+  submitLabel={CTA.checklist}
+  layout="two"
+  successTitle="The checklist is on its way to your inbox."
+  successBody="If it is not there in a few minutes, check your spam or promotions folder."
+>
+  <Field
+    idPrefix={id}
+    name="email"
+    label="Email"
+    type="email"
+    required
+    autocomplete="email"
+    inputmode="email"
+    errorMissing="Enter your email so we can send you the checklist."
+    errorInvalid="Enter an email address with an @ and a domain, like name@example.com."
+  />
+  <Field idPrefix={id} name="city" label="City the house is in" autocomplete="address-level2" />
+</FormShell>

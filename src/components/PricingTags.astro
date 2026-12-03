@@ -1,0 +1,174 @@
+---
+/**
+ * PricingTags: the three plans as hanging tags from src/data/plans.ts. The
+ * popular plan is flagged "Most popular" in clay and carries the one clay
+ * button. Every CTA has data-plan for the pricing_plan_click event.
+ *
+ * Props
+ * - variant: 'full'    price, visits, fit, inclusions, add-on note, consult CTA
+ *                      (pricing page, pillar)
+ *            'compact' price and visits; each tag links to the pricing page
+ *                      (home, locations, audiences)
+ * - tone:    'outline' (on stock, default) | 'stock' (on a green field)
+ * - headingLevel: level for plan names in 'full' (default 3)
+ *
+ * Usage
+ *   <PricingTags />
+ *   <PricingTags variant="compact" />
+ */
+import Tag from './Tag.astro';
+import HookRail from './HookRail.astro';
+import Icon from './Icon.astro';
+import { plans, ADD_ON_NOTE, POPULAR_LABEL, ADD_ON_FROM } from '../data/plans';
+import { CTA, ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+interface Props {
+  variant?: 'full' | 'compact';
+  tone?: 'outline' | 'stock';
+  headingLevel?: 2 | 3;
+}
+const { variant = 'full', tone = 'outline', headingLevel = 3 } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const book = href(ROUTES.book);
+const pricing = href(ROUTES.pricing);
+---
+
+<div class:list={['plans', `plans--${variant}`]}>
+  <HookRail layout="grid" min={variant === 'full' ? '17.5rem' : '13rem'} gap="loose" label="Home watch plans">
+    {
+      plans.map((plan) => (
+        <Tag
+          as="li"
+          hang
+          size={variant === 'full' ? (plan.popular ? 'lg' : 'md') : 'md'}
+          tone={tone}
+          href={variant === 'compact' && pricing ? ROUTES.pricing : undefined}
+          swing={variant === 'compact'}
+          class:list={['plan', { 'plan--popular': plan.popular }]}
+          bodyAttrs={variant === 'compact' ? { 'data-plan': plan.id } : { id: `plan-${plan.id}` }}
+        >
+          {plan.popular && <p class="plan__flag">{POPULAR_LABEL}</p>}
+          {variant === 'full' ? <H class="plan__name">{plan.name}</H> : <p class="plan__name">{plan.name}</p>}
+          <p class="plan__price tnum">
+            <span class="plan__amount">${plan.price}</span>
+            <span class="plan__per">a month</span>
+          </p>
+          <p class="plan__visits">{plan.visits}</p>
+          {variant === 'full' && (
+            <>
+              <p class="plan__fit">{plan.fit}</p>
+              <ul class="plan__includes" role="list">
+                {plan.includes.map((line) => (
+                  <li>
+                    <Icon name="check" size="1.05rem" />
+                    <span>{line}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="plan__addon tnum">Add-ons from ${ADD_ON_FROM}</p>
+              {book && (
+                <a
+                  class:list={['btn', 'btn-block', plan.popular ? 'btn-primary' : 'btn-secondary']}
+                  href={`${book}?plan=${plan.id}`}
+                  data-plan={plan.id}
+                >
+                  {CTA.primaryShort}
+                </a>
+              )}
+            </>
+          )}
+        </Tag>
+      ))
+    }
+  </HookRail>
+  <p class="plans__note tnum">
+    {ADD_ON_NOTE}
+    {
+      variant === 'compact' && pricing && (
+        <>
+          {' '}
+          <a href={pricing}>{CTA.secondary}</a>
+        </>
+      )
+    }
+  </p>
+</div>
+
+<style>
+  .plan__flag {
+    display: inline-block;
+    margin: 0 0 0.6rem;
+    padding: 0.15rem 0.55rem;
+    background: var(--color-clay-600);
+    color: var(--color-stock-50);
+    font-size: var(--text-fine);
+    font-weight: 700;
+    border-radius: 2px;
+  }
+  .plan__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+    line-height: 1.15;
+  }
+  .plan__price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    margin: 0.5rem 0 0;
+  }
+  .plan__amount {
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 650;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .plans--compact .plan__amount {
+    font-size: var(--text-h2);
+  }
+  .plan__per {
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .plan__visits {
+    margin: 0.35rem 0 0;
+    font-weight: 700;
+  }
+  .plan__fit {
+    margin: 0.75rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .plan__includes {
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.9rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-meta);
+  }
+  .plan__includes li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+  }
+  .plan__includes :global(.icon) {
+    margin-top: 0.2rem;
+    color: var(--color-cabinet-600);
+  }
+  .plan__addon {
+    margin: 1rem 0 1.1rem;
+    font-size: var(--text-fine);
+    color: var(--fine);
+  }
+  .plans__note {
+    margin: 1.75rem 0 0;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+</style>

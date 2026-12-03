@@ -1,0 +1,92 @@
+---
+/**
+ * Tag: the signature component. A paper (or green) label with clipped top
+ * corners and a brass eyelet, optionally hanging by a cord from a hook rail.
+ *
+ * Props
+ * - size:   'sm' | 'md' | 'lg'                    (default 'md')
+ * - tone:   'stock'   paper tag on a green field  (default)
+ *           'outline' paper tag on stock, hairline border
+ *           'green'   green tag on stock
+ * - href:   makes the whole tag a link. Internal paths go through href();
+ *           a missing page renders the tag static instead of a broken link.
+ * - as:     outer element: 'div' (default) | 'li' | 'article'
+ * - hang:   draws the cord and hook; the tag pivots from its eyelet.
+ * - swing:  swing on hover and focus (default: true when hang or href)
+ * - settle: one-time settle animation on load (hero tag only)
+ * - tilt:   resting angle in degrees, e.g. -1.5 (HookRail varies it)
+ * - class:  extra classes on the outer element (width, margins)
+ * - bodyAttrs: extra attributes on the body element (data-plan, aria-label)
+ *
+ * Usage
+ *   <Tag tone="outline" href="/service-areas/lakeway/" hang size="sm">
+ *     <span class="tag-title">Lakeway</span>
+ *   </Tag>
+ */
+import { href as resolve } from '../lib/links';
+
+type Size = 'sm' | 'md' | 'lg';
+type Tone = 'stock' | 'outline' | 'green';
+
+interface Props {
+  size?: Size;
+  tone?: Tone;
+  href?: string;
+  as?: 'div' | 'li' | 'article';
+  hang?: boolean;
+  swing?: boolean;
+  settle?: boolean;
+  tilt?: number;
+  class?: string;
+  bodyAttrs?: Record<string, string | number | boolean | undefined>;
+}
+
+const {
+  size = 'md',
+  tone = 'stock',
+  href,
+  as: Outer = 'div',
+  hang = false,
+  settle = false,
+  tilt = 0,
+  class: className,
+  bodyAttrs = {},
+} = Astro.props;
+
+const target = href ? resolve(href) : null;
+const swing = Astro.props.swing ?? (hang || Boolean(target));
+const Body = target ? 'a' : 'div';
+const bodyTone = tone === 'green' ? 'tone-green' : 'tone-paper';
+---
+
+<Outer
+  class:list={[
+    'tag',
+    `tag--${size}`,
+    `tag--${tone}`,
+    { 'tag--hang': hang, 'tag--swing': swing, 'tag--settle': settle, 'tag--link': Boolean(target) },
+    className,
+  ]}
+  style={tilt ? `--tilt: ${tilt}deg` : undefined}
+>
+  {
+    hang && (
+      <span class="tag__cord" aria-hidden="true">
+        <svg class="tag__hook" viewBox="0 0 12 14" fill="none">
+          <path
+            d="M3 0 V8.5 C3 11.2 5 12.6 7.2 12.6 C9.4 12.6 11 11.2 11 9.2"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          />
+        </svg>
+      </span>
+    )
+  }
+  <div class="tag__shadow">
+    <Body class:list={['tag__body', bodyTone]} href={target ?? undefined} {...bodyAttrs}>
+      <span class="tag__eyelet" aria-hidden="true"></span>
+      <div class="tag__content"><slot /></div>
+    </Body>
+  </div>
+</Outer>

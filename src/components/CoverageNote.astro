@@ -1,0 +1,59 @@
+---
+/**
+ * CoverageNote: the address-level coverage note (CONVENTIONS section 1).
+ * No partner is signed in any city yet: never claim a local team. Use this
+ * note on every location page and near forms.
+ *
+ * Props
+ * - city:  city name; adds a city-specific first sentence
+ * - class
+ *
+ * Usage
+ *   <CoverageNote city="Lago Vista" />
+ */
+import Icon from './Icon.astro';
+import { COVERAGE_NOTE } from '../data/site';
+
+interface Props {
+  city?: string;
+  class?: string;
+}
+const { city, class: className } = Astro.props;
+const body = city
+  ? `Coverage in ${city} is confirmed address by address. At the free consult we check that a vetted local partner can reach your home on your schedule, before any payment.`
+  : COVERAGE_NOTE.body;
+---
+
+<aside class:list={['coverage', className]} aria-label="Coverage">
+  <Icon name="pin" size="1.5rem" />
+  <div>
+    <p class="coverage__title">{COVERAGE_NOTE.heading}</p>
+    <p>{body}</p>
+  </div>
+</aside>
+
+<style>
+  .coverage {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    max-width: 44rem;
+    padding: 1.1rem 1.25rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+  }
+  .coverage :global(.icon) {
+    color: var(--rail);
+    margin-top: 0.1rem;
+  }
+  .coverage p {
+    margin: 0;
+  }
+  .coverage p + p {
+    margin-top: 0.3rem;
+    color: var(--muted);
+  }
+  .coverage__title {
+    font-weight: 700;
+  }
+</style>

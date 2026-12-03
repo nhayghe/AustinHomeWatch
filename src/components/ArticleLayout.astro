@@ -1,0 +1,127 @@
+---
+/**
+ * ArticleLayout: the guide template (PLAN 5.4, Read mode: quiet stock ground,
+ * no performing regions). Used by src/pages/learn/[slug].astro.
+ *
+ * Order: breadcrumbs (Learn > guide) > H1, summary, byline "Nick Hayghe,
+ * founder", published/updated dates > MDX body in Prose (the author places
+ * ONE <InlineCta /> in the first third) > FAQ (if faqs) > related links >
+ * the end CTA (chosen by primaryCta: 'checklist' = ChecklistOffer band,
+ * otherwise the closing CtaBand) > hub link back to /learn/.
+ *
+ * Schema: Article + BreadcrumbList + FAQPage (when faqs exist).
+ *
+ * Props
+ * - entry: CollectionEntry<'guides'>
+ * Slot: default = the rendered MDX body
+ */
+import BaseLayout from './BaseLayout.astro';
+import Prose from './Prose.astro';
+import Faq from './Faq.astro';
+import RelatedLinks from './RelatedLinks.astro';
+import CtaBand from './CtaBand.astro';
+import ChecklistOffer from './ChecklistOffer.astro';
+import Icon from './Icon.astro';
+import { type Guide } from '../lib/content';
+import { audienceLinks, guideLinks, href, locationLinks } from '../lib/links';
+import { article } from '../lib/schema';
+import { ROUTES, SITE, route } from '../data/site';
+
+interface Props {
+  entry: Guide;
+}
+const { entry } = Astro.props;
+const d = entry.data;
+const path = route.guide(d.slug);
+const fmt = (date: Date) => date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const updated = d.updatedDate && iso(d.updatedDate) !== iso(d.publishDate) ? d.updatedDate : undefined;
+const related = [
+  ...guideLinks(d.related.guides),
+  ...audienceLinks(d.related.audiences),
+  ...locationLinks(d.related.locations),
+  ...d.related.pages,
+];
+const hub = href(ROUTES.learn);
+const checklistEnd = d.primaryCta === 'checklist' && href(ROUTES.checklist);
+---
+
+<BaseLayout
+  title={d.title}
+  description={d.description}
+  ogType="article"
+  breadcrumbTone="stock"
+  breadcrumbs={[{ label: 'Learn', href: ROUTES.learn }, { label: d.h1 }]}
+  jsonLd={[article({ headline: d.h1, description: d.description, path, datePublished: d.publishDate, dateModified: d.updatedDate })]}
+>
+  <article class="guide tone-stock">
+    <header class="guide__head wrap-narrow">
+      <h1>{d.h1}</h1>
+      <p class="guide__summary lead">{d.summary}</p>
+      <p class="guide__byline tnum">
+        <span>By {SITE.byline}</span>
+        <span>Published <time datetime={iso(d.publishDate)}>{fmt(d.publishDate)}</time></span>
+        {updated && <span>Updated <time datetime={iso(updated)}>{fmt(updated)}</time></span>}
+      </p>
+    </header>
+    <div class="guide__body wrap-narrow">
+      <Prose><slot /></Prose>
+    </div>
+  </article>
+
+  <Faq items={d.faqs} tone="paper" />
+
+  {
+    (related.length > 0 || hub) && (
+      <section class="tone-stock" aria-label="More to read">
+        <div class="wrap-narrow section-y-tight guide__more">
+          <RelatedLinks heading="Keep reading" items={related} />
+          {hub && (
+            <a class="link-arrow" href={hub}>
+              All home watch guides
+              <Icon name="arrow-right" size="1.1rem" />
+            </a>
+          )}
+        </div>
+      </section>
+    )
+  }
+
+  {checklistEnd ? <ChecklistOffer /> : <CtaBand variant="closing" secondary={d.primaryCta === 'pricing'} />}
+</BaseLayout>
+
+<style>
+  .guide__head {
+    padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0;
+  }
+  .guide__head h1 {
+    margin: 0;
+    font-size: var(--text-h1);
+  }
+  .guide__summary {
+    margin: 1.1rem 0 0;
+    max-width: 38em;
+    color: var(--muted);
+  }
+  .guide__byline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin: 1.5rem 0 0;
+    padding-block: 0.85rem;
+    border-block: 1px solid var(--rule-strong);
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .guide__byline span:first-child {
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .guide__body {
+    padding-block: 2.5rem clamp(3rem, 2rem + 4vw, 5.5rem);
+  }
+  .guide__more {
+    display: grid;
+    gap: 1.5rem;
+  }
+</style>

@@ -1,0 +1,21 @@
+---
+import ThankYou from '../../components/ThankYou.astro';
+import { ROUTES } from '../../data/site';
+---
+
+<ThankYou
+  title="Thanks for Booking a Consult | Austin Managed Home Watch"
+  description="Your consult request reached Austin Managed Home Watch. Here is what happens next, and what to read while you wait for us to get in touch with you."
+  heading="Thanks. We got your request."
+  lede="We will reach you the way you asked to set up your free consult. Nothing is charged and nothing starts until you have the terms in writing."
+  steps={[
+    'We get in touch to find a time that works for you.',
+    'At the consult we confirm a vetted local partner covers your address, and go over your house and your schedule.',
+    'You get the terms in writing. Visits start only after you say yes.',
+  ]}
+  links={[
+    { href: ROUTES.reports, label: 'See a sample visit report' },
+    { href: ROUTES.whatsIncluded, label: 'Read the full visit checklist' },
+    { href: ROUTES.pricing, label: 'Compare the three plans' },
+  ]}
+/>

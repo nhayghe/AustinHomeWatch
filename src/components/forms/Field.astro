@@ -1,0 +1,144 @@
+---
+/**
+ * Field: one labelled form control with hint and error slots. Used by the
+ * form components; page authors normally use the forms, not Field.
+ *
+ * Props
+ * - name, label (visible, always)
+ * - type: 'text' | 'email' | 'tel' | 'select' | 'textarea' | 'radio' | 'checkbox'
+ * - required: marks optional fields "(optional)" instead of starring required ones
+ * - autocomplete, inputmode, placeholder (placeholders are hints, never labels)
+ * - options: for select / radio: { value, label }[]
+ * - hint: one line under the label
+ * - errorMissing / errorInvalid: messages naming the problem and the fix
+ * - checkboxText: label text for a single checkbox
+ * - wide: span both columns in a two-column form
+ * - value: initial value (selects preselect the option, radios check it)
+ */
+interface Option {
+  value: string;
+  label: string;
+}
+interface Props {
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'select' | 'textarea' | 'radio' | 'checkbox';
+  required?: boolean;
+  autocomplete?: string;
+  inputmode?: 'text' | 'email' | 'tel' | 'numeric';
+  placeholder?: string;
+  options?: Option[];
+  hint?: string;
+  errorMissing?: string;
+  errorInvalid?: string;
+  wide?: boolean;
+  idPrefix: string;
+  rows?: number;
+  value?: string;
+}
+const {
+  name,
+  label,
+  type = 'text',
+  required = false,
+  autocomplete,
+  inputmode,
+  placeholder,
+  options = [],
+  hint,
+  errorMissing = `Enter your ${label.toLowerCase()}.`,
+  errorInvalid,
+  wide = false,
+  idPrefix,
+  rows = 4,
+  value,
+} = Astro.props;
+
+const id = `${idPrefix}-${name}`;
+const hintId = hint ? `${id}-hint` : undefined;
+const errorId = `${id}-error`;
+const describedBy = [hintId, errorId].filter(Boolean).join(' ');
+const data = {
+  'data-error-missing': errorMissing,
+  'data-error-invalid': errorInvalid,
+};
+---
+
+{
+  type === 'radio' ? (
+    <fieldset class:list={['field', 'field--choices', { 'field--wide': wide }]} aria-describedby={describedBy}>
+      <legend class="field__label">
+        {label}
+        {!required && <span class="field__optional"> (optional)</span>}
+      </legend>
+      {hint && (
+        <p class="field__hint" id={hintId}>
+          {hint}
+        </p>
+      )}
+      <div class="field__choices">
+        {options.map((o, i) => (
+          <label class="choice">
+            <input type="radio" name={name} value={o.value} checked={value === o.value} required={required && i === 0} {...data} />
+            <span>{o.label}</span>
+          </label>
+        ))}
+      </div>
+      <p class="field__error" id={errorId} hidden />
+    </fieldset>
+  ) : type === 'checkbox' ? (
+    <div class:list={['field', 'field--check', { 'field--wide': wide }]}>
+      <label class="choice choice--check" for={id}>
+        <input type="checkbox" id={id} name={name} value="yes" required={required} aria-describedby={describedBy} {...data} />
+        <span>{label}</span>
+      </label>
+      {hint && (
+        <p class="field__hint" id={hintId}>
+          {hint}
+        </p>
+      )}
+      <p class="field__error" id={errorId} hidden />
+    </div>
+  ) : (
+    <div class:list={['field', { 'field--wide': wide || type === 'textarea' }]}>
+      <label class="field__label" for={id}>
+        {label}
+        {!required && <span class="field__optional"> (optional)</span>}
+      </label>
+      {hint && (
+        <p class="field__hint" id={hintId}>
+          {hint}
+        </p>
+      )}
+      {type === 'select' ? (
+        <div class="field__select">
+          <select id={id} name={name} required={required} autocomplete={autocomplete} aria-describedby={describedBy} {...data}>
+            <option value="">Choose one</option>
+            {options.map((o) => (
+              <option value={o.value} selected={value === o.value}>{o.label}</option>
+            ))}
+          </select>
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6 9.5 12 15.5 18 9.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+      ) : type === 'textarea' ? (
+        <textarea id={id} name={name} rows={rows} required={required} placeholder={placeholder} aria-describedby={describedBy} {...data} />
+      ) : (
+        <input
+          id={id}
+          name={name}
+          type={type}
+          required={required}
+          autocomplete={autocomplete}
+          inputmode={inputmode}
+          placeholder={placeholder}
+          value={value}
+          aria-describedby={describedBy}
+          {...data}
+        />
+      )}
+      <p class="field__error" id={errorId} hidden />
+    </div>
+  )
+}

@@ -1,0 +1,60 @@
+---
+/**
+ * LegalShell: layout for /privacy/ and /terms/ (Read mode). Quiet stock
+ * ground, H1, updated date, Prose body.
+ *
+ * Props
+ * - title, description: page meta
+ * - heading: the H1
+ * - updated: optional Date for "Last updated"
+ * Slot: the legal text (markdown-like HTML or MDX)
+ */
+import BaseLayout from './BaseLayout.astro';
+import Prose from './Prose.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  updated?: Date;
+}
+const { title, description, heading, updated } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: heading }]} breadcrumbTone="stock">
+  <article class="legal tone-stock">
+    <div class="wrap-narrow legal__inner">
+      <h1>{heading}</h1>
+      {
+        updated && (
+          <p class="legal__updated tnum">
+            Last updated{' '}
+            <time datetime={updated.toISOString().slice(0, 10)}>
+              {updated.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
+            </time>
+          </p>
+        )
+      }
+      <Prose class="legal__body">
+        <slot />
+      </Prose>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .legal__inner {
+    padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .legal h1 {
+    margin: 0;
+  }
+  .legal__updated {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+  .legal :global(.legal__body) {
+    margin-top: 2rem;
+  }
+</style>

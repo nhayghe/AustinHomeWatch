@@ -1,0 +1,531 @@
+---
+/**
+ * /styleguide/: every component and variant with realistic content, for
+ * reviewing the design system. noindex, excluded from the sitemap and from
+ * the orphan and depth checks. Components that depend on pages or published
+ * collection entries render nothing until those exist; the styleguide notes
+ * that where it applies and uses demo lists only for map, city and audience
+ * tags (demo items are unlinked while their pages do not exist).
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Section from '../../components/Section.astro';
+import Hero from '../../components/Hero.astro';
+import Tag from '../../components/Tag.astro';
+import HookRail from '../../components/HookRail.astro';
+import Icon from '../../components/Icon.astro';
+import TrustStrip from '../../components/TrustStrip.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import InlineCta from '../../components/InlineCta.astro';
+import ChecklistOffer from '../../components/ChecklistOffer.astro';
+import Faq from '../../components/Faq.astro';
+import PricingTags from '../../components/PricingTags.astro';
+import SampleReport from '../../components/SampleReport.astro';
+import ChecklistSummary from '../../components/ChecklistSummary.astro';
+import ChecklistFull from '../../components/ChecklistFull.astro';
+import HowItWorksSteps from '../../components/HowItWorksSteps.astro';
+import NotWhatWeDo from '../../components/NotWhatWeDo.astro';
+import CoverageNote from '../../components/CoverageNote.astro';
+import AudienceTags from '../../components/AudienceTags.astro';
+import CityTags from '../../components/CityTags.astro';
+import NearbyAreas from '../../components/NearbyAreas.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import ReviewsWall from '../../components/ReviewsWall.astro';
+import Prose from '../../components/Prose.astro';
+import ServiceAreaMap from '../../components/ServiceAreaMap.astro';
+import ConsultForm from '../../components/forms/ConsultForm.astro';
+import ChecklistForm from '../../components/forms/ChecklistForm.astro';
+import PartnerForm from '../../components/forms/PartnerForm.astro';
+import ProviderForm from '../../components/forms/ProviderForm.astro';
+import { checklistItemCount } from '../../data/checklist';
+import { knownRoutes } from '../../lib/links';
+
+const swatches = [
+  ['cabinet-950', '#0e241f'],
+  ['cabinet-900', '#14302a'],
+  ['cabinet-800', '#1b3f36'],
+  ['cabinet-700', '#24503f'],
+  ['cabinet-600', '#33664f'],
+  ['cabinet-500', '#4f7d69'],
+  ['cabinet-300', '#9db8ab'],
+  ['cabinet-200', '#bcd3c7'],
+  ['cabinet-100', '#dde9e2'],
+  ['stock-50', '#fbf8f2'],
+  ['stock-100', '#f5f1e8'],
+  ['stock-200', '#ece6d8'],
+  ['stock-300', '#ddd4c1'],
+  ['stock-400', '#c4b89e'],
+  ['ink-900', '#1a2420'],
+  ['ink-700', '#33403a'],
+  ['ink-600', '#485650'],
+  ['ink-500', '#5b6862'],
+  ['ink-400', '#76817c'],
+  ['clay-700', '#9a4220'],
+  ['clay-600', '#b4532a'],
+  ['clay-300', '#eba582'],
+  ['clay-100', '#f6e1d4'],
+  ['brass-600', '#8e7240'],
+  ['brass-400', '#b9975b'],
+  ['brass-300', '#d8be8e'],
+];
+
+// Demo lists (styleguide only). Real pages read published collection entries.
+const demoCities = [
+  { slug: 'austin', name: 'Austin', lat: 30.267, lon: -97.743, region: 'austin' },
+  { slug: 'west-lake-hills', name: 'West Lake Hills', lat: 30.298, lon: -97.802, region: 'austin' },
+  { slug: 'lakeway', name: 'Lakeway', lat: 30.364, lon: -97.98, region: 'lake-travis' },
+  { slug: 'lago-vista', name: 'Lago Vista', lat: 30.46, lon: -97.988, region: 'lake-travis' },
+  { slug: 'bee-cave', name: 'Bee Cave', lat: 30.309, lon: -97.945, region: 'lake-travis' },
+  { slug: 'spicewood', name: 'Spicewood', lat: 30.475, lon: -98.156, region: 'lake-travis' },
+  { slug: 'jonestown', name: 'Jonestown', lat: 30.496, lon: -97.923, region: 'lake-travis' },
+  { slug: 'cedar-park', name: 'Cedar Park', lat: 30.505, lon: -97.82, region: 'north' },
+  { slug: 'leander', name: 'Leander', lat: 30.579, lon: -97.853, region: 'north' },
+  { slug: 'georgetown', name: 'Georgetown', lat: 30.633, lon: -97.677, region: 'north' },
+  { slug: 'round-rock', name: 'Round Rock', lat: 30.508, lon: -97.679, region: 'north' },
+  { slug: 'pflugerville', name: 'Pflugerville', lat: 30.439, lon: -97.62, region: 'north' },
+  { slug: 'liberty-hill', name: 'Liberty Hill', lat: 30.665, lon: -97.922, region: 'north' },
+  { slug: 'dripping-springs', name: 'Dripping Springs', lat: 30.19, lon: -98.087, region: 'hill-country-southwest' },
+  { slug: 'marble-falls', name: 'Marble Falls', lat: 30.578, lon: -98.273, region: 'hill-country-southwest' },
+  { slug: 'driftwood', name: 'Driftwood', lat: 30.116, lon: -98.031, region: 'hill-country-southwest' },
+];
+const demoAudiences = [
+  { slug: 'second-home-owners', name: 'Second-home owners', summary: 'A lake house or Hill Country place you visit a few times a year, checked between your trips.' },
+  { slug: 'snowbirds', name: 'Snowbirds', summary: 'Gone for the season. Opened, checked and closed on a schedule.' },
+  { slug: 'vacant-homes-for-sale', name: 'Vacant homes for sale', summary: 'Listed and empty. Leaks caught before a buyer walks in.' },
+  { slug: 'probate-and-estate-homes', name: 'Probate and estate homes', summary: 'A dated photo record for the estate file, for executors who live out of town.' },
+  { slug: 'relocating-away', name: 'Relocating away', summary: 'Moved for work and the house has not sold yet.' },
+  { slug: 'extended-travel', name: 'Extended travel', summary: 'Away one to six months.' },
+];
+const demoFaqs = [
+  {
+    q: 'Do you need my address to book a consult?',
+    a: 'No. We ask for the city on the form and the address on the call. We confirm coverage for your specific address at the consult, **before any payment**.',
+  },
+  {
+    q: 'What happens when a visit finds a problem?',
+    a: 'You get a text or email with the photo right away, and the report says what we saw. If it needs a repair, we coordinate a licensed vendor and you approve the visit.\n\n- We do not do the repair ourselves.\n- You see the photos before and after.',
+  },
+  {
+    q: 'Are you insured or bonded?',
+    a: 'No. Austin Managed is not insured, not bonded and not accredited by any association today. We say so plainly so you can decide with the facts.',
+  },
+];
+---
+
+<BaseLayout
+  title="Styleguide: the Key Cabinet Design System | Austin Managed"
+  description="Internal review page for the Austin Managed design system: tokens, type, tags, components, forms and the sample visit report, with realistic content."
+  noindex
+>
+  <Hero
+    title="The key cabinet"
+    lede="You hand over a key, you get back proof. Every component on this page is the real one, with real content."
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock">
+      <SampleReport variant="tag" />
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" space="tight">
+    <nav aria-label="Styleguide sections" class="sg-toc">
+      {
+        [
+          ['color', 'Color'],
+          ['type', 'Type'],
+          ['buttons', 'Buttons and links'],
+          ['tags', 'Tags'],
+          ['rails', 'Hook rails'],
+          ['report', 'Sample report'],
+          ['checklist', 'Checklist'],
+          ['pricing', 'Pricing'],
+          ['steps', 'How it works'],
+          ['lists', 'Lists and notes'],
+          ['map', 'Map and cities'],
+          ['faq', 'FAQ'],
+          ['ctas', 'CTA bands'],
+          ['forms', 'Forms'],
+          ['prose', 'Prose'],
+          ['reviews', 'Reviews'],
+          ['icons', 'Icons'],
+          ['routes', 'Routes'],
+        ].map(([id, label]) => <a href={`#${id}`}>{label}</a>)
+      }
+    </nav>
+  </Section>
+
+  <Section heading="Color" id="color" intro="Green owns whole regions. Stock is the reading ground. Clay is the one live thing in view. Brass is decoration only.">
+    <ul class="sg-swatches" role="list">
+      {
+        swatches.map(([name, hex]) => (
+          <li>
+            <span class="sg-swatch" style={`background:${hex}`} />
+            <span class="sg-swatch__name">{name}</span>
+            <span class="sg-swatch__hex tnum">{hex}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="paper" heading="Type" id="type" intro="Besley for headings and tag lettering. Atkinson Hyperlegible Next for body and UI. Tabular numerals for times, prices and counts.">
+    <div class="sg-type">
+      <p class="display">Checked like we own it</p>
+      <p class="sg-h sg-h1">Home Watch in Lakeway, TX <span>h1</span></p>
+      <p class="sg-h sg-h2">What goes wrong in an empty house? <span>h2</span></p>
+      <p class="sg-h sg-h3">A report after every visit <span>h3</span></p>
+      <p class="sg-h sg-h4">AC condensate drain line <span>h4</span></p>
+      <p class="lead">Home watch is a scheduled visual inspection of your unoccupied home, followed by a timestamped, GPS-verified photo report.</p>
+      <p>
+        Body copy runs at 18px on phones and holds a 65 to 75 character measure. Paragraphs stay short. A slow leak in
+        August heat can turn into mold before anyone sees it, so the checklist starts with water.
+      </p>
+      <p class="fine">Fine print: Sample report. Fictional address.</p>
+      <p class="tnum sg-nums">10:02 AM &nbsp; 10:41 AM &nbsp; $150 &nbsp; $250 &nbsp; $350 &nbsp; {checklistItemCount} items</p>
+    </div>
+  </Section>
+
+  <Section heading="Buttons and links" id="buttons">
+    <div class="sg-row">
+      <a class="btn btn-primary btn-lg" href="#buttons">Book a Free Home Watch Consult</a>
+      <a class="btn btn-secondary btn-lg" href="#buttons">See Plans and Pricing</a>
+      <a class="btn btn-primary" href="#buttons">Book a Free Consult</a>
+      <button class="btn btn-secondary" type="button" disabled>Disabled</button>
+      <a class="link-arrow" href="#buttons">See the full checklist <Icon name="arrow-right" size="1.1rem" /></a>
+      <a href="#buttons">An inline text link</a>
+    </div>
+    <div class="sg-row tone-green sg-pad">
+      <a class="btn btn-primary btn-lg" href="#buttons">Book a Free Home Watch Consult</a>
+      <a class="btn btn-secondary btn-lg" href="#buttons">See Plans and Pricing</a>
+      <a href="#buttons">A link on green</a>
+    </div>
+  </Section>
+
+  <Section tone="green" heading="Tags on green" id="tags" intro="Paper tags on the cabinet green. Sizes sm, md, lg. Hover or focus a linked tag: it swings on its eyelet.">
+    <HookRail label="Tag sizes on green">
+      <Tag as="li" hang size="sm" href="#tags"><span class="tag-title">Lakeway</span></Tag>
+      <Tag as="li" hang size="md" href="#tags">
+        <span class="tag-title">Twice a month</span>
+        <span class="tag-meta tnum">$250 a month, 2 visits</span>
+      </Tag>
+      <Tag as="li" hang size="lg">
+        <p class="tag-title">Visit report</p>
+        <p class="tag-meta">Static, large, hanging. No link, no swing.</p>
+      </Tag>
+      <Tag as="li" size="md">
+        <p class="tag-title">Not hanging</p>
+        <p class="tag-meta">A tag laid flat on the field.</p>
+      </Tag>
+    </HookRail>
+  </Section>
+
+  <Section heading="Tags on stock" intro="Outline tone: paper with a hairline border. Green tone: the cabinet colour as a tag.">
+    <HookRail label="Tag tones on stock">
+      <Tag as="li" hang size="sm" tone="outline" href="#tags"><span class="tag-title">Bee Cave</span></Tag>
+      <Tag as="li" hang size="md" tone="outline" href="#tags">
+        <span class="tag-title">Snowbirds</span>
+        <span class="tag-meta">Gone for the season. Opened, checked and closed on a schedule.</span>
+      </Tag>
+      <Tag as="li" hang size="md" tone="green" href="#tags">
+        <span class="tag-title">{checklistItemCount} checks</span>
+        <span class="tag-meta">Green tag on stock, linked.</span>
+      </Tag>
+      <Tag as="li" hang size="sm" tone="green"><span class="tag-title">Static</span></Tag>
+    </HookRail>
+  </Section>
+
+  <Section tone="paper" heading="Hook rails" id="rails" intro="Flow rails wrap per row and keep their rail on phones. Grid rails give equal columns that stack.">
+    <CityTags cities={demoCities} />
+    <div class="sg-gap"></div>
+    <AudienceTags items={demoAudiences} />
+  </Section>
+
+  <Section heading="Sample report" id="report" intro="Real HTML text, clearly fictional. Variants: full, teaser, tag (inside the hero tag above) and phone.">
+    <SampleReport variant="full" />
+    <div class="sg-split">
+      <div>
+        <h3 class="sg-label">teaser</h3>
+        <SampleReport variant="teaser" />
+      </div>
+      <div>
+        <h3 class="sg-label">phone</h3>
+        <SampleReport variant="phone" />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="paper" heading="Checklist summary" id="checklist">
+    <ChecklistSummary />
+  </Section>
+
+  <Section heading="Checklist, full">
+    <ChecklistFull />
+  </Section>
+
+  <Section tone="paper" heading="Pricing tags" id="pricing" intro="Full variant: the pricing page and pillar. The popular plan carries the clay flag and the one clay button.">
+    <PricingTags />
+  </Section>
+
+  <Section heading="Pricing tags, compact">
+    <PricingTags variant="compact" />
+  </Section>
+
+  <Section tone="green" heading="Pricing tags on green">
+    <PricingTags variant="compact" tone="stock" />
+  </Section>
+
+  <Section heading="How it works" id="steps">
+    <HowItWorksSteps />
+  </Section>
+
+  <Section tone="paper" id="lists">
+    <NotWhatWeDo />
+  </Section>
+
+  <Section heading="Coverage note and trust strip">
+    <div class="sg-split">
+      <CoverageNote city="Lago Vista" />
+      <TrustStrip layout="stack" />
+    </div>
+    <div class="sg-gap"></div>
+    <TrustStrip />
+    <div class="sg-gap"></div>
+    <InlineCta kind="consult" />
+    <p class="fine">InlineCta renders nothing until its target page exists; same for NearbyAreas, RelatedLinks and ChecklistOffer below.</p>
+    <NearbyAreas slugs={['bee-cave', 'lago-vista']} city="Lakeway" />
+    <RelatedLinks
+      heading="Related links"
+      items={[
+        { href: '/privacy/', label: 'Privacy', description: 'A link to a page that exists renders.' },
+        { href: '/home-watch/not-built-yet/', label: 'Dropped', description: 'A link to a page that does not exist is dropped.' },
+      ]}
+    />
+  </Section>
+
+  <Section tone="paper" heading="Service area map" id="map" intro="Demo data: all 16 Tier 1 and 2 cities. Real pages show published cities only. Below 40rem it becomes the grouped tag list.">
+    <ServiceAreaMap cities={demoCities} current="lakeway" />
+  </Section>
+
+  <div id="faq">
+    <Faq items={demoFaqs} schema={false} tone="stock-deep" />
+    <Faq items={demoFaqs.slice(0, 2)} mode="open" heading="FAQ, open mode" id="faq-open" schema={false} />
+  </div>
+
+  <div id="ctas">
+    <CtaBand variant="mid" city="Lakeway" />
+    <ChecklistOffer />
+    <CtaBand variant="closing" />
+  </div>
+
+  <Section tone="paper" heading="Forms" id="forms" intro="Plain HTML posts that work with JavaScript off. With JS: inline validation, designed success and error states. Submit is disabled until a webhook or test mode is configured.">
+    <div class="sg-split">
+      <div>
+        <h3 class="sg-label">Consult, full</h3>
+        <ConsultForm id="sg-consult" />
+      </div>
+      <div>
+        <h3 class="sg-label">Consult, compact</h3>
+        <ConsultForm variant="compact" id="sg-consult-compact" city="Lakeway" />
+        <div class="sg-gap"></div>
+        <h3 class="sg-label">Checklist</h3>
+        <ChecklistForm id="sg-checklist" />
+      </div>
+    </div>
+    <div class="sg-split sg-gap-top">
+      <div>
+        <h3 class="sg-label">Partner</h3>
+        <PartnerForm id="sg-partner" type="realtor" />
+      </div>
+      <div>
+        <h3 class="sg-label">Provider application</h3>
+        <ProviderForm id="sg-provider" />
+      </div>
+    </div>
+  </Section>
+
+  <Section heading="Prose" id="prose" width="narrow">
+    <Prose>
+      <p>
+        A home watch visit is a scheduled visual inspection of your unoccupied home. It is not a drive-by: the inspector
+        goes inside, follows the same checklist every time, and photographs what they find.
+      </p>
+      <h2>What happens to an empty house in a Texas summer?</h2>
+      <p>Heat and humidity do most of the damage, and they do it slowly. The AC runs, pulls water out of the air, and sends it down a drain line nobody looks at.</p>
+      <ul>
+        <li>A clogged condensate line overflows into the ceiling.</li>
+        <li>A water heater pan fills before the tank fails.</li>
+        <li>An ice maker line drips behind the fridge.</li>
+      </ul>
+      <h3>How often should someone check?</h3>
+      <p>Many insurance policies treat a home empty for 60 days or more differently. Ask your agent what your policy says.</p>
+      <blockquote><p>One checklist, one report format, one bill.</p></blockquote>
+      <table>
+        <thead><tr><th>Plan</th><th>Visits</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Monthly</td><td>1 a month</td><td>$150</td></tr>
+          <tr><td>Twice a month</td><td>2 a month</td><td>$250</td></tr>
+          <tr><td>Weekly</td><td>Weekly</td><td>$350</td></tr>
+        </tbody>
+      </table>
+    </Prose>
+  </Section>
+
+  <Section tone="paper" heading="Reviews wall, empty state" id="reviews" intro="With no reviews, ReviewsWall renders nothing unless showEmptyState is set (the /reviews/ page).">
+    <ReviewsWall showEmptyState />
+  </Section>
+
+  <Section heading="Icons" id="icons" intro="One stroke weight, authored. No shield or badge icon exists on purpose.">
+    <ul class="sg-icons" role="list">
+      {
+        (['check', 'flag', 'camera', 'pin', 'home', 'arrow-right', 'menu', 'close', 'phone', 'clock', 'calendar', 'mail', 'thermometer', 'doc', 'key', 'alert'] as const).map((n) => (
+          <li>
+            <Icon name={n} size="1.75rem" />
+            <span>{n}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="paper" heading="Routes in this build" id="routes" intro="The link registry: every link on the site resolves against this list.">
+    <ul class="sg-routes tnum" role="list">
+      {knownRoutes.map((r) => <li>{r}</li>)}
+    </ul>
+  </Section>
+</BaseLayout>
+
+<style>
+  .sg-toc {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  .sg-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .sg-swatches {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+    gap: 1.25rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sg-swatches li {
+    display: grid;
+    gap: 0.2rem;
+    font-size: var(--text-fine);
+  }
+  .sg-swatch {
+    height: 4rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+  }
+  .sg-swatch__name {
+    font-weight: 700;
+  }
+  .sg-swatch__hex {
+    color: var(--muted);
+  }
+  .sg-type {
+    display: grid;
+    gap: 1.25rem;
+    max-width: 68ch;
+  }
+  .sg-type > * {
+    margin: 0;
+  }
+  .sg-h {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .sg-h span {
+    font-family: var(--font-sans);
+    font-size: var(--text-fine);
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .sg-h1 {
+    font-size: var(--text-h1);
+    line-height: var(--text-h1--line-height);
+    letter-spacing: -0.022em;
+  }
+  .sg-h2 {
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    letter-spacing: -0.018em;
+  }
+  .sg-h3 {
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  .sg-h4 {
+    font-size: var(--text-h4);
+    line-height: var(--text-h4--line-height);
+  }
+  .sg-nums {
+    font-size: var(--text-h4);
+  }
+  .sg-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+  }
+  .sg-pad {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    border-radius: 3px;
+  }
+  .sg-gap {
+    height: 2.5rem;
+  }
+  .sg-gap-top {
+    margin-top: 3rem;
+  }
+  .sg-split {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2.5rem;
+    align-items: start;
+  }
+  .sg-label {
+    margin: 0 0 1rem;
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .sg-icons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .sg-icons li {
+    display: grid;
+    justify-items: start;
+    gap: 0.35rem;
+    font-size: var(--text-fine);
+    color: var(--muted);
+  }
+  .sg-icons :global(.icon) {
+    color: var(--fg);
+  }
+  .sg-routes {
+    columns: 16rem 3;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-fine);
+  }
+  @media (min-width: 60rem) {
+    .sg-split {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

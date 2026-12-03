@@ -1,0 +1,120 @@
+---
+/**
+ * Prose: long-form reading typography (guides, legal, MDX bodies). 68ch
+ * measure, Besley headings, comfortable rhythm, styled lists, tables,
+ * blockquotes and links. Wrap rendered markdown or MDX in it.
+ *
+ * Props
+ * - as:    element (default 'div')
+ * - class
+ *
+ * Usage
+ *   <Prose><Content /></Prose>
+ */
+interface Props {
+  as?: 'div' | 'article' | 'section';
+  class?: string;
+}
+const { as: El = 'div', class: className } = Astro.props;
+---
+
+<El class:list={['prose', className]}><slot /></El>
+
+<style>
+  .prose {
+    max-width: 68ch;
+    font-size: var(--text-body);
+    line-height: 1.65;
+  }
+  .prose :global(> * + *) {
+    margin-block-start: 1.1em;
+  }
+  .prose :global(> :first-child) {
+    margin-block-start: 0;
+  }
+  .prose :global(h2) {
+    margin-block: 2.4em 0.5em;
+    font-size: var(--text-h2);
+  }
+  .prose :global(h3) {
+    margin-block: 1.9em 0.4em;
+    font-size: var(--text-h3);
+  }
+  .prose :global(h4) {
+    margin-block: 1.6em 0.3em;
+    font-size: var(--text-h4);
+  }
+  .prose :global(:is(h2, h3, h4) + *) {
+    margin-block-start: 0;
+  }
+  .prose :global(p) {
+    margin-block-end: 0;
+  }
+  .prose :global(:is(ul, ol)) {
+    padding-left: 1.35em;
+  }
+  .prose :global(ul) {
+    list-style: disc;
+  }
+  .prose :global(ol) {
+    list-style: decimal;
+  }
+  .prose :global(li + li) {
+    margin-top: 0.4em;
+  }
+  .prose :global(ul > li::marker) {
+    color: var(--rail);
+  }
+  .prose :global(ol > li::marker) {
+    font-family: var(--font-display);
+    font-weight: 650;
+    color: var(--muted);
+  }
+  .prose :global(blockquote) {
+    margin-inline: 0;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+    background: var(--color-stock-50);
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    line-height: 1.45;
+  }
+  .prose :global(blockquote p) {
+    margin: 0;
+  }
+  .prose :global(hr) {
+    margin-block: 2.5em;
+    border-top-color: var(--rail);
+  }
+  .prose :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+  }
+  .prose :global(:is(th, td)) {
+    padding: 0.6rem 0.9rem 0.6rem 0;
+    border-bottom: 1px solid var(--rule-strong);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose :global(th) {
+    font-weight: 700;
+    border-bottom-color: var(--fg);
+  }
+  .prose :global(img) {
+    height: auto;
+    border-radius: 3px;
+  }
+  .prose :global(figcaption) {
+    margin-top: 0.5rem;
+    font-size: var(--text-fine);
+    color: var(--fine);
+  }
+  .prose :global(code) {
+    font-size: 0.9em;
+  }
+</style>

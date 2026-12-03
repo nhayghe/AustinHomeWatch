@@ -1,0 +1,71 @@
+---
+/**
+ * NearbyAreas: the "nearby areas" block on location pages (PLAN 4): the two
+ * geographically nearest published cities as tags, plus the hub link.
+ * Renders nothing if none of the slugs is published yet.
+ *
+ * Props
+ * - slugs:   location slugs (from the entry's `nearby`)
+ * - city:    current city name, for the heading
+ * - heading: override (default "Nearby areas we serve")
+ *
+ * Usage
+ *   <NearbyAreas slugs={entry.data.nearby} city={entry.data.name} />
+ */
+import Tag from './Tag.astro';
+import HookRail from './HookRail.astro';
+import Icon from './Icon.astro';
+import { getLocation, regionLabel } from '../lib/content';
+import { ROUTES, route } from '../data/site';
+import { href } from '../lib/links';
+
+interface Props {
+  slugs: string[];
+  city?: string;
+  heading?: string;
+}
+const { slugs, city } = Astro.props;
+const heading = Astro.props.heading ?? (city ? `Near ${city}` : 'Nearby areas we serve');
+const list = slugs.map(getLocation).filter((l): l is NonNullable<typeof l> => Boolean(l));
+const hub = href(ROUTES.serviceAreas);
+---
+
+{
+  list.length > 0 && (
+    <div class="nearby">
+      <h2 class="nearby__heading">{heading}</h2>
+      <HookRail label={heading}>
+        {list.map((l) => (
+          <Tag as="li" hang size="md" tone="outline" href={route.location(l.data.slug)} class="nearby__tag">
+            <span class="tag-title">{l.data.name}</span>
+            <span class="tag-meta">{regionLabel(l.data.region)}</span>
+          </Tag>
+        ))}
+      </HookRail>
+      {hub && (
+        <a class="link-arrow" href={hub}>
+          All service areas
+          <Icon name="arrow-right" size="1.1rem" />
+        </a>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .nearby {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .nearby__heading {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+  .nearby :global(.nearby__tag) {
+    min-width: 11rem;
+  }
+  .nearby :global(.tag-meta) {
+    display: block;
+    margin-top: 0.25rem;
+  }
+</style>

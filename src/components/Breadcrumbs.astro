@@ -1,0 +1,72 @@
+---
+/**
+ * Breadcrumbs: mirrors the BreadcrumbList schema BaseLayout emits from the
+ * same crumbs. Pages pass `breadcrumbs` to BaseLayout rather than placing
+ * this directly; use it directly only inside BaseLayout's `breadcrumbs` slot.
+ *
+ * Props
+ * - items: crumbs below Home; last one is the current page (no href needed)
+ * - tone:  'green' (sits on a green Hero) | 'stock'
+ */
+import { href } from '../lib/links';
+import type { Crumb } from '../lib/schema';
+
+interface Props {
+  items: Crumb[];
+  tone?: 'green' | 'stock';
+}
+const { items, tone = 'green' } = Astro.props;
+const homeHref = href('/');
+const all: Crumb[] = homeHref ? [{ label: 'Home', href: homeHref }, ...items] : items;
+---
+
+<nav class:list={['crumbs', tone === 'green' ? 'tone-green' : 'tone-stock']} aria-label="Breadcrumb">
+  <ol class="wrap" role="list">
+    {
+      all.map((c, i) => {
+        const last = i === all.length - 1;
+        return (
+          <li>
+            {last || !c.href ? <span aria-current={last ? 'page' : undefined}>{c.label}</span> : <a href={c.href}>{c.label}</a>}
+            {!last && (
+              <svg class="crumbs__sep" viewBox="0 0 8 12" width="7" height="11" aria-hidden="true">
+                <path d="M1.5 1.5 6 6l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            )}
+          </li>
+        );
+      })
+    }
+  </ol>
+</nav>
+
+<style>
+  .crumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 0.5rem;
+    margin: 0 auto;
+    padding-block: 0.75rem 0;
+    list-style: none;
+    font-size: var(--text-fine);
+    color: var(--muted);
+  }
+  .crumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+  }
+  .crumbs a {
+    color: var(--fg);
+    text-decoration-color: var(--rule-strong);
+  }
+  .crumbs span[aria-current] {
+    color: var(--muted);
+  }
+  .crumbs__sep {
+    color: var(--rail);
+    flex: none;
+  }
+</style>

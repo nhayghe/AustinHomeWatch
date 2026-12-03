@@ -1,0 +1,172 @@
+---
+/**
+ * ChecklistFull: every checklist item, grouped, with the one-line Texas
+ * reason on the high-risk items. Each group has an anchor (#exterior,
+ * #interior, #systems, #water, #security, #pool-exterior-systems).
+ * Source: src/data/checklist.ts. Never retype items in a page.
+ *
+ * Props
+ * - headingLevel: level for group headings (default 2)
+ * - jump:         show the jump links row (default true)
+ *
+ * Usage
+ *   <ChecklistFull />
+ */
+import { checklistGroups, checklistItemCount } from '../data/checklist';
+
+interface Props {
+  headingLevel?: 2 | 3;
+  jump?: boolean;
+}
+const { headingLevel = 2, jump = true } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<div class="cl-full">
+  {
+    jump && (
+      <nav class="cl-full__jump" aria-label="Checklist sections">
+        <p class="tnum">
+          {checklistItemCount} items in {checklistGroups.length} groups:
+        </p>
+        <ul role="list">
+          {checklistGroups.map((g) => (
+            <li>
+              <a href={`#${g.id}`}>{g.title}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    )
+  }
+  {
+    checklistGroups.map((g, gi) => (
+      <section class="cl-full__group" id={g.id} aria-labelledby={`${g.id}-title`}>
+        <header class="cl-full__head">
+          <H id={`${g.id}-title`}>{g.title}</H>
+          <p class="tnum">
+            {g.items.length} items. {g.summary}
+          </p>
+        </header>
+        <ol class="cl-full__items" role="list" start={checklistGroups.slice(0, gi).reduce((n, x) => n + x.items.length, 1)}>
+          {g.items.map((item, i) => (
+            <li class:list={{ 'has-why': Boolean(item.why) }}>
+              <span class="cl-full__box" aria-hidden="true" />
+              <div>
+                <p class="cl-full__label">
+                  {item.label}
+                  {item.conditional && <span class="cl-full__where"> Where present.</span>}
+                </p>
+                {item.why && <p class="cl-full__why">{item.why}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))
+  }
+</div>
+
+<style>
+  .cl-full__jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    margin-bottom: 2rem;
+    font-size: var(--text-meta);
+  }
+  .cl-full__jump p {
+    margin: 0;
+    font-weight: 700;
+  }
+  .cl-full__jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cl-full__jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .cl-full__group {
+    padding-block: 1.75rem 0.5rem;
+    border-top: 1px solid var(--rail);
+  }
+  .cl-full__head {
+    display: grid;
+    gap: 0.35rem;
+    margin-bottom: 0.75rem;
+  }
+  .cl-full__head :is(h2, h3) {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+  .cl-full__head p {
+    margin: 0;
+    color: var(--muted);
+  }
+  .cl-full__items {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cl-full__items li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.85rem;
+    padding-block: 0.75rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .cl-full__box {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.3rem;
+    border: 1.5px solid var(--color-ink-400);
+    border-radius: 2px;
+    background: var(--color-stock-50);
+  }
+  .cl-full__label {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .has-why .cl-full__label {
+    font-weight: 700;
+  }
+  .cl-full__where {
+    font-weight: 400;
+    font-size: var(--text-fine);
+    color: var(--fine);
+  }
+  .cl-full__why {
+    margin: 0.25rem 0 0;
+    max-width: 62ch;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  @media (min-width: 60rem) {
+    .cl-full__group {
+      display: grid;
+      grid-template-columns: 15rem minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      padding-bottom: 1.5rem;
+    }
+    .cl-full__head {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+    }
+    .cl-full__items li:first-child {
+      padding-top: 0.25rem;
+    }
+  }
+  @media print {
+    .cl-full__jump {
+      display: none;
+    }
+  }
+</style>

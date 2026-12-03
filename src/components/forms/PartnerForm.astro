@@ -1,0 +1,74 @@
+---
+/**
+ * PartnerForm: referral partners (/for-realtors/, /partners/), PLAN 7.3:
+ * name*, company, type (Realtor / attorney / insurance / other), phone*,
+ * email*, message. No referral-fee terms are stated anywhere (undecided).
+ *
+ * Props
+ * - type: preselect the partner type ('realtor' | 'attorney' | 'insurance' | 'other')
+ * - id:   unique id prefix (default 'partner')
+ *
+ * Usage
+ *   <PartnerForm type="realtor" />
+ */
+import FormShell from './FormShell.astro';
+import Field from './Field.astro';
+import { ROUTES } from '../../data/site';
+
+interface Props {
+  type?: 'realtor' | 'attorney' | 'insurance' | 'other';
+  id?: string;
+}
+const { type, id = 'partner' } = Astro.props;
+const types = [
+  { value: 'realtor', label: 'Realtor' },
+  { value: 'attorney', label: 'Attorney' },
+  { value: 'insurance', label: 'Insurance' },
+  { value: 'other', label: 'Other' },
+];
+---
+
+<FormShell
+  formType="partner"
+  id={id}
+  thankYou={ROUTES.thankYouPartner}
+  submitLabel="Send"
+  layout="two"
+  successTitle="Thanks. We will be in touch."
+  successBody="We will reach out to talk about how you and your clients would work with us."
+>
+  <Field idPrefix={id} name="name" label="Your name" required autocomplete="name" errorMissing="Enter your name so we know who to ask for." />
+  <Field idPrefix={id} name="company" label="Company or firm" autocomplete="organization" />
+  <Field
+    idPrefix={id}
+    name="partner_type"
+    label="You are a"
+    type="radio"
+    options={types}
+    value={type}
+  />
+  <Field
+    idPrefix={id}
+    name="phone"
+    label="Phone"
+    type="tel"
+    required
+    autocomplete="tel"
+    inputmode="tel"
+    errorMissing="Enter your phone number so we can reach you."
+    errorInvalid="Enter a 10-digit phone number, area code first."
+  />
+  <Field
+    idPrefix={id}
+    name="email"
+    label="Email"
+    type="email"
+    required
+    autocomplete="email"
+    inputmode="email"
+    errorMissing="Enter your email so we can follow up in writing."
+    errorInvalid="Enter an email address with an @ and a domain, like name@example.com."
+  />
+  <Field idPrefix={id} name="message" label="Message" type="textarea" />
+</FormShell>
+

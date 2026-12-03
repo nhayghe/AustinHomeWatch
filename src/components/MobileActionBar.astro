@@ -1,0 +1,56 @@
+---
+/**
+ * MobileActionBar: sticky bottom bar under 48rem. Book button always; Call
+ * button only when BUSINESS_PHONE is set. BaseLayout renders it (and pads
+ * the page bottom so it never covers content) unless `reducedNav` is set or
+ * /book-a-consult/ does not exist yet.
+ *
+ * Usage: rendered by BaseLayout. Do not place it in pages.
+ */
+import Icon from './Icon.astro';
+import { config } from '../config';
+import { CTA, ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+const bookHref = href(ROUTES.book);
+---
+
+{
+  bookHref && (
+    <div class:list={['action-bar', 'tone-deep', { 'action-bar--two': Boolean(config.phoneHref) }]}>
+      {config.phoneHref && (
+        <a class="btn btn-secondary" href={config.phoneHref} data-placement="action-bar">
+          <Icon name="phone" size="1.125rem" />
+          Call
+        </a>
+      )}
+      <a class="btn btn-primary" href={bookHref}>
+        {CTA.primaryShort}
+      </a>
+    </div>
+  )
+}
+
+<style>
+  .action-bar {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.625rem;
+    padding: 0.75rem clamp(1.125rem, 4vw, 2.5rem) calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--color-brass-400);
+  }
+  .action-bar--two {
+    grid-template-columns: minmax(6.5rem, 1fr) 2.4fr;
+  }
+  .action-bar .btn {
+    min-height: 3.25rem;
+  }
+  @media (min-width: 48rem) {
+    .action-bar {
+      display: none;
+    }
+  }
+</style>

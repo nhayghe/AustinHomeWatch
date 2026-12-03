@@ -1,0 +1,21 @@
+---
+import ThankYou from '../../components/ThankYou.astro';
+import { ROUTES } from '../../data/site';
+---
+
+<ThankYou
+  title="Your Home Watch Checklist Is on Its Way | Austin Managed"
+  description="Check your inbox for the Austin Home Watch Checklist. If it is not there in a few minutes, look in spam. Then book a free consult if you want help."
+  heading="Check your inbox for the checklist."
+  lede="It should arrive in a few minutes. If it does not, check your spam or promotions folder."
+  steps={[
+    'Open the email and save the checklist where you will find it again.',
+    'Walk your own house with it, or hand it to whoever checks on the place.',
+    'If you would rather have it done for you, book a free consult.',
+  ]}
+  links={[
+    { href: ROUTES.book, label: 'Book a free home watch consult' },
+    { href: ROUTES.reports, label: 'See what a visit report looks like' },
+    { href: ROUTES.pricing, label: 'See plans and pricing' },
+  ]}
+/>

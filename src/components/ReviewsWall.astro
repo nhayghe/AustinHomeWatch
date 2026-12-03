@@ -1,0 +1,142 @@
+---
+/**
+ * ReviewsWall: real reviews from src/data/reviews.ts (empty today).
+ * Renders NOTHING when there are no reviews, unless `showEmptyState` is set
+ * (the /reviews/ page), which shows an honest empty state. Never emits
+ * review or rating schema (check:copy fails on it).
+ *
+ * Props
+ * - showEmptyState: render the honest empty state when empty (default false)
+ * - heading:        H2 text when reviews exist (default "What clients say")
+ *
+ * Usage
+ *   <ReviewsWall />                       (home: hidden until real reviews exist)
+ *   <ReviewsWall showEmptyState />        (/reviews/)
+ */
+import Tag from './Tag.astro';
+import { reviews } from '../data/reviews';
+import { config } from '../config';
+
+interface Props {
+  showEmptyState?: boolean;
+  heading?: string;
+}
+const { showEmptyState = false, heading = 'What clients say' } = Astro.props;
+const fmt = (iso: string) =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+{
+  reviews.length > 0 ? (
+    <section class="reviews" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading">{heading}</h2>
+      <ul class="reviews__list" role="list">
+        {reviews.map((rv) => (
+          <li>
+            <figure>
+              <blockquote>
+                <p>{rv.text}</p>
+              </blockquote>
+              <figcaption>
+                <span class="reviews__author">{rv.author}</span>
+                {rv.area && <span>{rv.area}</span>}
+                <span>
+                  {rv.url ? <a href={rv.url} rel="noopener">{rv.source}</a> : rv.source}, <time datetime={rv.date}>{fmt(rv.date)}</time>
+                </span>
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ) : (
+    showEmptyState && (
+      <div class="reviews-empty">
+        <Tag tone="outline" size="md" hang class="reviews-empty__tag" tilt={-1}>
+          <p class="tag-title">No reviews yet</p>
+          <p class="reviews-empty__note">This rail stays empty until real clients leave real reviews.</p>
+        </Tag>
+        <div class="reviews-empty__text">
+          <h2>New service, first reviews coming</h2>
+          <p>
+            Austin Managed Home Watch is new. We do not post sample quotes or borrowed praise, so this page stays empty
+            until clients review us in their own words.
+          </p>
+          <p>Until then, the proof is in what you can check yourself: the published checklist, the sample report and the prices.</p>
+          {config.gbpReviewUrl && (
+            <p>
+              Already a client? <a href={config.gbpReviewUrl} rel="noopener">Leave a review on Google</a>.
+            </p>
+          )}
+        </div>
+      </div>
+    )
+  )
+}
+
+<style>
+  .reviews h2 {
+    margin: 0 0 1.5rem;
+  }
+  .reviews__list {
+    columns: 20rem 3;
+    column-gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .reviews__list li {
+    break-inside: avoid;
+    margin-bottom: 2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .reviews figure {
+    margin: 0;
+  }
+  .reviews blockquote {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    line-height: 1.4;
+  }
+  .reviews blockquote p {
+    margin: 0;
+  }
+  .reviews figcaption {
+    display: grid;
+    margin-top: 0.75rem;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .reviews__author {
+    font-weight: 700;
+    color: var(--fg);
+  }
+  .reviews-empty {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .reviews-empty :global(.reviews-empty__tag) {
+    max-width: 17rem;
+  }
+  .reviews-empty__note {
+    margin: 0.5rem 0 0;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .reviews-empty__text h2 {
+    margin: 0;
+  }
+  .reviews-empty__text p {
+    margin: 1rem 0 0;
+    max-width: 36em;
+  }
+  @media (min-width: 52rem) {
+    .reviews-empty {
+      grid-template-columns: 17rem minmax(0, 1fr);
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+  }
+</style>

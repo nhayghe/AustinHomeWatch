@@ -1,0 +1,32 @@
+Fetched metrics for 30 keywords. Columns: volume = monthly searches, trend = search volume for the last 3 months, oldest → newest, KD = keyword difficulty (0-100), CPC in USD, competition = paid competition (0-1); "—" = unavailable. 28 requested keywords returned no search volume, usually because it is too low to measure; research_keywords on a broader seed finds measurable variants.
+keyword | volume | trend | KD | CPC | competition | intent
+home watch | 9900 | 9900 → 8100 → 9900 | 20 | 5.07 | 0.30 | navigational
+vacant house insurance | 1600 | 2400 → 2400 → 2400 | 14 | 28.75 | 0.27 | commercial
+home watch service | 1000 | 880 → 880 → 880 | 0 | 5.52 | 0.11 | navigational
+home watch services | 1000 | 880 → 880 → 880 | 0 | 5.52 | 0.11 | commercial
+home watch services near me | 1000 | 1300 → 880 → 1900 | 0 | 5.54 | 0.08 | commercial
+unoccupied home insurance | 880 | 720 → 1000 → 1300 | 8 | 28.32 | 0.20 | commercial
+long term house sitting | 480 | 480 → 480 → 590 | 8 | 2.49 | 0.24 | informational
+national home watch association | 480 | 590 → 480 → 390 | 4 | — | 0 | navigational
+pet sitting austin | 480 | 480 → 390 → 390 | 5 | 10.33 | 0.70 | commercial
+home watch company | 170 | 170 → 140 → 110 | 3 | 7.54 | 0.13 | navigational
+house watching service | 140 | 110 → 140 → 140 | 0 | 5.62 | 0.12 | commercial
+house sitter austin tx | 110 | 110 → 140 → 140 | 0 | 5.49 | 0.39 | commercial
+house sitting austin | 110 | 110 → 140 → 140 | 0 | 5.49 | 0.39 | commercial
+home check service | 70 | 70 → 50 → 70 | 0 | 4.16 | 0.29 | commercial
+snowbird home watch | 70 | 70 → 50 → 70 | 0 | 6.87 | 0.02 | navigational
+home watch checklist | 50 | 40 → 50 → 70 | 0 | 6 | 0.09 | informational
+luxury home watch | 50 | 40 → 70 → 50 | 0 | 2.18 | 0.08 | commercial
+property watch service | 50 | 40 → 70 → 90 | 0 | 8.73 | 0.07 | commercial
+second home management | 40 | 30 → 30 → 40 | 0 | 14.53 | 0.13 | navigational
+snowbird services | 30 | 20 → 30 → 30 | 0 | — | 0.05 | navigational
+vacant home management | 30 | 20 → 10 → 10 | 0 | — | 0.14 | informational
+what is home watch | 30 | 40 → 50 → 40 | 0 | — | 0 | informational
+absentee homeowner services | 10 | 10 → 10 → 10 | — | — | 0.24 | navigational
+home concierge austin | 10 | 10 → 10 → 10 | — | 6.57 | 0.29 | navigational
+home watch cost | 10 | 10 → 10 → 10 | — | — | 0 | commercial
+property management for second homes | 10 | 10 → 20 → 10 | 0 | 5.61 | 0.46 | informational
+second home services | 10 | 10 → 10 → 10 | 34 | — | 0 | navigational
+vacant home services | 10 | 10 → 10 → 10 | 34 | — | 0 | commercial
+how much does home watch cost | — | 0 → 0 → 0 | — | — | — | informational
+what happens to an empty house | — | 0 → 0 → 0 | — | — | — | informational

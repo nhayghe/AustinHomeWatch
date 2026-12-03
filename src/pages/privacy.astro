@@ -1,0 +1,16 @@
+---
+/** Shell only. The real privacy text is written in Phase 1 (see CHECKPOINT.md). */
+import LegalShell from '../components/LegalShell.astro';
+import { config } from '../config';
+---
+
+<LegalShell
+  heading="Privacy"
+  title="Privacy Policy | Austin Managed Home Watch, Austin, Texas"
+  description="Read how Austin Managed Home Watch handles the details you send through our forms and the analytics on this site. The full policy is being written now."
+>
+  <p>
+    We are writing this page now. When it is published it will say exactly what we collect through our forms and site
+    analytics, why, and who sees it.{config.email && <> Until then, email <a href={`mailto:${config.email}`}>{config.email}</a> with any question about your data.</>}
+  </p>
+</LegalShell>

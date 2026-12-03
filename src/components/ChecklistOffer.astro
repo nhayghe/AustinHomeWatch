@@ -1,0 +1,118 @@
+---
+/**
+ * ChecklistOffer: the lead-magnet band linking /get-the-checklist/. The only
+ * secondary capture on the site (PLAN 7.2): use on the checklist page, G4,
+ * and as the footer band on guides (ArticleLayout adds it). Renders nothing
+ * until /get-the-checklist/ exists.
+ *
+ * Props
+ * - heading: override (default "Get the Austin Home Watch Checklist")
+ * - body:    override the paragraph
+ *
+ * Usage
+ *   <ChecklistOffer />
+ */
+import Tag from './Tag.astro';
+import { CTA, ROUTES } from '../data/site';
+import { checklistGroups, checklistItemCount } from '../data/checklist';
+import { href } from '../lib/links';
+
+interface Props {
+  heading?: string;
+  body?: string;
+}
+const target = href(ROUTES.checklist);
+const heading = Astro.props.heading ?? 'Get the Austin Home Watch Checklist';
+const body =
+  Astro.props.body ??
+  `The same ${checklistItemCount} checks a visit covers, grouped the way we walk a house, with the Texas reason behind the risky ones. Free by email. Use it yourself or hand it to whoever checks on your place.`;
+---
+
+{
+  target && (
+    <section class="offer tone-stock-deep" aria-labelledby="checklist-offer-heading">
+      <div class="offer__inner wrap">
+        <div class="offer__text">
+          <h2 id="checklist-offer-heading">{heading}</h2>
+          <p>{body}</p>
+          <a class="btn btn-secondary btn-lg" href={target}>
+            {CTA.checklist}
+          </a>
+        </div>
+        <Tag tone="green" size="md" hang class="offer__tag" tilt={1.2}>
+          <p class="offer__count tnum">{checklistItemCount}</p>
+          <p class="offer__label">checks on every visit</p>
+          <ul class="offer__groups" role="list">
+            {checklistGroups.map((g) => (
+              <li>
+                <span>{g.title}</span>
+                <span class="tnum">{g.items.length}</span>
+              </li>
+            ))}
+          </ul>
+        </Tag>
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .offer {
+    border-block: 1px solid var(--rule);
+  }
+  .offer__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+    align-items: start;
+  }
+  .offer h2 {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+  .offer__text p {
+    margin: 0.85rem 0 1.5rem;
+    max-width: 40em;
+    color: var(--muted);
+  }
+  .offer :global(.offer__tag) {
+    width: 100%;
+    max-width: 17rem;
+    justify-self: center;
+  }
+  .offer__count {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 650;
+    line-height: 1;
+    color: var(--color-stock-50);
+  }
+  .offer__label {
+    margin: 0.25rem 0 0.9rem;
+    font-size: var(--text-meta);
+    color: var(--color-cabinet-200);
+  }
+  .offer__groups {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-fine);
+  }
+  .offer__groups li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.35rem;
+    border-top: 1px solid var(--color-cabinet-600);
+  }
+  @media (min-width: 52rem) {
+    .offer__inner {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+    .offer :global(.offer__tag) {
+      margin-top: calc(-1 * clamp(2.75rem, 2rem + 3vw, 4.5rem));
+    }
+  }
+</style>

@@ -1,0 +1,145 @@
+---
+/**
+ * ChecklistSummary: the computed item count, the six groups with their counts,
+ * and the Texas-specific high-risk examples. Links to the checklist page.
+ *
+ * Props
+ * - examples: high-risk examples shown per group (default 2, 0 to hide)
+ * - link:     show the link to /home-watch/whats-included/ (default true)
+ * - headingLevel: level for group names (default 3)
+ *
+ * Usage
+ *   <Section heading="What does a visit check?"><ChecklistSummary /></Section>
+ */
+import Icon from './Icon.astro';
+import { checklistGroups, checklistItemCount } from '../data/checklist';
+import { ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+interface Props {
+  examples?: number;
+  link?: boolean;
+  headingLevel?: 3 | 4;
+}
+const { examples = 2, link = true, headingLevel = 3 } = Astro.props;
+const H = `h${headingLevel}` as 'h3' | 'h4';
+const target = link ? href(ROUTES.whatsIncluded) : null;
+const groups = checklistGroups.map((g) => ({
+  ...g,
+  picks: [...g.items.filter((i) => i.why), ...g.items.filter((i) => !i.why)].slice(0, examples),
+}));
+---
+
+<div class="cl-summary">
+  <div class="cl-summary__count">
+    <p class="cl-summary__number tnum">{checklistItemCount}</p>
+    <p class="cl-summary__label">
+      checks on every visit, in {checklistGroups.length} groups, the same list at every house.
+    </p>
+    {
+      target && (
+        <a class="link-arrow" href={target}>
+          See the full checklist
+          <Icon name="arrow-right" size="1.1rem" />
+        </a>
+      )
+    }
+  </div>
+  <ul class="cl-summary__groups" role="list">
+    {
+      groups.map((g) => (
+        <li>
+          <H class="cl-summary__group">
+            <span>{g.title}</span>
+            <span class="tnum">{g.items.length}</span>
+          </H>
+          {g.picks.length > 0 && (
+            <ul class="cl-summary__items" role="list">
+              {g.picks.map((item) => (
+                <li>
+                  <Icon name="check" size="1.05rem" />
+                  <span>{item.label}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .cl-summary {
+    display: grid;
+    gap: 2rem;
+  }
+  .cl-summary__number {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-weight: 650;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    color: var(--color-cabinet-800);
+  }
+  :global(.tone-green) .cl-summary__number,
+  :global(.tone-deep) .cl-summary__number {
+    color: var(--color-stock-50);
+  }
+  .cl-summary__label {
+    margin: 0.75rem 0 0.5rem;
+    max-width: 22rem;
+    color: var(--muted);
+  }
+  .cl-summary__groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .cl-summary__groups > li {
+    padding-block: 1rem 1.1rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .cl-summary__group {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0;
+    font-size: var(--text-h4);
+  }
+  .cl-summary__group .tnum {
+    font-family: var(--font-sans);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .cl-summary__items {
+    margin: 0.6rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.4rem;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .cl-summary__items li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+  }
+  .cl-summary__items :global(.icon) {
+    margin-top: 0.2rem;
+    color: var(--rail);
+  }
+  @media (min-width: 60rem) {
+    .cl-summary {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+</style>

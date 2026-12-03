@@ -1,0 +1,6 @@
+Lighthouse mobile, 2026-12-03T18:31:37.197Z, Chromium: /home/nick/.cache/ms-playwright/chromium-1140/chrome-linux/chrome
+Gates: performance >= 90, SEO = 100.
+
+path                                         perf  a11y  bp   seo   LCP       CLS     TBT      weight
+/privacy/                                     100   100  100   100   1.0 s     0       0 ms     Total size was 81 KiB
+/terms/                                       100   100  100   100   1.0 s     0       0 ms     Total size was 81 KiB

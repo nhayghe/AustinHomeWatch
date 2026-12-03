@@ -1,0 +1,190 @@
+---
+/**
+ * BaseLayout: every page uses it.
+ *
+ * Props
+ * - title:        full <title>, 50 to 60 chars, e.g. "Home Watch in Lakeway, TX | Austin Managed"
+ * - description:  meta description, 140 to 160 chars, contains a CTA verb
+ * - canonical:    path or absolute URL (default: this page's path)
+ * - ogImage:      path to a 1200x630 image (default /og-default.png)
+ * - ogType:       'website' (default) | 'article'
+ * - noindex:      adds robots noindex,follow (thank-you pages, styleguide)
+ * - reducedNav:   header without nav, compact footer, no mobile bar (/book-a-consult/)
+ * - breadcrumbs:  crumbs below Home, last = current page (href optional on it).
+ *                 Renders Breadcrumbs AND BreadcrumbList schema. Crumbs whose
+ *                 page does not exist yet are dropped from both.
+ * - breadcrumbTone: 'green' (default, sits on a green Hero) | 'stock'
+ * - jsonLd:       array of schema objects from src/lib/schema.ts
+ * - city:         city name for analytics (data-city on <body>)
+ *
+ * Slots: default (page content, inside <main>), head (extra head tags),
+ *        breadcrumbs (replaces the generated breadcrumbs strip).
+ *
+ * Usage
+ *   <BaseLayout title="..." description="..." breadcrumbs={[{ label: 'Pricing' }]}
+ *     jsonLd={[service({ ... })]}>
+ *     <Hero title="..." lede="..." />
+ *   </BaseLayout>
+ */
+import '../styles/global.css';
+import { Font } from 'astro:assets';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import MobileActionBar from './MobileActionBar.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { config } from '../config';
+import { SITE, ROUTES } from '../data/site';
+import { href } from '../lib/links';
+import { breadcrumbList, type Crumb } from '../lib/schema';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: 'website' | 'article';
+  noindex?: boolean;
+  reducedNav?: boolean;
+  breadcrumbs?: Crumb[];
+  breadcrumbTone?: 'green' | 'stock';
+  jsonLd?: Record<string, unknown>[];
+  city?: string;
+}
+
+const {
+  title,
+  description,
+  canonical,
+  ogImage = SITE.defaultOgImage,
+  ogType = 'website',
+  noindex = false,
+  reducedNav = false,
+  breadcrumbs,
+  breadcrumbTone = 'green',
+  jsonLd = [],
+  city,
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const canonicalUrl = new URL(canonical ?? path, SITE.url).toString();
+const ogImageUrl = new URL(ogImage, SITE.url).toString();
+
+// Drop crumbs whose page does not exist yet; the last crumb is the current page.
+const crumbs: Crumb[] = (breadcrumbs ?? [])
+  .map((c, i, all) => {
+    if (i === all.length - 1) return { label: c.label };
+    const resolved = c.href ? href(c.href) : null;
+    return resolved ? { label: c.label, href: resolved } : null;
+  })
+  .filter((c): c is Crumb => c !== null);
+
+const schemas = [...jsonLd];
+if (crumbs.length && href('/')) schemas.push(breadcrumbList(crumbs, path));
+
+const showActionBar = !reducedNav && Boolean(href(ROUTES.book));
+---
+
+<!doctype html>
+<html lang="en-US">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#14302a" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <Font cssVariable="--font-besley" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-atkinson" preload={[{ style: 'normal' }]} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${SITE.name}: scheduled checks and photo reports for empty Austin homes`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {config.gscVerification && <meta name="google-site-verification" content={config.gscVerification} />}
+
+    {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+
+    {
+      config.ga4Id && (
+        <>
+          <script async src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(config.ga4Id)}`} />
+          <script
+            is:inline
+            set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config',${JSON.stringify(config.ga4Id)});`}
+          />
+        </>
+      )
+    }
+    {
+      config.clarityId && (
+        <script
+          is:inline
+          set:html={`(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(config.clarityId)});`}
+        />
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body class:list={{ 'has-action-bar': showActionBar }} data-city={city}>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <Header reducedNav={reducedNav} />
+    {
+      Astro.slots.has('breadcrumbs') ? (
+        <slot name="breadcrumbs" />
+      ) : (
+        crumbs.length > 0 && <Breadcrumbs items={crumbs} tone={breadcrumbTone} />
+      )
+    }
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer compact={reducedNav} />
+    {showActionBar && <MobileActionBar />}
+    <script>
+      import '../scripts/analytics';
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: 0.75rem;
+    z-index: 100;
+    padding: 0.75rem 1.1rem;
+    background: var(--color-stock-50);
+    color: var(--color-ink-900);
+    font-weight: 700;
+    border-radius: 3px;
+    translate: 0 -200%;
+    transition: translate 200ms var(--ease-out-expo);
+  }
+  .skip-link:focus-visible {
+    translate: 0 0;
+    outline-color: var(--color-clay-600);
+  }
+  main:focus {
+    outline: none;
+  }
+  @media (max-width: 47.99rem) {
+    body.has-action-bar {
+      padding-bottom: calc(4.75rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
+</style>

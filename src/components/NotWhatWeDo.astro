@@ -1,0 +1,91 @@
+---
+/**
+ * NotWhatWeDo: the plain "what we do not do" list (PLAN 1.2). Candor is the
+ * differentiator; say it as plainly as what we do. Source: src/data/site.ts.
+ *
+ * Props
+ * - heading:      H2/H3 text (default "What we do not do"); '' to omit
+ * - headingLevel: 2 | 3 (default 2)
+ * - intro:        optional sentence under the heading
+ *
+ * Usage
+ *   <Section><NotWhatWeDo /></Section>
+ */
+import Icon from './Icon.astro';
+import { NOT_WHAT_WE_DO } from '../data/site';
+
+interface Props {
+  heading?: string;
+  headingLevel?: 2 | 3;
+  intro?: string;
+}
+const {
+  heading = 'What we do not do',
+  headingLevel = 2,
+  intro = 'Home watch is one job done well. Here is where it stops, so nobody is surprised later.',
+} = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+---
+
+<div class="not">
+  {
+    heading && (
+      <div class="not__head">
+        <H>{heading}</H>
+        {intro && <p>{intro}</p>}
+      </div>
+    )
+  }
+  <ul class="not__list" role="list">
+    {
+      NOT_WHAT_WE_DO.map((item) => (
+        <li>
+          <Icon name="close" size="1.15rem" />
+          <span>
+            <strong>Not {item.label.charAt(0).toLowerCase() + item.label.slice(1)}.</strong> {item.detail}
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .not {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .not__head :is(h2, h3) {
+    margin: 0;
+  }
+  .not__head p {
+    margin: 0.75rem 0 0;
+    max-width: 34em;
+    color: var(--muted);
+  }
+  .not__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+    gap: 0 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .not__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.7rem;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .not__list :global(.icon) {
+    margin-top: 0.25rem;
+    color: var(--muted);
+  }
+  @media (min-width: 60rem) {
+    .not {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+</style>

@@ -1,0 +1,189 @@
+---
+/**
+ * ReportIllustration: the authored line drawings that stand in for visit
+ * photos in the sample report (no photography exists). One stroke weight,
+ * hatching for tone, ink on paper. Clay is used once: the annotation ring on
+ * the flagged photo.
+ *
+ * Props
+ * - name:  'thermostat' | 'condensate' | 'water-heater' | 'pool'
+ * - title: accessible description (required; read by screen readers)
+ *
+ * Usage
+ *   <ReportIllustration name="thermostat" title="Thermostat set to 78 and reading 78" />
+ */
+interface Props {
+  name: 'thermostat' | 'condensate' | 'water-heater' | 'pool';
+  title: string;
+}
+const { name, title } = Astro.props;
+
+// Deterministic unique ids per render for the hatch pattern and title.
+const g = globalThis as { __illusCount?: number };
+g.__illusCount = (g.__illusCount ?? 0) + 1;
+const uid = `il${g.__illusCount}`;
+const hatch = `url(#${uid}-h)`;
+const hatchWide = `url(#${uid}-hw)`;
+---
+
+<svg
+  class="illus"
+  viewBox="0 0 240 180"
+  role="img"
+  aria-labelledby={`${uid}-t`}
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <title id={`${uid}-t`}>{title}</title>
+  <defs>
+    <pattern id={`${uid}-h`} width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="5" stroke="currentColor" stroke-width="1.1"></line>
+    </pattern>
+    <pattern id={`${uid}-hw`} width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="currentColor" stroke-width="1.1"></line>
+    </pattern>
+  </defs>
+
+  {
+    name === 'thermostat' && (
+      <g>
+        {/* wall corner and light switch */}
+        <path d="M0 150 H240" />
+        <rect x="14" y="52" width="30" height="50" rx="3" />
+        <rect x="25" y="66" width="8" height="20" rx="2" fill={hatch} />
+        {/* cast shadow, right side of the thermostat */}
+        <path d="M168 44 h7 a10 10 0 0 1 10 10 v92 a10 10 0 0 1 -10 10 h-97 v-6 h90 a10 10 0 0 0 10 -10 z" fill={hatch} stroke="none" />
+        {/* body */}
+        <rect x="68" y="34" width="104" height="116" rx="12" />
+        <rect x="82" y="48" width="76" height="50" rx="4" />
+        <text
+          x="114"
+          y="86"
+          text-anchor="middle"
+          fill="currentColor"
+          stroke="none"
+          font-size="32"
+          font-weight="700"
+          style="font-family: var(--font-sans); font-variant-numeric: tabular-nums;"
+        >
+          78
+        </text>
+        <text x="138" y="70" fill="currentColor" stroke="none" font-size="10" style="font-family: var(--font-sans);">
+          &deg;F
+        </text>
+        <text x="88" y="60" fill="currentColor" stroke="none" font-size="7.5" style="font-family: var(--font-sans);">
+          COOL
+        </text>
+        <text x="152" y="93" text-anchor="end" fill="currentColor" stroke="none" font-size="7.5" style="font-family: var(--font-sans);">
+          SET 78
+        </text>
+        <circle cx="102" cy="120" r="8" />
+        <path d="M98 120 h8" />
+        <circle cx="138" cy="120" r="8" />
+        <path d="M134 120 h8 M138 116 v8" />
+        <path d="M100 140 h40" />
+      </g>
+    )
+  }
+
+  {
+    name === 'condensate' && (
+      <g>
+        {/* roof slope and rafters */}
+        <path d="M0 46 L120 6 L240 46" />
+        <path d="M30 36 L30 52 M210 36 L210 52" />
+        {/* insulation */}
+        <path d="M0 168 H240" />
+        <rect x="0" y="168" width="240" height="12" fill={hatchWide} stroke="none" />
+        {/* air handler */}
+        <rect x="40" y="52" width="96" height="78" rx="2" />
+        <path d="M40 90 H136" />
+        <rect x="52" y="64" width="26" height="14" />
+        <path d="M110 60 v22 M118 60 v22 M126 60 v22" />
+        <rect x="120" y="52" width="16" height="78" fill={hatch} stroke="none" />
+        {/* secondary pan with standing water */}
+        <path d="M26 132 L30 146 H146 L150 132" />
+        <rect x="31" y="137" width="114" height="8" fill={hatch} stroke="none" />
+        <path d="M34 137 q6 -3 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0" />
+        {/* drain line and trap */}
+        <path d="M136 112 H182 a8 8 0 0 1 8 8 v14 a8 8 0 0 0 8 8 H240" />
+        <path d="M136 120 H178 a4 4 0 0 1 4 4 v10 a16 16 0 0 0 16 16 H240" />
+        {/* drips */}
+        <path d="M150 150 q-2 4 0 6 q2 -2 0 -6" />
+        <path d="M152 160 q-1.5 3 0 4.5 q1.5 -1.5 0 -4.5" />
+        {/* annotation ring: the flagged item */}
+        <ellipse cx="88" cy="140" rx="74" ry="17" stroke="var(--color-clay-600)" stroke-width="1.5" stroke-dasharray="5 4" />
+      </g>
+    )
+  }
+
+  {
+    name === 'water-heater' && (
+      <g>
+        {/* closet frame and floor */}
+        <path d="M34 0 V160 M206 0 V160" />
+        <path d="M0 160 H240" />
+        {/* supply pipes and vent */}
+        <path d="M98 0 V30 M142 0 V30" />
+        <path d="M113 0 V22 M127 0 V22 M113 22 L108 30 M127 22 L132 30" />
+        <rect x="92" y="10" width="12" height="7" rx="1.5" />
+        {/* tank */}
+        <rect x="84" y="30" width="72" height="118" rx="9" />
+        <path d="M134 32 h12 a8 8 0 0 1 8 8 v98 a8 8 0 0 1 -8 8 h-12 z" fill={hatch} stroke="none" />
+        <path d="M84 46 H156" />
+        <rect x="108" y="116" width="22" height="14" rx="2" />
+        <path d="M113 123 h12" />
+        {/* relief valve and discharge pipe to the pan */}
+        <path d="M156 54 h10 v94" />
+        <path d="M156 60 h6" />
+        {/* drain pan: dry */}
+        <path d="M70 148 L74 158 H170 L174 148" />
+        <path d="M76 152 H90" />
+      </g>
+    )
+  }
+
+  {
+    name === 'pool' && (
+      <g>
+        {/* fence */}
+        <path d="M0 30 H240 M0 40 H240" />
+        <path d="M20 22 V96 M60 22 V70 M100 22 V70 M140 22 V70 M180 22 V70 M220 22 V96" />
+        {/* pad */}
+        <path d="M14 132 H226 L234 160 H6 Z" />
+        <path d="M6 160 H234" />
+        <path d="M18 140 H222 L228 156 H12 Z" fill={hatchWide} stroke="none" />
+        {/* filter */}
+        <path d="M44 132 V64 a24 18 0 0 1 48 0 V132" />
+        <path d="M44 84 H92" />
+        <rect x="76" y="66" width="12" height="66" fill={hatch} stroke="none" />
+        <circle cx="68" cy="40" r="8" />
+        <path d="M68 40 l4 -4" />
+        <path d="M68 48 V54" />
+        {/* pump: strainer pot + motor */}
+        <path d="M110 132 V96 h22 V132" />
+        <ellipse cx="121" cy="94" rx="13" ry="4" />
+        <rect x="132" y="100" width="62" height="30" rx="6" />
+        <path d="M146 100 v30 M156 100 v30 M166 100 v30 M176 100 v30" />
+        <rect x="182" y="100" width="12" height="30" fill={hatch} stroke="none" />
+        {/* plumbing */}
+        <path d="M92 112 H110 M92 118 H110" />
+        <path d="M206 132 V70 M214 132 V70" />
+        <circle cx="210" cy="88" r="6" />
+        <path d="M210 82 V76 H222" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .illus {
+    display: block;
+    width: 100%;
+    height: auto;
+    color: var(--color-ink-700);
+  }
+</style>

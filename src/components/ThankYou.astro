@@ -1,0 +1,120 @@
+---
+/**
+ * ThankYou: shared body for the four /thank-you/ pages (noindex, not in the
+ * sitemap). RESPONSE_COMMITMENT prints only when set.
+ *
+ * Props
+ * - title, description: page meta
+ * - heading:  the H1
+ * - lede:     one or two sentences
+ * - steps:    what happens next (rendered as a short numbered list)
+ * - links:    onward links (filtered by the link helper)
+ */
+import BaseLayout from './BaseLayout.astro';
+import Tag from './Tag.astro';
+import RelatedLinks from './RelatedLinks.astro';
+import { config } from '../config';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  lede: string;
+  steps?: string[];
+  links?: { href: string; label: string; description?: string }[];
+}
+const { title, description, heading, lede, steps = [], links = [] } = Astro.props;
+---
+
+<BaseLayout title={title} description={description} noindex>
+  <section class="ty tone-green" aria-labelledby="page-title">
+    <div class="ty__inner wrap">
+      <div>
+        <h1 id="page-title">{heading}</h1>
+        <p class="lead ty__lede">{lede}</p>
+        {config.responseCommitment && <p class="ty__commit">{config.responseCommitment}</p>}
+      </div>
+      <Tag hang settle size="md" tone="stock" class="ty__tag">
+        <svg class="ty__check" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+          <path d="M4.5 12.5l4.5 4.5L19.5 6.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <p class="tag-title">Received</p>
+        <p class="tag-meta">We have your details.</p>
+      </Tag>
+    </div>
+  </section>
+  {
+    (steps.length > 0 || links.length > 0) && (
+      <section class="tone-stock">
+        <div class="wrap section-y-tight ty__next">
+          {steps.length > 0 && (
+            <div>
+              <h2>What happens next</h2>
+              <ol class="ty__steps">
+                {steps.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+          <RelatedLinks heading="While you wait" items={links} />
+        </div>
+      </section>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .ty__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem);
+    align-items: start;
+  }
+  .ty h1 {
+    margin: 0;
+    color: var(--color-stock-50);
+  }
+  .ty__lede {
+    margin: 1rem 0 0;
+    max-width: 34em;
+  }
+  .ty__commit {
+    margin: 1rem 0 0;
+    font-weight: 700;
+  }
+  .ty :global(.ty__tag) {
+    max-width: 15rem;
+  }
+  .ty__check {
+    color: var(--color-cabinet-600);
+  }
+  .ty__next {
+    display: grid;
+    gap: 3rem;
+  }
+  .ty__next h2 {
+    margin: 0 0 1rem;
+    font-size: var(--text-h3);
+  }
+  .ty__steps {
+    margin: 0;
+    padding-left: 1.4rem;
+    display: grid;
+    gap: 0.6rem;
+    max-width: 40em;
+  }
+  .ty__steps li::marker {
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+  @media (min-width: 52rem) {
+    .ty__inner {
+      grid-template-columns: minmax(0, 1fr) 15rem;
+      gap: clamp(2.5rem, 6vw, 6rem);
+    }
+    .ty__next {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

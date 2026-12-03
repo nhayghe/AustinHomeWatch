@@ -1,0 +1,649 @@
+---
+/**
+ * SampleReport: the brand's signature asset. A realistic, clearly fictional
+ * visit report in real HTML text (not an image). Item results come from the
+ * published checklist, so the sample always matches it.
+ *
+ * Props
+ * - variant: 'full'   the whole report: meta, GPS, flag, 4 photos, every
+ *                     checklist item (reports page)
+ *            'teaser' header, flag, 2 photos, section counts, link to the
+ *                     reports page (home, pillar)
+ *            'tag'    compact content for the lower half of the hero tag;
+ *                     place inside <Tag size="lg">
+ *            'phone'  the teaser inside a phone frame (scrolls inside)
+ * - headingLevel: 2 | 3 (default 3) for the report title
+ * - link:    show the "See the full sample report" link (teaser/tag/phone;
+ *            default true; dropped while /home-watch/reports/ does not exist)
+ *
+ * Usage
+ *   <SampleReport variant="full" headingLevel={2} />
+ *   <Tag hang settle size="lg"><SampleReport variant="tag" /></Tag>
+ */
+import Icon from './Icon.astro';
+import ReportIllustration from './ReportIllustration.astro';
+import { SAMPLE_LABEL, sampleFlag, sampleGroups, sampleReport as r } from '../data/sampleReport';
+import { ROUTES, SITE } from '../data/site';
+import { href } from '../lib/links';
+
+interface Props {
+  variant?: 'full' | 'teaser' | 'tag' | 'phone';
+  headingLevel?: 2 | 3;
+  link?: boolean;
+}
+const { variant = 'teaser', headingLevel = 3, link = true } = Astro.props;
+const H = `h${headingLevel}` as 'h2' | 'h3';
+const H4 = `h${headingLevel + 1}` as 'h3' | 'h4';
+const reportsHref = link && variant !== 'full' ? href(ROUTES.reports) : null;
+
+const photos = variant === 'full' ? r.photos : variant === 'tag' ? r.photos.slice(0, 1) : r.photos.slice(0, 2);
+const tagItems = ['sys-hvac', 'wat-heater', 'wat-sinks', 'sec-doors']
+  .map((id) => sampleGroups.flatMap((g) => g.items).find((i) => i.id === id))
+  .filter((i): i is NonNullable<typeof i> => Boolean(i));
+const flagItem = sampleGroups.flatMap((g) => g.items).find((i) => i.result === 'flagged');
+const isCompact = variant === 'tag';
+---
+
+<article
+  class:list={['report', `report--${variant}`, variant === 'tag' ? undefined : 'tone-paper']}
+  data-report-sample={variant}
+  tabindex={variant === 'phone' ? 0 : undefined}
+  aria-label={`${SAMPLE_LABEL} Visit report for ${r.address}, ${r.city}`}
+>
+  {
+    variant === 'phone' && (
+      <div class="report__app" aria-hidden="true">
+        <span>{SITE.brand}</span>
+        <span class="tnum">{r.sent}</span>
+      </div>
+    )
+  }
+
+  <header class="report__head">
+    <div class="report__id">
+      {
+        isCompact ? (
+          <p class="report__title-compact">Sample visit</p>
+        ) : (
+          <H class="report__title">
+            {r.address}, {r.city}
+          </H>
+        )
+      }
+      <p class="report__sub tnum">
+        {isCompact ? `${r.address}, ${r.city}` : 'Visit report'}
+        <span aria-hidden="true"> &middot; </span>
+        <time datetime={r.dateISO}>{isCompact ? r.dateShort : r.date}</time>
+      </p>
+    </div>
+    <p class="report__stamp">{SAMPLE_LABEL}</p>
+  </header>
+
+  <dl class="report__meta tnum">
+    <div>
+      <dt>Arrived</dt>
+      <dd><time datetime={r.arrivedISO}>{r.arrived}</time></dd>
+    </div>
+    <div>
+      <dt>Left</dt>
+      <dd><time datetime={r.leftISO}>{r.left}</time></dd>
+    </div>
+    {
+      !isCompact && (
+        <div>
+          <dt>On site</dt>
+          <dd>{r.minutes} min</dd>
+        </div>
+      )
+    }
+    <div>
+      <dt>Inside</dt>
+      <dd>{r.insideTemp}</dd>
+    </div>
+    {
+      variant === 'full' && (
+        <>
+          <div>
+            <dt>Thermostat</dt>
+            <dd>{r.thermostat}</dd>
+          </div>
+          <div>
+            <dt>Outside</dt>
+            <dd>{r.outside}</dd>
+          </div>
+          <div>
+            <dt>Plan</dt>
+            <dd>{r.plan}</dd>
+          </div>
+        </>
+      )
+    }
+  </dl>
+
+  <div class="report__gps">
+    <svg class="report__map" viewBox="0 0 72 56" aria-hidden="true">
+      <path d="M0 40 H72 M50 0 V56" stroke="var(--color-stock-400)" stroke-width="5" fill="none"></path>
+      <rect x="8" y="6" width="34" height="27" fill="none" stroke="var(--color-ink-400)" stroke-width="1" stroke-dasharray="2 2"></rect>
+      <rect x="15" y="12" width="17" height="13" fill="var(--color-stock-300)" stroke="var(--color-ink-600)" stroke-width="1"></rect>
+      <circle cx="24" cy="18" r="6.5" fill="none" stroke="var(--color-clay-600)" stroke-width="1.5"></circle>
+      <path d="M24 9 V13 M24 23 V27 M15 18 H19 M29 18 H33" stroke="var(--color-clay-600)" stroke-width="1.5"></path>
+    </svg>
+    <p>
+      <span class="report__gps-line">GPS check-in at <time class="tnum" datetime={r.arrivedISO}>{r.arrived}</time></span>
+      <span class="report__gps-coords tnum">{r.gps.lat}, {r.gps.lon}</span>
+      <span class="report__fine">{r.gps.note}</span>
+    </p>
+  </div>
+
+  {
+    isCompact ? (
+      <ul class="report__tag-items" role="list">
+        {tagItems.map((item) => (
+          <li>
+            <Icon name="check" size="1.05rem" />
+            <span>{item.label.split(':')[0].split(',')[0]}</span>
+          </li>
+        ))}
+        {flagItem && (
+          <li class="is-flagged">
+            <Icon name="flag" size="1.05rem" />
+            <span>{sampleFlag.title}</span>
+          </li>
+        )}
+      </ul>
+    ) : (
+      <p class="report__summary tnum">
+        <strong>
+          {r.totals.clear} of {r.totals.checked}
+        </strong>{' '}
+        checks clear. <strong class="report__flag-count">{r.totals.flagged} flagged</strong>, action taken.
+      </p>
+    )
+  }
+
+  {
+    !isCompact && (
+      <section class="report__flag" aria-label="Flagged item">
+        <p class="report__flag-title">
+          <Icon name="flag" size="1.2rem" />
+          <span>Flagged: {sampleFlag.title}</span>
+        </p>
+        <p class="report__flag-note">
+          {sampleFlag.note} See photo {sampleFlag.photo}.
+        </p>
+        <ol class="report__actions tnum" role="list">
+          {(variant === 'full' ? sampleFlag.actions : sampleFlag.actions.slice(0, 2)).map((a) => (
+            <li>
+              <span class="report__action-time">{a.time}</span>
+              <span>{a.text}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  }
+
+  <div class:list={['report__photos', `report__photos--${photos.length}`]}>
+    {
+      photos.map((p) => (
+        <figure class:list={['report__photo', { 'is-flagged': 'flagged' in p && p.flagged }]}>
+          <div class="report__frame">
+            <span class="report__frame-label">Sample</span>
+            <ReportIllustration name={p.illus} title={p.alt} />
+          </div>
+          <figcaption>
+            <span class="report__photo-meta tnum">
+              {'flagged' in p && p.flagged && <Icon name="flag" size="0.95rem" />}
+              Photo {p.n} &middot; {p.time}
+            </span>
+            <span>{p.caption}</span>
+          </figcaption>
+        </figure>
+      ))
+    }
+  </div>
+
+  {
+    variant === 'full' && (
+      <div class="report__sections">
+        {sampleGroups.map((g) => (
+          <section class="report__section" aria-labelledby={`report-${g.group.id}`}>
+            <H4 id={`report-${g.group.id}`} class="report__section-title">
+              <span>{g.group.title}</span>
+              <span class="report__section-count tnum">
+                {g.clear} of {g.checked} clear
+              </span>
+            </H4>
+            <ul role="list">
+              {g.items.map((item) => (
+                <li class:list={[`is-${item.result}`]}>
+                  {item.result === 'clear' && <Icon name="check" size="1.05rem" label="Clear" />}
+                  {item.result === 'flagged' && <Icon name="flag" size="1.05rem" label="Flagged" />}
+                  {item.result === 'na' && (
+                    <svg class="icon" width="1.05rem" height="1.05rem" viewBox="0 0 24 24" role="img" aria-label="Not at this house">
+                      <path d="M6 12h12" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
+                    </svg>
+                  )}
+                  <span>
+                    {item.label}
+                    {item.result === 'na' && <span class="report__fine"> Not at this house.</span>}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    )
+  }
+
+  {
+    (variant === 'teaser' || variant === 'phone') && (
+      <ul class="report__counts tnum" role="list">
+        {sampleGroups.map((g) => (
+          <li>
+            <span>{g.group.title}</span>
+            <span class:list={{ 'has-flag': g.flagged > 0 }}>
+              {g.flagged > 0 && <Icon name="flag" size="0.95rem" />}
+              {g.clear}/{g.checked}
+            </span>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  {
+    !isCompact && (
+      <footer class="report__foot">
+        <p class="tnum">
+          Sent to the owner's phone and email at <time datetime={`${r.dateISO}T10:44`}>{r.sent}</time>.
+        </p>
+        {variant === 'full' && <p class="report__fine">{SAMPLE_LABEL}</p>}
+      </footer>
+    )
+  }
+
+  {
+    reportsHref && (
+      <a class="link-arrow report__more" href={reportsHref}>
+        See the full sample report
+        <Icon name="arrow-right" size="1.1rem" />
+      </a>
+    )
+  }
+</article>
+
+<style>
+  .report {
+    --report-pad: clamp(1.1rem, 0.8rem + 1.4vw, 2rem);
+    color: var(--fg);
+    font-size: var(--text-meta);
+    line-height: 1.5;
+  }
+  .report--full,
+  .report--teaser {
+    padding: var(--report-pad);
+    border: 1px solid var(--rule-strong);
+    border-radius: 3px;
+  }
+  .report :global(.icon) {
+    flex: none;
+  }
+
+  /* Head */
+  .report__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .report__id {
+    min-width: 0;
+  }
+  .report__title {
+    margin: 0;
+    font-size: var(--text-h4);
+    line-height: 1.2;
+  }
+  .report--full .report__title {
+    font-size: var(--text-h3);
+  }
+  .report__title-compact {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 650;
+    line-height: 1.1;
+  }
+  .report__sub {
+    margin: 0.3rem 0 0;
+    color: var(--muted);
+  }
+  .report__stamp {
+    margin: 0;
+    padding: 0.3rem 0.6rem;
+    border: 1.5px solid var(--color-ink-600);
+    border-radius: 2px;
+    font-size: var(--text-fine);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-ink-600);
+    rotate: -1.5deg;
+    max-width: 15rem;
+  }
+
+  /* Meta */
+  .report__meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr));
+    gap: 0;
+    margin: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .report__meta div {
+    padding: 0.7rem 0.75rem 0.7rem 0;
+  }
+  .report__meta dt {
+    font-size: var(--text-fine);
+    color: var(--muted);
+  }
+  .report__meta dd {
+    margin: 0.1rem 0 0;
+    font-weight: 700;
+  }
+
+  /* GPS */
+  .report__gps {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-block: 0.85rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .report__map {
+    flex: none;
+    width: 4.5rem;
+    height: auto;
+    border: 1px solid var(--rule-strong);
+    background: var(--color-stock-100);
+  }
+  .report__gps p {
+    display: grid;
+    margin: 0;
+    line-height: 1.35;
+  }
+  .report__gps-line {
+    font-weight: 700;
+  }
+  .report__fine {
+    font-size: var(--text-fine);
+    color: var(--fine);
+  }
+
+  /* Summary and flag */
+  .report__summary {
+    margin: 1.1rem 0 0;
+    font-size: var(--text-body);
+  }
+  .report__flag-count {
+    color: var(--color-clay-700);
+  }
+  .report__flag {
+    margin-top: 1rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-clay-500);
+    border-radius: 3px;
+    background: var(--color-clay-100);
+  }
+  .report__flag-title {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+    margin: 0;
+    font-weight: 700;
+    color: var(--color-clay-700);
+  }
+  .report__flag-title :global(.icon) {
+    margin-top: 0.15rem;
+  }
+  .report__flag-note {
+    margin: 0.5rem 0 0;
+    color: var(--color-ink-900);
+  }
+  .report__actions {
+    margin: 0.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+    color: var(--color-ink-900);
+  }
+  .report__actions li {
+    display: grid;
+    grid-template-columns: 4.75rem 1fr;
+    gap: 0.75rem;
+  }
+  .report__action-time {
+    font-weight: 700;
+    color: var(--color-clay-700);
+  }
+
+  /* Photos */
+  .report__photos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
+  }
+  .report--full .report__photos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  }
+  .report__photos--1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report__photo {
+    margin: 0;
+  }
+  .report__frame {
+    position: relative;
+    padding: 0.85rem 0.75rem 0.5rem;
+    border: 1px solid var(--rule-strong);
+    background: var(--color-stock-100);
+  }
+  .report__photo.is-flagged .report__frame {
+    border-color: var(--color-clay-500);
+  }
+  .report__frame-label {
+    position: absolute;
+    top: 0.4rem;
+    left: 0.45rem;
+    padding: 0 0.35rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-ink-600);
+    background: var(--color-stock-50);
+    border: 1px solid var(--rule-strong);
+  }
+  .report__photo figcaption {
+    display: grid;
+    gap: 0.1rem;
+    margin-top: 0.45rem;
+    font-size: var(--text-fine);
+    line-height: 1.4;
+  }
+  .report__photo-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-weight: 700;
+  }
+  .report__photo.is-flagged .report__photo-meta {
+    color: var(--color-clay-700);
+  }
+
+  /* Full sections */
+  .report__sections {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem 2.25rem;
+    margin-top: 1.75rem;
+  }
+  .report__section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    margin: 0;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--rule-strong);
+    font-size: 1.1875rem;
+  }
+  .report__section-count {
+    font-family: var(--font-sans);
+    font-size: var(--text-fine);
+    font-weight: 600;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .report__section ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .report__section li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.55rem;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-fine);
+    line-height: 1.45;
+  }
+  .report__section li :global(.icon) {
+    margin-top: 0.1rem;
+    color: var(--color-cabinet-600);
+  }
+  .report__section li.is-flagged {
+    color: var(--color-clay-700);
+    font-weight: 700;
+  }
+  .report__section li.is-flagged :global(.icon) {
+    color: var(--color-clay-600);
+  }
+  .report__section li.is-na {
+    color: var(--muted);
+  }
+  .report__section li.is-na :global(.icon) {
+    color: var(--color-ink-400);
+  }
+
+  /* Teaser counts */
+  .report__counts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    gap: 0 1.5rem;
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-fine);
+  }
+  .report__counts li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .report__counts .has-flag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-weight: 700;
+    color: var(--color-clay-700);
+  }
+
+  .report__foot {
+    margin-top: 1.25rem;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule-strong);
+    color: var(--muted);
+  }
+  .report__foot p {
+    margin: 0;
+  }
+  .report__more {
+    margin-top: 0.75rem;
+  }
+
+  /* Tag variant: content for the lower half of the hero tag */
+  .report--tag .report__head {
+    padding-bottom: 0.8rem;
+  }
+  .report--tag .report__stamp {
+    rotate: 0deg;
+  }
+  .report--tag .report__meta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .report__tag-items {
+    margin: 0.8rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .report__tag-items li {
+    display: flex;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .report__tag-items :global(.icon) {
+    margin-top: 0.15rem;
+    color: var(--color-cabinet-600);
+  }
+  .report__tag-items li.is-flagged {
+    font-weight: 700;
+    color: var(--color-clay-700);
+  }
+  .report__tag-items li.is-flagged :global(.icon) {
+    color: var(--color-clay-600);
+  }
+  .report--tag .report__photos {
+    margin-top: 1rem;
+  }
+
+  /* Phone variant */
+  .report--phone {
+    width: min(100%, 23rem);
+    max-height: 42rem;
+    overflow-y: auto;
+    padding: 0 1rem 1.25rem;
+    border: 10px solid var(--color-ink-900);
+    border-radius: 2.25rem;
+    scrollbar-width: thin;
+  }
+  .report__app {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 -1rem 0.9rem;
+    padding: 0.9rem 1.25rem 0.6rem;
+    background: var(--color-cabinet-800);
+    color: var(--color-stock-50);
+    font-size: var(--text-fine);
+    font-weight: 700;
+  }
+  .report--phone .report__photos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .report--phone .report__stamp {
+    rotate: 0deg;
+  }
+</style>

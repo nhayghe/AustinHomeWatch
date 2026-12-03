@@ -1,0 +1,16 @@
+---
+import ThankYou from '../../components/ThankYou.astro';
+import { ROUTES } from '../../data/site';
+---
+
+<ThankYou
+  title="Thanks for Reaching Out | Austin Managed Home Watch Partners"
+  description="Your note reached Austin Managed Home Watch. We will get in touch to talk about your clients. Meanwhile, read the checklist and the sample visit report."
+  heading="Thanks. We will be in touch."
+  lede="We read every note from agents, attorneys and other professionals, and we will reach out to talk about how your clients would work with us."
+  links={[
+    { href: ROUTES.reports, label: 'See a sample visit report' },
+    { href: ROUTES.whatsIncluded, label: 'Read the full visit checklist' },
+    { href: ROUTES.pricing, label: 'See plans and pricing' },
+  ]}
+/>

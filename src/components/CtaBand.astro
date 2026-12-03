@@ -1,0 +1,182 @@
+---
+/**
+ * CtaBand: the mid-page and closing conversion bands on commercial pages.
+ * Labels are fixed (src/data/site.ts CTA). Renders nothing when neither the
+ * consult page nor the pricing page exists yet.
+ *
+ * Props
+ * - variant:   'mid' (after the proof section; quiet stock band)
+ *              'closing' (end of page; full green field with the consult tag)
+ * - heading:   override the default heading (keep it a plain sentence)
+ * - body:      override the default paragraph
+ * - secondary: show the "See Plans and Pricing" link (default true; set
+ *              false on the pricing page itself)
+ * - city:      city name, used in the default mid heading on location pages
+ *
+ * Usage
+ *   <CtaBand variant="mid" city="Lakeway" />
+ *   <CtaBand variant="closing" secondary={false} />
+ */
+import Tag from './Tag.astro';
+import Icon from './Icon.astro';
+import { CTA, ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+interface Props {
+  variant?: 'mid' | 'closing';
+  heading?: string;
+  body?: string;
+  secondary?: boolean;
+  city?: string;
+}
+const { variant = 'mid', secondary = true, city } = Astro.props;
+
+const defaults = {
+  mid: {
+    heading: city ? `Want to know if we cover your street in ${city}?` : 'Want to know if we cover your street?',
+    body: 'Book a free consult. We confirm your address and walk you through the checklist before you pay anything.',
+  },
+  closing: {
+    heading: 'Hand over a key. Get back proof.',
+    body: 'Book a free consult. Nothing is charged and nothing starts until you have the terms in writing.',
+  },
+};
+const heading = Astro.props.heading ?? defaults[variant].heading;
+const body = Astro.props.body ?? defaults[variant].body;
+const primary = href(ROUTES.book);
+const pricing = secondary ? href(ROUTES.pricing) : null;
+const consultSteps = [
+  'We confirm a vetted partner can reach your address',
+  'We go over your house, your systems and your schedule',
+  'You get the terms in writing before any visit',
+];
+---
+
+{
+  (primary || pricing) && (
+    <section class:list={['cta-band', `cta-band--${variant}`, variant === 'closing' ? 'tone-green' : 'tone-stock-deep']}>
+      <div class="cta-band__inner wrap">
+        <div class="cta-band__text">
+          <h2>{heading}</h2>
+          <p class={variant === 'closing' ? 'lead' : undefined}>{body}</p>
+          <div class="cta-band__actions">
+            {primary && (
+              <a class="btn btn-primary btn-lg" href={primary}>
+                {CTA.primary}
+              </a>
+            )}
+            {pricing && (
+              <a class="btn btn-secondary btn-lg" href={pricing}>
+                {CTA.secondary}
+              </a>
+            )}
+          </div>
+        </div>
+        {variant === 'closing' && (
+          <Tag hang size="md" tone="stock" class="cta-band__tag" tilt={-1.5}>
+            <p class="tag-title">Your free consult</p>
+            <ul class="cta-band__steps" role="list">
+              {consultSteps.map((step) => (
+                <li>
+                  <Icon name="check" size="1.125rem" />
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+          </Tag>
+        )}
+      </div>
+    </section>
+  )
+}
+
+<style>
+  .cta-band--mid {
+    border-block: 1px solid var(--rule);
+  }
+  .cta-band__inner {
+    display: grid;
+    gap: 2rem;
+  }
+  .cta-band--mid .cta-band__inner {
+    padding-block: clamp(2.25rem, 1.8rem + 2vw, 3.5rem);
+    align-items: center;
+  }
+  .cta-band--closing .cta-band__inner {
+    padding-block: clamp(3.5rem, 2.5rem + 4vw, 6.5rem);
+    align-items: start;
+  }
+  .cta-band h2 {
+    margin: 0;
+  }
+  .cta-band--mid h2 {
+    font-size: var(--text-h3);
+  }
+  .cta-band__text p {
+    margin: 0.85rem 0 0;
+    max-width: 40em;
+    color: var(--muted);
+  }
+  .cta-band--closing .cta-band__text p {
+    color: var(--color-stock-100);
+  }
+  .cta-band__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .cta-band :global(.cta-band__tag) {
+    max-width: 23rem;
+    width: 100%;
+    justify-self: center;
+  }
+  .cta-band__steps {
+    margin: 0.9rem 0 0;
+    color: var(--color-ink-900);
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.65rem;
+    font-size: var(--text-meta);
+  }
+  .cta-band__steps li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem;
+    align-items: start;
+  }
+  .cta-band__steps :global(.icon) {
+    margin-top: 0.15rem;
+    color: var(--color-cabinet-600);
+  }
+  @media (max-width: 30rem) {
+    .cta-band__actions .btn {
+      width: 100%;
+    }
+  }
+  @media (min-width: 56rem) {
+    .cta-band--mid .cta-band__text {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: clamp(2rem, 5vw, 4rem);
+    }
+    .cta-band--mid h2,
+    .cta-band--mid p {
+      grid-column: 1;
+    }
+    .cta-band--mid .cta-band__actions {
+      grid-column: 2;
+      grid-row: 1 / span 2;
+      align-self: center;
+      margin-top: 0;
+    }
+    .cta-band--closing .cta-band__inner {
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+    }
+    .cta-band--closing :global(.cta-band__tag) {
+      margin-top: calc(-1 * clamp(3.5rem, 2.5rem + 4vw, 6.5rem));
+    }
+  }
+</style>

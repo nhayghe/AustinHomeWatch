@@ -1,0 +1,31 @@
+---
+/**
+ * SafeLink: an <a> that passes its href through the link helper. Internal
+ * targets that do not exist yet render as plain text (no broken link).
+ * Used automatically for markdown links in MDX bodies (src/components/mdx.ts).
+ *
+ * Props: href, plus any <a> attributes.
+ * Usage: <SafeLink href="/home-watch/pricing/">plans and pricing</SafeLink>
+ */
+import { href as resolve } from '../lib/links';
+
+interface Props {
+  href?: string;
+  [key: string]: unknown;
+}
+const { href, ...rest } = Astro.props;
+const target = resolve(href);
+const external = target ? /^https?:/.test(target) : false;
+---
+
+{
+  target ? (
+    <a href={target} rel={external ? 'noopener' : undefined} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <span>
+      <slot />
+    </span>
+  )
+}
