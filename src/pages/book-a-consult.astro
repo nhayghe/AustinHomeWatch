@@ -1,7 +1,7 @@
 ---
 /**
- * /book-a-consult/: THE conversion page (PLAN 5.5, 7). reducedNav, no
- * sidebar. Mobile first: short heading, then the form above the fold.
+ * /book-a-consult/: THE conversion page (PLAN 5.5, 7). Full site nav
+ * (reducedNav removed 2026-12-03 at owner request). No sidebar. Mobile first: short heading, then the form above the fold.
  * - Full ConsultForm (?plan= preselect is handled by the form script).
  * - TrustStrip stacked beside the form, CoverageNote under it.
  * - Booking embed slot renders only when PUBLIC_BOOKING_EMBED_URL is set.
@@ -61,7 +61,6 @@ const faqs = [
 <BaseLayout
   title={title}
   description={description}
-  reducedNav
   breadcrumbs={[{ label: 'Book a Consult' }]}
   jsonLd={[
     service({
