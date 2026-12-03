@@ -1,6 +1,6 @@
 ---
 /**
- * Footer: deep green. Pillar columns, company and legal links, published
+ * Footer: deep green. Logo mark and wordmark, pillar columns, company and legal links, published
  * service-area cities by region, the plain "what we are not" line, and the
  * NAP string (phone only when BUSINESS_PHONE is set). No trust badges.
  * Every link passes through the link helper; empty columns are dropped.
@@ -10,6 +10,7 @@
  *
  * Usage: rendered by BaseLayout. Do not place it in pages.
  */
+import Logo from './Logo.astro';
 import { config } from '../config';
 import { NAP, NOT_WHAT_WE_DO_LINE, ROUTES, SITE } from '../data/site';
 import { footerColumns, legalNav } from '../data/nav';
@@ -45,7 +46,10 @@ const year = new Date().getFullYear();
       !compact && (
         <div class="site-footer__top">
           <p class="site-footer__brand">
-            <span class="site-footer__wordmark">{SITE.brand}</span>
+            <span class="site-footer__wordmark">
+              <Logo size="1.25em" />
+              {SITE.brand}
+            </span>
             <span>Home watch for empty houses in and around Austin.</span>
           </p>
         </div>
@@ -146,6 +150,9 @@ const year = new Date().getFullYear();
     color: var(--muted);
   }
   .site-footer__wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
     font-family: var(--font-display);
     font-size: var(--text-h3);
     font-weight: 700;

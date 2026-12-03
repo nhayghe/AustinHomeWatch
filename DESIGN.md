@@ -322,7 +322,7 @@ The three plans hang from a grid rail. Each carries the plan name in Besley, the
 - **Error:** 2px clay-600 border with a bold clay message that names the problem; a clay-tinted summary panel lists errors with links. Success is a paper panel with a 1.5px cabinet-800 border and a Besley title.
 
 ### Navigation
-A sticky cabinet-green header (4.25rem tall) with a brass rail along its bottom edge, a typeset Besley wordmark, sans nav links with a brass underline on the current page, and an outline book button. On phones the nav becomes a full-width panel under the header and a fixed bottom action bar carries the primary button, tucking away when an in-page primary action is visible.
+A sticky cabinet-green header (4.25rem tall) with a brass rail along its bottom edge, the Gable Tag mark (src/lib/logo.mjs) beside a typeset Besley wordmark, sans nav links with a brass underline on the current page, and an outline book button. On phones the nav becomes a full-width panel under the header and a fixed bottom action bar carries the primary button, tucking away when an in-page primary action is visible.
 
 ### Steps and FAQ
 Real sequences are numbered: a Besley numeral in a 3.25rem brass-ringed circle, joined to the next by a 1px rail (vertical on phones, horizontal from 56rem). FAQ items are native disclosure rows between strong hairlines, with an h4-size Besley question and a brass chevron that rotates over 300ms.

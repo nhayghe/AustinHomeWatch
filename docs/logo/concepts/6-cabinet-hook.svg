@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Cabinet Hook">
+      <path d="M8 6h48" stroke="#8e7240" stroke-width="3" stroke-linecap="round"/>
+      <path d="M32 6v9" stroke="#8e7240" stroke-width="3"/>
+      <circle cx="32" cy="25" r="8.500" fill="none" stroke="#1b3f36" stroke-width="6"/>
+      <path d="M29 35h6v25h-6zM35 44h9v5h-9zM35 53h6v5h-6z" fill="#1b3f36"/></svg>

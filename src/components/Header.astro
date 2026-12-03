@@ -1,7 +1,7 @@
 ---
 /**
  * Header: sticky, deep green, with a brass hook rail along its bottom edge.
- * Typeset wordmark (no logo exists). Nav from src/data/nav.ts through the
+ * Logo: the Gable Tag mark (Logo.astro) beside the typeset wordmark. Nav from src/data/nav.ts through the
  * link helper. Phone link only when BUSINESS_PHONE is set. The header CTA is
  * an outline button: clay is left for the one action in the page itself.
  * Mobile menu is <details>/<summary>: works with JavaScript off.
@@ -12,6 +12,7 @@
  * Usage: rendered by BaseLayout. Do not place it in pages.
  */
 import Icon from './Icon.astro';
+import Logo from './Logo.astro';
 import { config } from '../config';
 import { CTA, ROUTES, SITE } from '../data/site';
 import { primaryNav } from '../data/nav';
@@ -34,11 +35,13 @@ const isCurrent = (h: string) => (h === '/' ? path === '/' : path === h || path.
     {
       homeHref ? (
         <a class="wordmark" href={homeHref} aria-label={`${SITE.brand} home`}>
+          <Logo class="wordmark__mark" size="var(--mark-size)" />
           <span class="wordmark__name">{SITE.brand}</span>
           <span class="wordmark__service">Home Watch</span>
         </a>
       ) : (
         <span class="wordmark">
+          <Logo class="wordmark__mark" size="var(--mark-size)" />
           <span class="wordmark__name">{SITE.brand}</span>
           <span class="wordmark__service">Home Watch</span>
         </span>
@@ -135,6 +138,7 @@ const isCurrent = (h: string) => (h === '/' ? path === '/' : path === h || path.
     min-height: 4.25rem;
   }
   .wordmark {
+    --mark-size: 2rem;
     display: inline-flex;
     gap: 0.6rem;
     min-height: 2.75rem;
@@ -143,6 +147,11 @@ const isCurrent = (h: string) => (h === '/' ? path === '/' : path === h || path.
     color: var(--color-stock-50);
     text-decoration: none;
     white-space: nowrap;
+  }
+  /* The mark sits 0.5rem off the name: tighter than the name/service gap,
+     so mark and name read as one unit. */
+  .wordmark :global(.wordmark__mark) {
+    margin-right: -0.1rem;
   }
   .wordmark__name {
     font-family: var(--font-display);
@@ -288,9 +297,58 @@ const isCurrent = (h: string) => (h === '/' ? path === '/' : path === h || path.
       display: inline-flex;
     }
   }
-  @media (max-width: 29.99rem) {
+  /* Room for the mark. The service line shows only where the bar has space
+     for it: 34rem up to the desktop nav, then again from 75rem. */
+  @media (max-width: 33.99rem) {
     .wordmark__service {
       display: none;
+    }
+  }
+  @media (max-width: 24.99rem) {
+    .wordmark {
+      --mark-size: 1.75rem;
+      gap: 0.5rem;
+    }
+    .wordmark__name {
+      font-size: 1.1875rem;
+    }
+  }
+  @media (max-width: 22.49rem) {
+    .wordmark {
+      --mark-size: 1.5rem;
+      gap: 0.45rem;
+    }
+    .wordmark__name {
+      font-size: 1rem;
+    }
+    .site-header__bar {
+      gap: 0.75rem;
+    }
+  }
+  @media (min-width: 64rem) and (max-width: 74.99rem) {
+    .wordmark {
+      --mark-size: 1.75rem;
+    }
+    .wordmark__name {
+      font-size: 1.25rem;
+    }
+    .wordmark__service {
+      display: none;
+    }
+    .site-header__bar {
+      gap: 0.75rem;
+    }
+    .site-nav a {
+      padding: 0 0.5rem;
+      background-position: 0.5rem calc(100% - 0.55rem);
+    }
+    .site-nav a:hover,
+    .site-nav a[aria-current='page'] {
+      background-size: calc(100% - 1rem) 2px;
+    }
+    .site-nav a,
+    .header-cta {
+      white-space: nowrap;
     }
   }
 </style>

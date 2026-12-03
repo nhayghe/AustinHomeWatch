@@ -1,16 +1,18 @@
 #!/usr/bin/env node
 /**
  * Generates public/og-default.png (1200x630) from an authored SVG at build
- * time (npm prebuild). Text is converted to outlines with fontkit from the
+ * time (npm prebuild, after build-logo.mjs). The brand line carries the mark
+ * from src/lib/logo.mjs. Text is converted to outlines with fontkit from the
  * self-hosted fontsource files, so the image never depends on system fonts.
  * No network access.
  */
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as fontkit from 'fontkit';
 import sharp from 'sharp';
+import { LOGO_COLORS, markInner } from '../src/lib/logo.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
@@ -56,8 +58,11 @@ const H = 630;
 const h1a = text(besley, 'Home watch for', 80, 250, 66, C.stock);
 const h1b = text(besley, 'empty Austin homes', 80, 330, 66, C.stock);
 const sub = text(atkinson, 'Scheduled checks. A photo report after every visit.', 80, 420, 30, C.muted);
-const mark = text(besleyBold, 'Austin Managed', 80, 540, 34, C.stock);
-const svc = text(atkinsonBold, 'Home Watch', 80 + mark.width + 30, 538, 24, C.muted);
+// Brand line: the Gable Tag mark (44px, stock tag, brass ring), then the name.
+const MARK = 44;
+const nameX = 80 + MARK + 12;
+const mark = text(besleyBold, 'Austin Managed', nameX, 540, 34, C.stock);
+const svc = text(atkinsonBold, 'Home Watch', nameX + mark.width + 30, 538, 24, C.muted);
 const domain = text(atkinson, 'austinmanaged.com', 80, 580, 22, C.muted);
 
 // The hanging tag at right: rail, cord, tag with eyelet, report lines.
@@ -105,8 +110,9 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" 
   </g>
   ${h1a.svg}${h1b.svg}${sub.svg}
   <path d="M80 480 H700" stroke="${C.brass}" stroke-width="1.5"/>
+  <g transform="translate(80 ${528 - MARK / 2}) scale(${MARK / 64})">${markInner({ fg: C.stock, ring: LOGO_COLORS.brassOnStock })}</g>
   ${mark.svg}
-  <path d="M${80 + mark.width + 15} 512 V545" stroke="${C.brass}" stroke-width="1.5"/>
+  <path d="M${nameX + mark.width + 15} 512 V545" stroke="${C.brass}" stroke-width="1.5"/>
   ${svc.svg}${domain.svg}
 </svg>`;
 
@@ -116,21 +122,4 @@ const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer(
 writeFileSync(out, png);
 console.log(`og-default.png written (${Math.round(png.length / 1024)} KB)`);
 
-// Square brand mark from the favicon artwork, on the stock ground so it reads
-// on any background: logo.png (512, schema.org `logo`) and the 180px
-// apple-touch-icon.
-const favicon = readFileSync(join(root, 'public', 'favicon.svg'), 'utf8');
-const inner = favicon.replace(/^<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-const square = (size) =>
-  `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 32 32"><rect width="32" height="32" fill="${C.stock}"/><g transform="translate(3.2 3.2) scale(0.8)">${inner}</g></svg>`;
-for (const [file, size] of [
-  ['logo.png', 512],
-  ['apple-touch-icon.png', 180],
-]) {
-  const buf = await sharp(Buffer.from(square(size)), { density: 72 * (size / 32) })
-    .resize(size, size)
-    .png({ compressionLevel: 9 })
-    .toBuffer();
-  writeFileSync(join(root, 'public', file), buf);
-  console.log(`${file} written (${Math.round(buf.length / 1024)} KB)`);
-}
+// logo.png, apple-touch-icon.png and the favicons come from scripts/build-logo.mjs.

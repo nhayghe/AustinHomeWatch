@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Morning Watch">
+      <path d="M7.5 24A26 26 0 0 1 56.500 24" fill="none" stroke="#8e7240" stroke-width="4" stroke-linecap="round"/>
+      <path d="M32 19 56 41h-6v18H14V41H8z" fill="#1b3f36"/>
+      <circle cx="32" cy="41" r="6" fill="#fbf8f2"/>
+      <circle cx="32" cy="41" r="2.4" fill="#1b3f36"/></svg>
