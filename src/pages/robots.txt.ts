@@ -19,6 +19,23 @@ const AI_CRAWLERS = [
   'Applebot',
   'Applebot-Extended',
   'CCBot',
+  'Meta-ExternalAgent',
+  'Meta-ExternalFetcher',
+  'Bytespider',
+  'Amazonbot',
+  'Diffbot',
+  'AI2Bot',
+  'cohere-ai',
+  'DuckAssistBot',
+  'MistralAI-User',
+  'YouBot',
+  'Google-CloudVertexBot',
+  'anthropic-ai',
+  'Timpibot',
+  'Webzio-Extended',
+  'img2dataset',
+  'omgili',
+  'PetalBot',
 ];
 
 export const GET: APIRoute = ({ site }) => {
