@@ -51,7 +51,7 @@ A broker model with one standard: vetted local partners perform the visits, Aust
 - Voice: "the competent neighbor who does this for a living". Calm, plain, specific, Texas plainspoken, proof-first, second person, never alarmist, about 8th grade reading level, paragraphs of 1 to 3 sentences.
 - No em dashes in customer-facing copy. En dashes only in numeric ranges.
 - Banned words: synergy, leverage, solutions, ecosystem, premier, luxury (except quoting a search term), bespoke. "Peace of mind" at most once per page. No exclamation points in body copy.
-- CTA wording is uniform: primary "Book a Free Home Watch Consult", secondary "See Plans and Pricing". The short form "Book a Free Consult" is used only in tight UI (sticky header button, mobile action bar, plan tags, form submit), per PLAN.md section 7.2. Partner and recruiting pages use form-specific labels for their own forms.
+- CTA wording is uniform: primary "Book a Free Home Watch Consult", secondary "See Plans and Pricing". The short form "Book a Free Consult" is used only on the sticky header button and the mobile action bar, per PLAN.md section 7.2. Partner and recruiting pages use form-specific labels for their own forms.
 - A sticky header button and a mobile sticky Book bar appear on every page, guides included (PLAN.md section 7.2).
 - Binding visual constraints from PLAN.md 10.1: deep green or deep navy, warm off-white, one Texas accent (terracotta or burnt orange) used sparingly; sturdy serif or humanist sans headlines with clean sans body; large tap targets; no SaaS gradient or glass look, no terminal or tech look. The sample report and checklist visuals are the signature assets.
 

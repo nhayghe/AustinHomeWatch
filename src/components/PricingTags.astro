@@ -71,14 +71,14 @@ const pricing = href(ROUTES.pricing);
                   </li>
                 ))}
               </ul>
-              <p class="plan__addon">Add-ons from <span class="fig">${ADD_ON_FROM}</span></p>
+              <p class="plan__addon">Add-ons from ${ADD_ON_FROM}</p>
               {book && (
                 <a
                   class:list={['btn', 'btn-block', plan.popular ? 'btn-primary' : 'btn-secondary']}
                   href={`${book}?plan=${plan.id}`}
                   data-plan={plan.id}
                 >
-                  {CTA.primaryShort}
+                  {CTA.primary}
                 </a>
               )}
             </>

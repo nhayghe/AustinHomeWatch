@@ -1,0 +1,718 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T00:00:00Z",
+  "title": "Design System: Austin Managed Home Watch",
+  "extensions": {
+    "colorMeta": {
+      "cabinet-900": {
+        "role": "primary",
+        "displayName": "Cabinet Deep",
+        "canonical": "#14302a",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-800": {
+        "role": "primary",
+        "displayName": "Cabinet Enamel",
+        "canonical": "#1b3f36",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-700": {
+        "role": "primary",
+        "displayName": "Cabinet Raised",
+        "canonical": "#24503f",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-600": {
+        "role": "primary",
+        "displayName": "Cabinet Rule",
+        "canonical": "#33664f",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-500": {
+        "role": "primary",
+        "displayName": "Cabinet Strong Rule",
+        "canonical": "#4f7d69",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-300": {
+        "role": "primary",
+        "displayName": "Cabinet Mist 300",
+        "canonical": "#9db8ab",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-200": {
+        "role": "primary",
+        "displayName": "Cabinet Mist",
+        "canonical": "#bcd3c7",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-100": {
+        "role": "primary",
+        "displayName": "Cabinet Tint 100",
+        "canonical": "#dde9e2",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "cabinet-50": {
+        "role": "primary",
+        "displayName": "Cabinet Tint 50",
+        "canonical": "#eef4f0",
+        "tonalRamp": [
+          "#0e241f",
+          "#14302a",
+          "#1b3f36",
+          "#24503f",
+          "#33664f",
+          "#4f7d69",
+          "#9db8ab",
+          "#bcd3c7",
+          "#dde9e2",
+          "#eef4f0"
+        ]
+      },
+      "stock-50": {
+        "role": "neutral",
+        "displayName": "Tag Paper",
+        "canonical": "#fbf8f2",
+        "tonalRamp": [
+          "#c4b89e",
+          "#ddd4c1",
+          "#ece6d8",
+          "#f5f1e8",
+          "#fbf8f2"
+        ]
+      },
+      "stock-100": {
+        "role": "neutral",
+        "displayName": "Reading Ground",
+        "canonical": "#f5f1e8",
+        "tonalRamp": [
+          "#c4b89e",
+          "#ddd4c1",
+          "#ece6d8",
+          "#f5f1e8",
+          "#fbf8f2"
+        ]
+      },
+      "stock-200": {
+        "role": "neutral",
+        "displayName": "Deep Stock",
+        "canonical": "#ece6d8",
+        "tonalRamp": [
+          "#c4b89e",
+          "#ddd4c1",
+          "#ece6d8",
+          "#f5f1e8",
+          "#fbf8f2"
+        ]
+      },
+      "stock-300": {
+        "role": "neutral",
+        "displayName": "Stock Rule",
+        "canonical": "#ddd4c1",
+        "tonalRamp": [
+          "#c4b89e",
+          "#ddd4c1",
+          "#ece6d8",
+          "#f5f1e8",
+          "#fbf8f2"
+        ]
+      },
+      "stock-400": {
+        "role": "neutral",
+        "displayName": "Stock Strong Rule",
+        "canonical": "#c4b89e",
+        "tonalRamp": [
+          "#c4b89e",
+          "#ddd4c1",
+          "#ece6d8",
+          "#f5f1e8",
+          "#fbf8f2"
+        ]
+      },
+      "ink-900": {
+        "role": "neutral",
+        "displayName": "Cabinet Ink",
+        "canonical": "#1a2420",
+        "tonalRamp": [
+          "#1a2420",
+          "#33403a",
+          "#485650",
+          "#5b6862",
+          "#76817c"
+        ]
+      },
+      "ink-700": {
+        "role": "neutral",
+        "displayName": "Ink 700",
+        "canonical": "#33403a",
+        "tonalRamp": [
+          "#1a2420",
+          "#33403a",
+          "#485650",
+          "#5b6862",
+          "#76817c"
+        ]
+      },
+      "ink-600": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#485650",
+        "tonalRamp": [
+          "#1a2420",
+          "#33403a",
+          "#485650",
+          "#5b6862",
+          "#76817c"
+        ]
+      },
+      "ink-500": {
+        "role": "neutral",
+        "displayName": "Fine Print Ink",
+        "canonical": "#5b6862",
+        "tonalRamp": [
+          "#1a2420",
+          "#33403a",
+          "#485650",
+          "#5b6862",
+          "#76817c"
+        ]
+      },
+      "ink-400": {
+        "role": "neutral",
+        "displayName": "Field Border Ink",
+        "canonical": "#76817c",
+        "tonalRamp": [
+          "#1a2420",
+          "#33403a",
+          "#485650",
+          "#5b6862",
+          "#76817c"
+        ]
+      },
+      "clay-700": {
+        "role": "secondary",
+        "displayName": "Clay Text",
+        "canonical": "#9a4220",
+        "tonalRamp": [
+          "#9a4220",
+          "#b4532a",
+          "#c25f33",
+          "#eba582",
+          "#f6e1d4"
+        ]
+      },
+      "clay-600": {
+        "role": "secondary",
+        "displayName": "Terracotta Clay",
+        "canonical": "#b4532a",
+        "tonalRamp": [
+          "#9a4220",
+          "#b4532a",
+          "#c25f33",
+          "#eba582",
+          "#f6e1d4"
+        ]
+      },
+      "clay-500": {
+        "role": "secondary",
+        "displayName": "Clay Border",
+        "canonical": "#c25f33",
+        "tonalRamp": [
+          "#9a4220",
+          "#b4532a",
+          "#c25f33",
+          "#eba582",
+          "#f6e1d4"
+        ]
+      },
+      "clay-300": {
+        "role": "secondary",
+        "displayName": "Clay on Green",
+        "canonical": "#eba582",
+        "tonalRamp": [
+          "#9a4220",
+          "#b4532a",
+          "#c25f33",
+          "#eba582",
+          "#f6e1d4"
+        ]
+      },
+      "clay-100": {
+        "role": "secondary",
+        "displayName": "Clay Tint",
+        "canonical": "#f6e1d4",
+        "tonalRamp": [
+          "#9a4220",
+          "#b4532a",
+          "#c25f33",
+          "#eba582",
+          "#f6e1d4"
+        ]
+      },
+      "brass-600": {
+        "role": "tertiary",
+        "displayName": "Brass on Stock",
+        "canonical": "#8e7240",
+        "tonalRamp": [
+          "#8e7240",
+          "#b9975b",
+          "#d8be8e"
+        ]
+      },
+      "brass-400": {
+        "role": "tertiary",
+        "displayName": "Brass Hardware",
+        "canonical": "#b9975b",
+        "tonalRamp": [
+          "#8e7240",
+          "#b9975b",
+          "#d8be8e"
+        ]
+      },
+      "brass-300": {
+        "role": "tertiary",
+        "displayName": "Brass Light",
+        "canonical": "#d8be8e",
+        "tonalRamp": [
+          "#8e7240",
+          "#b9975b",
+          "#d8be8e"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Largest statements; the display utility."
+      },
+      "h1": {
+        "displayName": "Headline 1",
+        "purpose": "The single page H1."
+      },
+      "h2": {
+        "displayName": "Headline 2",
+        "purpose": "Section headings, phrased as owner questions."
+      },
+      "h3": {
+        "displayName": "Title 3",
+        "purpose": "Group names, large tag titles, report titles."
+      },
+      "h4": {
+        "displayName": "Title 4",
+        "purpose": "FAQ questions, plan names, medium tag titles."
+      },
+      "tag-title": {
+        "displayName": "Tag Title",
+        "purpose": "Lettering on a tag; scales with tag size."
+      },
+      "fig": {
+        "displayName": "Figures",
+        "purpose": "Prices, times, tallies and counts as tag lettering: Besley, tabular, lining. Size inherits from context."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Ledes and section intros."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, 18px minimum, 68ch measure."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Secondary UI text, report rows, plan details."
+      },
+      "fine": {
+        "displayName": "Fine",
+        "purpose": "Fine print, hints, tag meta lines."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, field labels, flags. Sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "tag-on-stock",
+        "value": "drop-shadow(0 1px 1px rgb(26 36 32 / 0.12)) drop-shadow(0 6px 10px rgb(26 36 32 / 0.12))",
+        "purpose": "Filter drop shadow under any tag on a stock ground (--tag-shadow)."
+      },
+      {
+        "name": "tag-on-green",
+        "value": "drop-shadow(0 1px 1px rgb(6 18 15 / 0.35)) drop-shadow(0 10px 14px rgb(6 18 15 / 0.38))",
+        "purpose": "Filter drop shadow under any tag on a green ground (--tag-shadow)."
+      },
+      {
+        "name": "eyelet-hole",
+        "value": "inset 0 1px 1.5px rgb(14 36 31 / 0.6)",
+        "purpose": "Inner shade of the punched hole on an outline tag."
+      },
+      {
+        "name": "choice-selected",
+        "value": "inset 0 0 0 1px #1b3f36",
+        "purpose": "Thickens the border of a checked choice chip."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out-expo",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Tag swing out, arrow slide, chevron, action bar."
+      },
+      {
+        "name": "ease-out-quart",
+        "value": "cubic-bezier(0.25, 1, 0.5, 1)",
+        "purpose": "Color and border state transitions; the settle animation."
+      },
+      {
+        "name": "ease-spring",
+        "value": "linear(0, 0.36 6%, 0.84 13%, 1.14 20%, 1.22 25%, 1.17 30%, 1.04 38%, 0.95 46%, 0.93 52%, 0.97 61%, 1.01 71%, 1.02 80%, 1)",
+        "purpose": "Damped return of a tag to its resting tilt (1.3s); falls back to ease-out-expo."
+      },
+      {
+        "name": "tag-swing",
+        "value": "rotate by 4deg (sm), 2.5deg (md), 1.2deg (lg) over 0.55s",
+        "purpose": "Hover (real pointers only) and keyboard focus on hanging or linked tags, pivoting on the eyelet."
+      },
+      {
+        "name": "tag-settle",
+        "value": "1.9s, 0.2s delay, from +6deg through -3, +1.5, -0.7, +0.25 to rest",
+        "purpose": "One-time settle of the hero tag on load. One per page."
+      },
+      {
+        "name": "state-transition",
+        "value": "160ms to 180ms",
+        "purpose": "Buttons, links, field borders."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "all transitions and animations off; tags static at resting tilt",
+        "purpose": "prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "30rem"
+      },
+      {
+        "name": "md",
+        "value": "48rem"
+      },
+      {
+        "name": "lg",
+        "value": "64rem"
+      },
+      {
+        "name": "xl",
+        "value": "80rem"
+      },
+      {
+        "name": "two-column",
+        "value": "60rem"
+      }
+    ],
+    "grounds": [
+      {
+        "name": "tone-stock",
+        "ground": "stock-100",
+        "fg": "ink-900",
+        "muted": "ink-600",
+        "fine": "ink-500",
+        "rule": "stock-300",
+        "ruleStrong": "stock-400",
+        "link": "cabinet-800",
+        "accent": "clay-700",
+        "focus": "cabinet-800",
+        "rail": "brass-600",
+        "cord": "ink-600"
+      },
+      {
+        "name": "tone-paper",
+        "ground": "stock-50",
+        "inherits": "tone-stock"
+      },
+      {
+        "name": "tone-stock-deep",
+        "ground": "stock-200",
+        "rule": "stock-400",
+        "inherits": "tone-stock"
+      },
+      {
+        "name": "tone-green",
+        "ground": "cabinet-800",
+        "fg": "stock-100",
+        "muted": "cabinet-200",
+        "fine": "cabinet-200",
+        "rule": "cabinet-600",
+        "ruleStrong": "cabinet-500",
+        "link": "stock-50",
+        "accent": "clay-300",
+        "focus": "brass-300",
+        "rail": "brass-400",
+        "cord": "cabinet-200"
+      },
+      {
+        "name": "tone-deep",
+        "ground": "cabinet-900",
+        "inherits": "tone-green"
+      }
+    ],
+    "assets": [
+      {
+        "path": "public/og-default.png",
+        "kind": "raster",
+        "size": "1200x630",
+        "provenance": "Rendered at build time (npm prebuild) from an authored SVG by scripts/build-og.mjs: text outlined with fontkit from the self-hosted fontsource Besley and Atkinson Hyperlegible Next files, rasterized with sharp. No image generation, no network."
+      },
+      {
+        "path": "src/components/ReportIllustration.astro",
+        "kind": "inline-svg",
+        "provenance": "Authored line drawings shown in the sample report photo frames, each labelled Sample. Stand-ins for real visit photos to be supplied by the owner."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one clay action in a viewport. Fixed label wording.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Book a Free Home Watch Consult</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.35rem; border-radius: 3px; border: 2px solid transparent; font-family: var(--font-sans); font-size: 1rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.005em; text-decoration: none; cursor: pointer; transition: background-color 180ms var(--ease-out-quart), border-color 180ms var(--ease-out-quart), color 180ms var(--ease-out-quart), translate 180ms var(--ease-out-quart); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 3px solid var(--color-cabinet-800); outline-offset: 3px; } .ds-btn-primary { background-color: var(--color-clay-600); color: var(--color-stock-50); } .ds-btn-primary:hover { background-color: var(--color-clay-700); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outline button in the ground text color; inverts on hover. Every action that is not the one clay action.",
+      "html": "<a class=\"ds-btn ds-btn-secondary\" href=\"#\">See Plans and Pricing</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.35rem; border-radius: 3px; border: 2px solid transparent; font-family: var(--font-sans); font-size: 1rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.005em; text-decoration: none; cursor: pointer; transition: background-color 180ms var(--ease-out-quart), border-color 180ms var(--ease-out-quart), color 180ms var(--ease-out-quart), translate 180ms var(--ease-out-quart); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 3px solid var(--color-cabinet-800); outline-offset: 3px; } .ds-btn-secondary { background-color: transparent; border-color: var(--color-ink-900); color: var(--color-ink-900); } .ds-btn-secondary:hover { background-color: var(--color-ink-900); color: var(--color-stock-100); }"
+    },
+    {
+      "name": "Secondary Button on Green",
+      "kind": "button",
+      "refersTo": "button-secondary-on-green",
+      "description": "The same outline button on a green field, with the brass focus ring.",
+      "html": "<div class=\"ds-green-field\"><a class=\"ds-btn ds-btn-secondary-green\" href=\"#\">See Plans and Pricing</a></div>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.7rem 1.35rem; border-radius: 3px; border: 2px solid transparent; font-family: var(--font-sans); font-size: 1rem; font-weight: 700; line-height: 1.2; letter-spacing: 0.005em; text-decoration: none; cursor: pointer; transition: background-color 180ms var(--ease-out-quart), border-color 180ms var(--ease-out-quart), color 180ms var(--ease-out-quart), translate 180ms var(--ease-out-quart); } .ds-btn:active { translate: 0 1px; } .ds-btn:focus-visible { outline: 3px solid var(--color-cabinet-800); outline-offset: 3px; } .ds-green-field { padding: 1.5rem; background: var(--color-cabinet-800); } .ds-btn-secondary-green { background-color: transparent; border-color: var(--color-stock-100); color: var(--color-stock-100); } .ds-btn-secondary-green:hover { background-color: var(--color-stock-100); color: var(--color-cabinet-800); } .ds-btn-secondary-green:focus-visible { outline-color: var(--color-brass-300); }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "description": "Quiet tertiary action: bold text link with an arrow that slides on hover.",
+      "html": "<a class=\"ds-link-arrow\" href=\"#\">See the full checklist <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 12h14.5\"/><path d=\"M13.5 6.5 19 12l-5.5 5.5\"/></svg></a>",
+      "css": ".ds-link-arrow { display: inline-flex; align-items: center; gap: 0.4em; min-height: 2.75rem; font-family: var(--font-sans); font-size: 1.125rem; font-weight: 700; color: var(--color-cabinet-800); text-decoration: underline; text-decoration-color: var(--color-cabinet-500); text-decoration-thickness: 1px; text-underline-offset: 0.2em; } .ds-link-arrow:hover { text-decoration-color: currentColor; text-decoration-thickness: 2px; } .ds-link-arrow svg { flex: none; transition: translate 200ms var(--ease-out-expo); } .ds-link-arrow:hover svg { translate: 3px 0; } .ds-link-arrow:focus-visible { outline: 3px solid var(--color-cabinet-800); outline-offset: 3px; border-radius: 2px; }"
+    },
+    {
+      "name": "Tag, stock on green",
+      "kind": "card",
+      "refersTo": "tag-stock",
+      "description": "Paper tag hanging from a brass rail on a green field. Swings on hover and focus.",
+      "html": "<div class=\"ds-tagwrap ds-tagwrap--green\"><div class=\"ds-tag ds-tag--stock\"><span class=\"ds-tag__cord\"><svg class=\"ds-tag__hook\" viewBox=\"0 0 12 14\" fill=\"none\"><path d=\"M3 0 V8.5 C3 11.2 5 12.6 7.2 12.6 C9.4 12.6 11 11.2 11 9.2\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></span><div class=\"ds-tag__shadow\"><a class=\"ds-tag__body\" href=\"#\"><span class=\"ds-tag__eyelet\"></span><div class=\"ds-tag__content\"><span class=\"ds-tag__title\">Second-home owners</span><span class=\"ds-tag__meta\">A lake or Hill Country place you visit a few times a year.</span></div></a></div></div></div>",
+      "css": ".ds-tagwrap { padding: 0 2rem 1.5rem; } .ds-tagwrap--green { background: var(--color-cabinet-800); } .ds-tagwrap--stock { background: var(--color-stock-100); } .ds-tag { --c: 14px; --ey: 21px; --er: 5px; --ring: 2.5px; --cord: 30px; position: relative; width: 15rem; padding-top: var(--cord); font-family: var(--font-sans); } .ds-tag::before { content: ''; position: absolute; top: 0; left: -2rem; right: -2rem; height: 1px; background: var(--ds-rail); } .ds-tag__cord { position: absolute; z-index: 3; top: 0; left: 50%; width: 1.5px; height: calc(var(--cord) + var(--ey)); translate: -50% 0; background: var(--ds-cord); } .ds-tag__hook { position: absolute; top: -1px; left: 50%; width: 12px; height: 14px; max-width: none; translate: -3px 0; overflow: visible; color: var(--ds-rail); } .ds-tag__shadow { position: relative; z-index: 1; filter: var(--ds-shadow); transform-origin: 50% var(--ey); rotate: -1deg; transition: rotate 1.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tag:hover .ds-tag__shadow, .ds-tag:focus-within .ds-tag__shadow { rotate: -3.5deg; transition: rotate 0.55s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tag__body { position: relative; display: block; text-decoration: none; clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%, 0 var(--c)); -webkit-mask: radial-gradient(circle at 50% var(--ey), transparent calc(var(--er) - 0.5px), #000 var(--er)); mask: radial-gradient(circle at 50% var(--ey), transparent calc(var(--er) - 0.5px), #000 var(--er)); color: var(--color-ink-900); } .ds-tag__eyelet { position: absolute; z-index: 2; left: 50%; top: calc(var(--ey) - var(--er) - var(--ring)); width: calc(2 * (var(--er) + var(--ring))); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; border: var(--ring) solid var(--ds-ring); box-sizing: border-box; } .ds-tag__content { position: relative; z-index: 1; padding: calc(var(--ey) + var(--er) + var(--ring) + 0.7rem) 1.25rem 1.25rem; } .ds-tag__title { display: block; font-family: var(--font-display); font-weight: 650; font-size: 1.3rem; line-height: 1.12; letter-spacing: -0.01em; } .ds-tag__meta { display: block; margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.4; color: var(--color-ink-600); } @media (prefers-reduced-motion: reduce) { .ds-tag__shadow, .ds-tag:hover .ds-tag__shadow, .ds-tag:focus-within .ds-tag__shadow { transition: none; rotate: -1deg; } } .ds-tag--stock { --ds-rail: var(--color-brass-400); --ds-cord: var(--color-cabinet-200); --ds-ring: var(--color-brass-400); --ds-shadow: drop-shadow(0 1px 1px rgb(6 18 15 / 0.35)) drop-shadow(0 10px 14px rgb(6 18 15 / 0.38)); } .ds-tag--stock .ds-tag__body { background: var(--color-stock-50); } .ds-tag--stock .ds-tag__body:focus-visible { outline: none; } .ds-tag--stock:has(:focus-visible) .ds-tag__shadow { outline: 3px solid var(--color-brass-300); outline-offset: 4px; }"
+    },
+    {
+      "name": "Tag, outline on stock",
+      "kind": "card",
+      "refersTo": "tag-outline",
+      "description": "Paper tag on a stock ground: deeper corner clip, hairline edge, dark punched hole inside a darker brass ring.",
+      "html": "<div class=\"ds-tagwrap ds-tagwrap--stock\"><div class=\"ds-tag ds-tag--outline\"><span class=\"ds-tag__cord\"><svg class=\"ds-tag__hook\" viewBox=\"0 0 12 14\" fill=\"none\"><path d=\"M3 0 V8.5 C3 11.2 5 12.6 7.2 12.6 C9.4 12.6 11 11.2 11 9.2\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"/></svg></span><div class=\"ds-tag__shadow\"><a class=\"ds-tag__body\" href=\"#\"><span class=\"ds-tag__eyelet\"></span><div class=\"ds-tag__content\"><span class=\"ds-tag__title\">Lakeway</span><span class=\"ds-tag__meta\">Lake Travis</span></div></a></div></div></div>",
+      "css": ".ds-tagwrap { padding: 0 2rem 1.5rem; } .ds-tagwrap--green { background: var(--color-cabinet-800); } .ds-tagwrap--stock { background: var(--color-stock-100); } .ds-tag { --c: 14px; --ey: 21px; --er: 5px; --ring: 2.5px; --cord: 30px; position: relative; width: 15rem; padding-top: var(--cord); font-family: var(--font-sans); } .ds-tag::before { content: ''; position: absolute; top: 0; left: -2rem; right: -2rem; height: 1px; background: var(--ds-rail); } .ds-tag__cord { position: absolute; z-index: 3; top: 0; left: 50%; width: 1.5px; height: calc(var(--cord) + var(--ey)); translate: -50% 0; background: var(--ds-cord); } .ds-tag__hook { position: absolute; top: -1px; left: 50%; width: 12px; height: 14px; max-width: none; translate: -3px 0; overflow: visible; color: var(--ds-rail); } .ds-tag__shadow { position: relative; z-index: 1; filter: var(--ds-shadow); transform-origin: 50% var(--ey); rotate: -1deg; transition: rotate 1.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tag:hover .ds-tag__shadow, .ds-tag:focus-within .ds-tag__shadow { rotate: -3.5deg; transition: rotate 0.55s cubic-bezier(0.16, 1, 0.3, 1); } .ds-tag__body { position: relative; display: block; text-decoration: none; clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%, 0 var(--c)); -webkit-mask: radial-gradient(circle at 50% var(--ey), transparent calc(var(--er) - 0.5px), #000 var(--er)); mask: radial-gradient(circle at 50% var(--ey), transparent calc(var(--er) - 0.5px), #000 var(--er)); color: var(--color-ink-900); } .ds-tag__eyelet { position: absolute; z-index: 2; left: 50%; top: calc(var(--ey) - var(--er) - var(--ring)); width: calc(2 * (var(--er) + var(--ring))); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; border: var(--ring) solid var(--ds-ring); box-sizing: border-box; } .ds-tag__content { position: relative; z-index: 1; padding: calc(var(--ey) + var(--er) + var(--ring) + 0.7rem) 1.25rem 1.25rem; } .ds-tag__title { display: block; font-family: var(--font-display); font-weight: 650; font-size: 1.3rem; line-height: 1.12; letter-spacing: -0.01em; } .ds-tag__meta { display: block; margin-top: 0.3rem; font-size: 0.875rem; line-height: 1.4; color: var(--color-ink-600); } @media (prefers-reduced-motion: reduce) { .ds-tag__shadow, .ds-tag:hover .ds-tag__shadow, .ds-tag:focus-within .ds-tag__shadow { transition: none; rotate: -1deg; } } .ds-tag--outline { --c: 20px; --ds-rail: var(--color-brass-600); --ds-cord: var(--color-ink-600); --ds-ring: var(--color-brass-600); --ds-shadow: drop-shadow(0 1px 1px rgb(26 36 32 / 0.12)) drop-shadow(0 6px 10px rgb(26 36 32 / 0.12)); } .ds-tag--outline .ds-tag__body { background: var(--color-stock-400); } .ds-tag--outline .ds-tag__body::before { content: ''; position: absolute; z-index: 0; inset: 1px; background: var(--color-stock-50); clip-path: polygon(calc(var(--c) - 0.4px) 0, calc(100% - var(--c) + 0.4px) 0, 100% calc(var(--c) - 0.4px), 100% 100%, 0 100%, 0 calc(var(--c) - 0.4px)); } .ds-tag--outline .ds-tag__shadow::before { content: ''; position: absolute; z-index: 0; left: 50%; top: calc(var(--ey) - var(--er)); width: calc(2 * var(--er)); aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: var(--color-ink-700); box-shadow: inset 0 1px 1.5px rgb(14 36 31 / 0.6); } .ds-tag--outline .ds-tag__body:focus-visible { outline: none; } .ds-tag--outline:has(:focus-visible) .ds-tag__shadow { outline: 3px solid var(--color-cabinet-800); outline-offset: 4px; }"
+    },
+    {
+      "name": "Plan Tag",
+      "kind": "card",
+      "refersTo": "plan-flag",
+      "description": "A plan on an outline tag: clay flag for the popular plan, Besley name, price as a large tabular figure, visit cadence.",
+      "html": "<div class=\"ds-plan\"><p class=\"ds-plan__flag\">Most popular</p><p class=\"ds-plan__name\">Twice a month</p><p class=\"ds-plan__price\"><span class=\"ds-plan__amount\">$250</span><span class=\"ds-plan__per\">a month</span></p><p class=\"ds-plan__visits\">2 visits a month</p></div>",
+      "css": ".ds-plan { width: 14rem; padding: 1.25rem; background: var(--color-stock-50); border: 1px solid var(--color-stock-400); color: var(--color-ink-900); font-family: var(--font-sans); clip-path: polygon(20px 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%, 0 20px); } .ds-plan p { margin: 0; } .ds-plan__flag { display: inline-block; margin-bottom: 0.6rem !important; padding: 0.15rem 0.55rem; background: var(--color-clay-600); color: var(--color-stock-50); font-size: 0.875rem; font-weight: 700; border-radius: 2px; } .ds-plan__name { font-family: var(--font-display); font-size: 1.3rem; font-weight: 650; line-height: 1.15; } .ds-plan__price { display: flex; align-items: baseline; gap: 0.4rem; margin-top: 0.5rem !important; } .ds-plan__amount { font-family: var(--font-display); font-variant-numeric: tabular-nums lining-nums; font-size: 2.5rem; font-weight: 650; line-height: 1; letter-spacing: 0; } .ds-plan__per { font-size: 1rem; color: var(--color-ink-600); } .ds-plan__visits { margin-top: 0.35rem !important; font-family: var(--font-display); font-weight: 650; font-variant-numeric: tabular-nums lining-nums; }"
+    },
+    {
+      "name": "Report Sheet Rows",
+      "kind": "custom",
+      "description": "The form grammar shared by the sample report and the checklist summary: ruled head, group name with an n/n tally in figures, ticked items, one clay-tinted flag.",
+      "html": "<div class=\"ds-sheet\"><p class=\"ds-sheet__title\">Visit checklist</p><h3 class=\"ds-sheet__group\"><span>Water</span><span class=\"ds-sheet__tally\">8/8</span></h3><ul class=\"ds-sheet__items\"><li><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 12.5l4.5 4.5L19.5 6.5\"/></svg><span>Water heater: no leaks, pan dry</span></li><li><svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4.5 12.5l4.5 4.5L19.5 6.5\"/></svg><span>Sinks and supply lines</span></li></ul><div class=\"ds-sheet__flag\"><p>1 item flagged (sample)</p></div></div>",
+      "css": ".ds-sheet { width: 20rem; padding: 1.25rem; background: var(--color-stock-50); color: var(--color-ink-900); font-family: var(--font-sans); } .ds-sheet p, .ds-sheet h3, .ds-sheet ul { margin: 0; padding: 0; } .ds-sheet__title { font-family: var(--font-display); font-weight: 650; font-size: 1.5rem; line-height: 1.12; padding-bottom: 0.9rem !important; border-bottom: 1.5px solid var(--color-ink-900); } .ds-sheet__group { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; margin-top: 1.1rem !important; padding-bottom: 0.4rem !important; border-bottom: 1px solid var(--color-stock-400); font-family: var(--font-display); font-weight: 600; font-size: 1.1875rem; line-height: 1.25; } .ds-sheet__tally { font-variant-numeric: tabular-nums lining-nums; font-size: 1rem; font-weight: 600; color: var(--color-ink-600); letter-spacing: 0; } .ds-sheet__items { list-style: none; font-size: 0.875rem; line-height: 1.45; } .ds-sheet__items li { display: grid; grid-template-columns: auto 1fr; gap: 0.55rem; padding-block: 0.45rem; border-bottom: 1px solid var(--color-stock-300); } .ds-sheet__items svg { margin-top: 0.1rem; color: var(--color-cabinet-600); } .ds-sheet__flag { margin-top: 1rem; padding: 1rem 1.1rem; border: 1px solid var(--color-clay-500); border-radius: 3px; background: var(--color-clay-100); } .ds-sheet__flag p { font-weight: 700; color: var(--color-clay-700); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Lead form field: bold label above, paper ground, 1.5px ink border, 3rem tall.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field__label\">ZIP code of the home</span><input class=\"ds-input\" type=\"text\" placeholder=\"78734\"></label>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; width: 18rem; font-family: var(--font-sans); } .ds-field__label { font-weight: 700; font-size: 1rem; color: var(--color-ink-900); } .ds-input { width: 100%; min-height: 3rem; padding: 0.65rem 0.85rem; border: 1.5px solid var(--color-ink-400); border-radius: 3px; background: var(--color-stock-50); color: var(--color-ink-900); font: inherit; font-size: 1.125rem; line-height: 1.4; transition: border-color 160ms var(--ease-out-quart); } .ds-input::placeholder { color: var(--color-ink-500); } .ds-input:hover { border-color: var(--color-ink-700); } .ds-input:focus-visible { outline: 3px solid var(--color-cabinet-800); outline-offset: 1px; border-color: var(--color-ink-900); }"
+    },
+    {
+      "name": "Choice Chip",
+      "kind": "chip",
+      "refersTo": "choice",
+      "description": "Radio or checkbox option as a bordered chip; the checked chip takes a thickened cabinet-green border.",
+      "html": "<div class=\"ds-choices\"><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-plan\" checked> 2 visits a month</label><label class=\"ds-choice\"><input type=\"radio\" name=\"ds-plan\"> Weekly</label></div>",
+      "css": ".ds-choices { display: flex; flex-wrap: wrap; gap: 0.5rem; font-family: var(--font-sans); } .ds-choice { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 2.75rem; padding: 0.35rem 0.9rem 0.35rem 0.7rem; border: 1.5px solid var(--color-ink-400); border-radius: 3px; background: var(--color-stock-50); color: var(--color-ink-900); font-size: 1rem; cursor: pointer; } .ds-choice:has(input:checked) { border-color: var(--color-cabinet-800); box-shadow: inset 0 0 0 1px var(--color-cabinet-800); } .ds-choice input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--color-cabinet-800); } .ds-choice:has(input:focus-visible) { outline: 3px solid var(--color-cabinet-800); outline-offset: 3px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Key Cabinet",
+    "overview": "The site is the cabinet a key gets hung in when it is handed over. Deep enamel green covers whole regions the way a painted steel cabinet does. Everything the visitor can pick (a plan, a city, a kind of owner, the sample visit) hangs from a hairline brass rail on an off-white paper tag with clipped top corners and a punched eyelet. What comes back for the key is the visit report, so the report and the checklist are drawn as real documents in live text, never as pictures of documents.\n\nThe mood is calm, plain and exact. The page is dense where a form would be dense (the report, the checklist tally, the plan tags) and open everywhere else, with one long reading measure and generous section spacing. Green is a ground, never an accent. Terracotta clay is rare enough that it always means \"this one\": the action to take, the flagged finding, the popular plan. Brass is hardware only.\n\nThere is no photography. The frames inside the sample report hold authored line drawings labelled \"Sample\", to be replaced by real visit photos from the owner. The only raster that ships is `public/og-default.png`, rendered at build time from an authored SVG by `scripts/build-og.mjs` (text outlined with fontkit from the self-hosted font files, rasterized with sharp; no image generation, no network).",
+    "keyCharacteristics": [
+      "Green fields own whole regions: hero, checklist and audience sections, CTA bands, header, footer.",
+      "Warm off-white stock in three depths is the reading ground and the tag paper.",
+      "The tag (clipped top corners, punched eyelet, cord, hook, rail) is the component language.",
+      "Besley for headings, tag lettering and every figure; Atkinson Hyperlegible Next for everything read as prose or UI.",
+      "Depth comes from one soft two-layer drop shadow under tags. Everything else is flat and ruled.",
+      "Motion is physical: tags swing on the eyelet and the hero tag settles once. Nothing fades in."
+    ],
+    "rules": [
+      {
+        "name": "The One Live Thing Rule",
+        "body": "One clay action per viewport: a single `.btn-primary`. The sticky header's book button is an outline button for this reason, and the mobile action bar tucks away while an in-page primary button or a lead form is on screen. Clay otherwise appears only as a mark of state (a flagged finding, the popular plan, the current city), never on headings and never as decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Field Rule",
+        "body": "Green is a ground, not an accent. Every region declares its ground with a tone (`stock`, `paper`, `stock-deep`, `green`, `deep`) and components read the semantic roles for that ground (text, muted, fine, rule, strong rule, link, accent, focus, rail, cord, tag shadow), so one component works on both. Secondary text on green is tinted from the field (cabinet-200), never gray.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hardware Rule",
+        "body": "Brass is for eyelets, hooks, rails and focus rings. It is not a text color.",
+        "section": "colors"
+      },
+      {
+        "name": "The Verified Pair Rule",
+        "body": "Every foreground and ground pairing in use is listed at the top of `src/styles/global.css` and enforced by `scripts/check-contrast.mjs` (4.5:1 for text, 3:1 for field borders, focus rings and hardware). A new pairing is added to that list before it ships.",
+        "section": "colors"
+      },
+      {
+        "name": "The Figures Rule",
+        "body": "Prices, times, tallies and counts are tag lettering: Besley, tabular and lining, zero tracking (the `fig` utility). Numerals inside running body copy stay in Atkinson with tabular figures (`tnum`).",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase and no tracked-out labels anywhere. Emphasis comes from weight and from the serif, not from case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Rail Rule",
+        "body": "Two adjacent sections on the same family of ground are divided by a 1px hook-rail hairline in brass, automatically. Rules inside components are 1px in the rule color, 1.5px in ink for the head of a form-like sheet.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hanging Things Only Rule",
+        "body": "Only tags cast shadows. Buttons, fields, report panels, bands and the header are flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do declare a ground on every region and read the semantic roles, so the same component works on green and on stock.",
+      "Do keep one clay button in any viewport, and use clay otherwise only to mark a state: flagged, popular, current.",
+      "Do set every price, time, tally and count in Besley tabular figures, and keep numerals in running copy in Atkinson with tabular figures.",
+      "Do use the outline tag on stock (deeper clip, hairline edge, dark punched hole, darker brass ring) and the stock tag on green.",
+      "Do draw a visible hook wherever a tag meets a rail, and let tags vary in size and content with what they carry.",
+      "Do keep body text at 18px or larger, measures near 68ch, and tap targets at 2.75rem or more.",
+      "Do add any new color pairing to the verified list and pass the contrast check before shipping.",
+      "Do label every sample artifact as a sample, and give every shipping raster a recorded source (today: `og-default.png` from `scripts/build-og.mjs`)."
+    ],
+    "donts": [
+      "Don't use green as an accent color on small elements; it owns regions.",
+      "Don't set gray text on green; tint from the field (cabinet-200).",
+      "Don't use brass for text.",
+      "Don't put shadows on anything that is not a hanging tag, and never a hard offset shadow.",
+      "Don't fade or slide content in on scroll. The only authored motion is the swing and the settle, and both stop under reduced motion.",
+      "Don't add stock photos, placeholder images or generated illustrations. Visuals are the authored components.",
+      "Don't set a small label above a heading, uppercase or track out any text, or use emoji or unicode glyphs as icons.",
+      "Don't build a section as a row of identical icon, heading and text cards, nest cards, or put a one-sided accent border on a box.",
+      "Don't use decorative gradients, glass or glow. The cabinet is painted steel and paper.",
+      "Don't add a shield or badge icon, or any mark that implies insurance, bonding or accreditation."
+    ]
+  }
+}

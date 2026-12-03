@@ -131,6 +131,7 @@ type Side = 'right' | 'left' | 'above' | 'below' | 'below-left';
 const FIXED: Record<string, Side> = {
   'cedar-park': 'above', // right butts the Round Rock pin
   lakeway: 'left', // right sits on the river
+  jonestown: 'left', // right runs into the Cedar Park label
   'west-lake-hills': 'below-left', // right sits on the river; left meets Bee Cave
 };
 const ordered = [...cities].sort((a, b) => Number(b.slug in FIXED) - Number(a.slug in FIXED));
