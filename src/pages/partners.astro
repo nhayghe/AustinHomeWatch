@@ -1,0 +1,470 @@
+---
+/**
+ * /partners/: referral partners other than listing agents (PLAN 5.5):
+ * probate and estate attorneys, insurance agents, financial advisors and
+ * relocation professionals. Persuade mode.
+ * Rules: no referral or payment terms (PLAN 11 item 8, undecided); never say
+ * an insurer endorses, requires or discounts for home watch; legal topics
+ * are general information only.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import CoverageNote from '../components/CoverageNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import PartnerForm from '../components/forms/PartnerForm.astro';
+import { ROUTES, route } from '../data/site';
+import { href } from '../lib/links';
+
+const title = 'Home Watch Referral Partners in Austin | Austin Managed';
+const description =
+  'For estate attorneys, insurance agents, financial advisors and relocation pros whose clients own empty homes. Learn how referrals work and send us a note.';
+
+const realtorsPage = href(ROUTES.forRealtors);
+const reportsPage = href(ROUTES.reports);
+
+const partners = [
+  {
+    who: 'Probate and estate attorneys',
+    situation:
+      'An executor, often living out of state, responsible for an empty house while the estate works through probate.',
+    gives:
+      'A dated photo record of the house for the estate file, and someone local to meet vendors when the executor approves.',
+    link: { href: route.audience('probate-and-estate-homes'), label: 'Home watch for estate homes' },
+  },
+  {
+    who: 'Insurance agents',
+    situation: 'A policyholder whose house is about to sit empty, unsure what their policy says about vacancy.',
+    gives:
+      'A regular, dated record of checks. Whether the policy cares about that record is for you and your client to read in the policy.',
+  },
+  {
+    who: 'Financial advisors',
+    situation: 'A client with a second home, a parent’s empty house, or a long stretch away.',
+    gives: 'A set monthly cost and a report after every visit they can forward to you or to family.',
+    link: { href: route.audience('second-home-owners'), label: 'Home watch for second homes' },
+  },
+  {
+    who: 'Relocation professionals',
+    situation: 'A transferee who started the new job before the Austin house sold.',
+    gives: 'Checks until closing, vendor access coordinated for the listing agent’s cleaner or handyman, and a final report at handover.',
+    link: { href: route.audience('relocating-away'), label: 'Home watch for relocated owners' },
+  },
+].map((p) => ({ ...p, href: p.link ? href(p.link.href) : null }));
+
+const steps = [
+  {
+    title: 'Tell us, or pass on the link',
+    body: 'Send a note through the form with your client’s city and situation, or give your client this site and let them book a consult.',
+  },
+  {
+    title: 'We talk with your client',
+    body: 'A free consult: we confirm a vetted local partner covers the address, go over the house and suggest a schedule.',
+  },
+  {
+    title: 'Your client decides',
+    body: 'They get the terms in writing before anything starts. If they want you copied on the reports, you are.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Will you give my client legal or insurance advice?',
+    a: 'No. When the law or a policy comes up, we share general information and send your client back to you or to their own attorney or agent. We do not interpret wills, court orders or insurance policies.',
+  },
+  {
+    q: 'Do you tell clients their insurer requires home watch?',
+    a: 'No. Policies differ, and we do not say that any insurer requires, endorses or discounts for our service. We say that many policies change once a house sits empty, often after 60 days, and that the client should ask their agent what theirs says.',
+  },
+  {
+    q: 'Can I see the reports?',
+    a: 'Yes, with your client’s permission. Many executors ask us to copy the estate’s attorney from the first visit, so everyone works from the same photos.',
+  },
+  {
+    q: 'Do you cover my client’s area?',
+    a: 'We serve the Austin metro, Lake Travis and the near Hill Country. We confirm coverage for each address at the consult, before your client pays anything.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'Partners' }]}>
+  <Hero
+    title="When your client has an empty house in Austin"
+    lede="Home watch is a scheduled visual inspection of an unoccupied home. When a client of yours owns a house nobody is living in, we check it on a schedule and send them a dated photo report after every visit."
+    primaryHref="#partner"
+    primaryLabel="Tell Us About a Client"
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="pt-tag" tilt={1}>
+      <p class="tag-title">Every report carries</p>
+      <ul class="pt-tag__list" role="list">
+        <li><Icon name="clock" /> The date and time of the visit</li>
+        <li><Icon name="pin" /> GPS confirmation it happened at the house</li>
+        <li><Icon name="camera" /> Photos of the same checklist items, in order</li>
+        <li><Icon name="flag" /> Anything off, and what was done about it</li>
+      </ul>
+    </Tag>
+  </Hero>
+
+  <Section tone="stock" heading="Why do your clients need documented checks?" id="why">
+    <div class="why">
+      <div class="why__text">
+        <p class="lead">
+          Because an empty house fails quietly, and the questions afterward are always about dates.
+        </p>
+        <p>
+          When a pipe bursts or a roof leaks in a house nobody lives in, the first questions are when it was last checked,
+          what it looked like, and what was done. A neighbor who drove past cannot answer those. A stack of dated reports
+          can.
+        </p>
+        <p>
+          There is also the insurance side. Many homeowners policies change or stop covering certain losses once a house
+          has been unoccupied for a stretch, often 60 days, and some vacant-dwelling policies ask for documented checks every
+          7 to 14 days. We do not say that any insurer requires, endorses or discounts for our service. Your client’s
+          agent is the one to read the policy.
+        </p>
+      </div>
+      <aside class="why__aside" aria-label="What we say and do not say to your client">
+        <div class="say">
+          <h3>We tell your client</h3>
+          <ul role="list">
+            <li>What a visit checks, item by item</li>
+            <li>What the report looks like</li>
+            <li>What the plans cost</li>
+            <li>To ask you about the law or the policy</li>
+          </ul>
+        </div>
+        <div class="say say--not">
+          <h3>We never tell your client</h3>
+          <ul role="list">
+            <li>What their policy covers</li>
+            <li>What the law requires of them</li>
+            <li>Anything about selling the house</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </Section>
+
+  <Section
+    tone="paper"
+    heading="Who sends clients our way?"
+    intro="Different professionals, the same kind of client: someone responsible for a house they cannot see."
+    id="who"
+  >
+    <div class="who" role="table" aria-label="Partner types, their clients' situation, and what home watch gives them">
+      <div class="who__head" role="row">
+        <span role="columnheader">Partner</span>
+        <span role="columnheader">Your client</span>
+        <span role="columnheader">What the visits give them</span>
+      </div>
+      {
+        partners.map((p) => (
+          <div class="who__row" role="row">
+            <span class="who__name" role="cell">{p.who}</span>
+            <span class="who__situation" role="cell">{p.situation}</span>
+            <span class="who__gives" role="cell">
+              {p.gives}
+              {p.href && p.link && (
+                <a class="link-arrow who__link" href={p.href}>
+                  {p.link.label} <Icon name="arrow-right" />
+                </a>
+              )}
+            </span>
+          </div>
+        ))
+      }
+    </div>
+    {
+      realtorsPage && (
+        <p class="who__more">
+          Listing agents have their own page:{' '}
+          <a class="link-arrow" href={realtorsPage}>
+            Home watch for vacant listings <Icon name="arrow-right" />
+          </a>
+        </p>
+      )
+    }
+  </Section>
+
+  <Section tone="green" heading="How do you refer a client?" id="refer">
+    <div class="refer">
+      <ol class="steps" role="list">
+        {
+          steps.map((s, i) => (
+            <li class="steps__item">
+              <span class="steps__num tnum" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="refer__note">
+        Your client is our client from the consult on. They get the terms in writing, they approve every repair, and they
+        decide who else sees the reports.
+        {
+          reportsPage && (
+            <>
+              {' '}
+              <a class="link-arrow" href={reportsPage}>
+                See a sample report <Icon name="arrow-right" />
+              </a>
+            </>
+          )
+        }
+      </p>
+    </div>
+  </Section>
+
+  <section class="partner tone-paper" id="partner" aria-labelledby="partner-heading">
+    <div class="wrap partner__inner">
+      <div class="partner__intro">
+        <h2 id="partner-heading">Send us a note</h2>
+        <p>
+          Tell us who you are, what kind of clients you work with, and whether one of them has an empty house now. We will
+          get in touch to talk about how your clients would work with us.
+        </p>
+        <p>A one-page overview to share with clients is available on request. Ask for it in the message field.</p>
+        <CoverageNote class="partner__note" />
+      </div>
+      <div class="partner__form">
+        <div class="partner__card tone-stock">
+          <span class="partner__eyelet" aria-hidden="true"></span>
+          <PartnerForm id="partner-pro" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="Questions partners ask" tone="stock" />
+
+  <CtaBand
+    variant="closing"
+    heading="Your client can book directly"
+    body="If your client is ready, they can book a free consult. We confirm the address, go over the house, and put the terms in writing before anything is charged."
+  />
+</BaseLayout>
+
+<style>
+  :global(.pt-tag) {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .pt-tag__list {
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+    font-size: var(--text-meta);
+  }
+  .pt-tag__list li {
+    display: grid;
+    grid-template-columns: 1.25rem minmax(0, 1fr);
+    gap: 0.6rem;
+    align-items: start;
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--rule);
+  }
+  .pt-tag__list :global(.icon) {
+    margin-top: 0.15rem;
+    color: var(--rail);
+  }
+
+  /* Why */
+  .why {
+    display: grid;
+    gap: 3rem;
+  }
+  .why__text {
+    max-width: 62ch;
+  }
+  .why__text p {
+    margin: 0;
+  }
+  .why__text p + p {
+    margin-top: 1.1rem;
+  }
+  .why__aside {
+    display: grid;
+    gap: 2rem;
+    align-content: start;
+  }
+  .say h3 {
+    margin: 0 0 0.75rem;
+    font-size: var(--text-h4);
+  }
+  .say ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .say li {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .say--not li {
+    color: var(--muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--rule-strong);
+    text-decoration-thickness: 1px;
+  }
+  @media (min-width: 64rem) {
+    .why {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .why__aside {
+      padding-top: 0.5rem;
+    }
+  }
+
+  /* Who ledger */
+  .who {
+    border-top: 1px solid var(--rule-strong);
+  }
+  .who__head {
+    display: none;
+  }
+  .who__row {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .who__name {
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .who__situation {
+    color: var(--muted);
+  }
+  .who__gives {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: start;
+  }
+  .who__more {
+    margin: 2rem 0 0;
+  }
+  @media (min-width: 56rem) {
+    .who__head,
+    .who__row {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 4fr) minmax(0, 5fr);
+      gap: 2.5rem;
+    }
+    .who__head {
+      padding-block: 0.75rem;
+      font-size: var(--text-fine);
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+  }
+
+  /* Refer steps */
+  .refer {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .steps {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps__item {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: start;
+  }
+  .steps__num {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+  }
+  .steps h3 {
+    margin: 0.4rem 0 0.4rem;
+    font-size: var(--text-h4);
+  }
+  .steps p {
+    margin: 0;
+    max-width: 34em;
+  }
+  .refer__note {
+    margin: 0;
+    max-width: 52ch;
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+  @media (min-width: 64rem) {
+    .refer {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  /* Form */
+  .partner__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 2.4rem + 3vw, 5.5rem);
+  }
+  .partner__intro h2 {
+    margin: 0;
+  }
+  .partner__intro p {
+    margin: 1rem 0 0;
+    max-width: 40ch;
+  }
+  .partner :global(.partner__note) {
+    margin-top: 2rem;
+  }
+  .partner__card {
+    position: relative;
+    padding: 2.25rem clamp(1rem, 0.6rem + 2vw, 2.5rem) clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    clip-path: polygon(1.5rem 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%, 0 1.5rem);
+  }
+  .partner__form {
+    filter: drop-shadow(0 1px 0 var(--color-stock-400)) drop-shadow(0 10px 18px rgb(8 20 16 / 0.14));
+  }
+  .partner__eyelet {
+    position: absolute;
+    top: 0.7rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--color-stock-300);
+    box-shadow: 0 0 0 3px var(--color-brass-400);
+  }
+  .partner__card :global(.field) {
+    align-content: start;
+  }
+  @media (min-width: 64rem) {
+    .partner__inner {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+</style>

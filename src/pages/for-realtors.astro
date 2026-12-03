@@ -1,0 +1,578 @@
+---
+/**
+ * /for-realtors/: partner landing for listing agents (PLAN 5.5). Persuade mode.
+ * Rules: no referral-fee, commission or payment terms (PLAN 11 item 8,
+ * undecided); no response-time number; no co-branded PDF (none exists: the
+ * one-page overview is offered on request through the form); never imply
+ * real estate licensure or brokerage activity. The seller is the client.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import SampleReport from '../components/SampleReport.astro';
+import CoverageNote from '../components/CoverageNote.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import PartnerForm from '../components/forms/PartnerForm.astro';
+import { ADD_ON_FROM, priceRangeLabel } from '../data/plans';
+import { ROUTES, route } from '../data/site';
+import { href } from '../lib/links';
+import { service } from '../lib/schema';
+
+const title = 'Vacant Listing Home Watch for Realtors | Austin Managed';
+const description =
+  'Home watch for listing agents with vacant listings in Austin: scheduled checks between showings and a dated photo report for the seller. Send us a note today.';
+
+const sellerPage = href(route.audience('vacant-homes-for-sale'));
+const reportsPage = href(ROUTES.reports);
+const pricingPage = href(ROUTES.pricing);
+
+/** An illustrative listing, clearly labelled as an example. */
+const timeline = [
+  { when: 'Day 1', what: 'Seller moves out. The house goes live with the furniture gone.', state: 'ok' },
+  { when: 'Day 14', what: 'Visit: AC holding at 78, floors dry, flyers cleared off the porch.', state: 'ok' },
+  {
+    when: 'Day 28',
+    what: 'Visit: a supply line under the guest bath sink is weeping. Flagged with a photo, the seller approves a plumber.',
+    state: 'flag',
+  },
+  { when: 'Day 33', what: 'Plumber meets our partner at the house. The next report shows the new line and a dry cabinet.', state: 'ok' },
+  { when: 'Day 45', what: "Buyer's inspection. Nothing under that sink to find.", state: 'ok' },
+];
+
+const split = [
+  { agent: 'Show the house to buyers and their agents', us: 'Check the house between showings, inside and out' },
+  { agent: 'Price, market and negotiate the sale', us: 'Report its condition with timestamped, GPS-verified photos' },
+  { agent: 'Hold open houses', us: 'Clear flyers, packages and door hangers off the porch' },
+  {
+    agent: 'Line up the cleaner, the handyman and the repair list',
+    us: `Meet those vendors at the house with the seller’s approval, an add-on from $${ADD_ON_FROM}`,
+  },
+  {
+    agent: 'Run the lockbox and the showing schedule',
+    us: 'Work around it. How we get in is agreed with the seller in writing before the first visit',
+  },
+];
+
+const steps = [
+  {
+    title: 'You tell us about the listing',
+    body: 'Send a note through the form below, or pass this page to your seller. A city and a rough timeline are enough to start.',
+  },
+  {
+    title: 'We talk with the seller',
+    body: 'A free consult: we confirm a vetted local partner covers the address, go over the house, and suggest a schedule that fits the listing.',
+  },
+  {
+    title: 'The seller decides',
+    body: 'The seller gets the terms in writing before anything starts. The seller is our client, and we bill them directly.',
+  },
+  {
+    title: 'Visits start, reports go out',
+    body: 'A photo report after every visit goes to the seller, and to you as well if the seller wants you copied.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Do you show homes or hold open houses?',
+    a: 'No. We do nothing that is a licensed real estate activity: no showings, open houses, pricing, marketing or talking with buyers about the sale. We are not a brokerage. We check the condition of the empty house and report it.',
+  },
+  {
+    q: 'Who is the client, me or the seller?',
+    a: 'The seller. They book the consult, get the terms in writing, and receive the report after every visit. With their say-so we copy you on every report.',
+  },
+  {
+    q: 'What does it cost the seller?',
+    a: `Plans run ${priceRangeLabel}, from one visit a month to weekly, and add-ons such as vendor meetups start at $${ADD_ON_FROM}. The [pricing page](${ROUTES.pricing}) lays it out. Service terms are confirmed in writing at the consult, before service starts.`,
+  },
+  {
+    q: 'Can I get something to hand to a seller?',
+    a: 'Yes. A one-page overview of the vacant-listing program is available on request. Ask for it in the message field of the form and we will send it to you.',
+  },
+  {
+    q: 'Do you cover my listing’s area?',
+    a: 'We serve the Austin metro, Lake Travis and the near Hill Country, and we confirm coverage for each address at the consult, before the seller pays anything.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'For Realtors' }]}
+  jsonLd={[
+    service({
+      name: 'Home watch for vacant listings',
+      description:
+        'Scheduled visual inspections of vacant, listed homes in the Austin area, with a timestamped, GPS-verified photo report to the seller after every visit.',
+      path: ROUTES.forRealtors,
+      serviceType: 'Home watch',
+    }),
+  ]}
+>
+  <Hero
+    title="Home watch for your vacant listings"
+    lede="Home watch is a scheduled visual inspection of an unoccupied home. When your seller has already moved out, we check the house between showings and send a dated photo report, so a leak turns up in our report and not in the buyer’s inspection."
+    primaryHref="#partner"
+    primaryLabel="Tell Us About a Listing"
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="rl-tag" tilt={-1}>
+      <p class="tag-title">Who gets what</p>
+      <dl class="rl-tag__list">
+        <div>
+          <dt>The seller</dt>
+          <dd>Our client. A photo report after every visit, and the final say on any repair.</dd>
+        </div>
+        <div>
+          <dt>You</dt>
+          <dd>A copy of every report if the seller wants, and one less empty house to drive past.</dd>
+        </div>
+        <div>
+          <dt>Austin Managed</dt>
+          <dd>The visits, the checklist and the vendor coordination. Never the sale.</dd>
+        </div>
+      </dl>
+    </Tag>
+  </Hero>
+
+  <Section tone="stock" heading="What happens to a vacant listing between showings?" id="between-showings">
+    <div class="between">
+      <div class="between__text">
+        <p class="lead">Usually nothing. The trouble is the time it takes to notice when something does.</p>
+        <p>
+          An empty listing still has live water lines, an AC working through Texas heat, and a water heater holding
+          pressure. When one of them fails, nobody is there. The first person to find it is often a buyer on a showing, or
+          the buyer’s inspector with a moisture meter.
+        </p>
+        <p>
+          A weeping supply line found at inspection becomes a repair request, a credit, or a nervous buyer. Found two
+          weeks earlier, it is a plumber visit the seller approved from their phone and a line in the next report.
+        </p>
+        {
+          sellerPage && (
+            <p>
+              <a class="link-arrow" href={sellerPage}>
+                The seller’s side of it <Icon name="arrow-right" />
+              </a>
+            </p>
+          )
+        }
+      </div>
+      <figure class="tl">
+        <figcaption class="tl__cap">An example listing, not a real one</figcaption>
+        <ol class="tl__list" role="list">
+          {
+            timeline.map((t) => (
+              <li class:list={['tl__item', { 'tl__item--flag': t.state === 'flag' }]}>
+                <span class="tl__dot" aria-hidden="true">
+                  {t.state === 'flag' && <Icon name="flag" size="0.85rem" />}
+                </span>
+                <span class="tl__when tnum">{t.when}</span>
+                <span class="tl__what">{t.what}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </figure>
+    </div>
+  </Section>
+
+  <Section
+    tone="paper"
+    heading="Where does your job end and ours begin?"
+    intro="We are not a brokerage, and nothing we do is a licensed real estate activity. The line is simple: you sell the house, we watch it."
+    id="split"
+  >
+    <div class="split" role="table" aria-label="The listing agent's work and Austin Managed's work">
+      <div class="split__head" role="row">
+        <span role="columnheader">You, the listing agent</span>
+        <span role="columnheader">Austin Managed</span>
+      </div>
+      {
+        split.map((s) => (
+          <div class="split__row" role="row">
+            <span class="split__agent" role="cell">{s.agent}</span>
+            <span class="split__us" role="cell">{s.us}</span>
+          </div>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section tone="green" heading="How does a referral work?" id="referral">
+    <ol class="steps" role="list">
+      {
+        steps.map((s, i) => (
+          <li class="steps__item">
+            <span class="steps__num tnum" aria-hidden="true">{i + 1}</span>
+            <h3>{s.title}</h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section tone="stock" heading="What does the seller see after every visit?" id="report">
+    <div class="proof">
+      <div class="proof__report">
+        <SampleReport variant="phone" />
+      </div>
+      <div class="proof__text">
+        <p class="lead">The same report you would want if it were your house: what was checked, what it looked like, and when.</p>
+        <p>
+          Each report is timestamped and GPS-verified, with photos of the same checklist items in the same order. Anything
+          off is flagged in plain words at the top, with what we did about it.
+        </p>
+        <p>
+          For the seller, it is proof the house is being looked after while they live somewhere else. For you, a copied
+          report means you know the condition before your next showing, without driving over to check.
+        </p>
+        <p class="proof__links">
+          {
+            reportsPage && (
+              <a class="link-arrow" href={reportsPage}>
+                See the full sample report <Icon name="arrow-right" />
+              </a>
+            )
+          }
+          {
+            pricingPage && (
+              <a class="link-arrow" href={pricingPage}>
+                What the seller pays <Icon name="arrow-right" />
+              </a>
+            )
+          }
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand
+    variant="mid"
+    heading="Have a seller ready to start?"
+    body="They can book a free consult themselves. We confirm their address is covered and put the terms in writing before they pay anything."
+  />
+
+  <section class="partner tone-green" id="partner" aria-labelledby="partner-heading">
+    <div class="wrap partner__inner">
+      <div class="partner__intro">
+        <h2 id="partner-heading">Tell us about your listings</h2>
+        <p>
+          Send a short note: who you are, where you list, and whether you have a vacant listing now. We will get in touch to
+          talk about how your sellers would work with us.
+        </p>
+        <p>
+          Want something to hand a seller? A one-page overview of the vacant-listing program is available on request. Ask
+          for it in the message field.
+        </p>
+        <CoverageNote class="partner__note" />
+      </div>
+      <div class="partner__form">
+        <div class="partner__card tone-paper">
+          <span class="partner__eyelet" aria-hidden="true"></span>
+          <PartnerForm type="realtor" id="partner-realtor" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="Questions agents ask" tone="paper" />
+
+  <CtaBand
+    variant="closing"
+    heading="Sellers can book directly"
+    body="If your seller is ready, send them to book a free consult. We confirm the address, go over the house, and put the terms in writing before anything is charged."
+  />
+</BaseLayout>
+
+<style>
+  :global(.rl-tag) {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .rl-tag__list {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .rl-tag__list div {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+  .rl-tag__list dt {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--text-h4);
+    line-height: 1.2;
+  }
+  .rl-tag__list dd {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+
+  /* Between showings */
+  .between {
+    display: grid;
+    gap: 3rem;
+  }
+  .between__text {
+    max-width: 62ch;
+  }
+  .between__text p {
+    margin: 0;
+  }
+  .between__text p + p {
+    margin-top: 1.1rem;
+  }
+  @media (min-width: 64rem) {
+    .between {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: clamp(3rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+  .tl {
+    margin: 0;
+  }
+  .tl__cap {
+    font-size: var(--text-fine);
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .tl__list {
+    position: relative;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .tl__list::before {
+    content: '';
+    position: absolute;
+    top: 0.6rem;
+    bottom: 0.6rem;
+    left: 0.6rem;
+    width: 2px;
+    background: var(--rail);
+  }
+  .tl__item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.2rem 4.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: baseline;
+  }
+  .tl__dot {
+    position: relative;
+    align-self: start;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    margin-top: 0.2rem;
+    border-radius: 50%;
+    background: var(--color-stock-100);
+    box-shadow: 0 0 0 2px var(--rail);
+  }
+  .tl__item--flag .tl__dot {
+    width: 1.6rem;
+    height: 1.6rem;
+    margin-left: -0.2rem;
+    background: var(--color-clay-600);
+    color: var(--color-stock-50);
+    box-shadow: none;
+  }
+  .tl__when {
+    font-family: var(--font-display);
+    font-weight: 650;
+  }
+  .tl__what {
+    color: var(--fg);
+  }
+  .tl__item--flag .tl__what {
+    font-weight: 600;
+  }
+
+  /* Split ledger */
+  .split {
+    max-width: 62rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .split__head {
+    display: none;
+  }
+  .split__row {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .split__agent {
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+  .split__agent::before {
+    content: 'You: ';
+    font-weight: 700;
+  }
+  .split__us {
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  @media (min-width: 48rem) {
+    .split__head {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 2.5rem;
+      padding-block: 0.75rem;
+      font-size: var(--text-fine);
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .split__row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: 2.5rem;
+      align-items: baseline;
+    }
+    .split__agent {
+      font-size: var(--text-body);
+    }
+    .split__agent::before {
+      content: none;
+    }
+  }
+
+  /* Referral steps: a real sequence */
+  .steps {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps__item {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    column-gap: 1rem;
+    align-content: start;
+  }
+  .steps__num {
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+  }
+  .steps h3 {
+    margin: 0.4rem 0 0.4rem;
+    font-size: var(--text-h4);
+  }
+  .steps p {
+    margin: 0;
+    max-width: 34em;
+  }
+  @media (min-width: 60rem) {
+    .steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 2.5rem);
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--rail);
+    }
+    .steps__item {
+      grid-template-columns: 1fr;
+    }
+    .steps__num {
+      grid-row: auto;
+      margin-bottom: 0.5rem;
+    }
+  }
+
+  /* Report proof */
+  .proof {
+    display: grid;
+    gap: 3rem;
+  }
+  .proof__text {
+    max-width: 58ch;
+  }
+  .proof__text p {
+    margin: 0;
+  }
+  .proof__text p + p {
+    margin-top: 1.1rem;
+  }
+  .proof__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+  }
+  @media (min-width: 64rem) {
+    .proof {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: center;
+    }
+  }
+
+  /* Partner form */
+  .partner__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 2.4rem + 3vw, 5.5rem);
+  }
+  .partner__intro h2 {
+    margin: 0;
+    color: var(--color-stock-50);
+  }
+  .partner__intro p {
+    margin: 1rem 0 0;
+    max-width: 40ch;
+    color: var(--color-stock-100);
+  }
+  .partner :global(.partner__note) {
+    margin-top: 2rem;
+  }
+  .partner__form {
+    filter: drop-shadow(0 10px 18px rgb(8 20 16 / 0.35));
+  }
+  .partner__card {
+    position: relative;
+    padding: 2.25rem clamp(1rem, 0.6rem + 2vw, 2.5rem) clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    clip-path: polygon(1.5rem 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%, 0 1.5rem);
+  }
+  .partner__eyelet {
+    position: absolute;
+    top: 0.7rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--color-cabinet-800);
+    box-shadow: 0 0 0 3px var(--color-brass-400);
+  }
+  .partner__form :global(.field) {
+    align-content: start;
+  }
+  @media (min-width: 64rem) {
+    .partner__inner {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+</style>

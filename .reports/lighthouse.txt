@@ -1,10 +1,11 @@
-Lighthouse mobile, 2026-12-03T19:01:05.332Z, Chromium: /home/nick/.cache/ms-playwright/chromium-1140/chrome-linux/chrome
+Lighthouse mobile, 2026-12-03T19:13:34.152Z, Chromium: /home/nick/.cache/ms-playwright/chromium-1140/chrome-linux/chrome
 Gates: performance >= 90, SEO = 100.
 
 path                                         perf  a11y  bp   seo   LCP       CLS     TBT      weight
-/                                             100   100  100   100   1.2 s     0       0 ms     Total size was 95 KiB
+/                                             100   100  100   100   1.3 s     0       0 ms     Total size was 96 KiB
 /home-watch/                                  100   100  100   100   1.3 s     0       0 ms     Total size was 96 KiB
-/service-areas/lakeway/                       100   100  100   100   1.1 s     0       0 ms     Total size was 95 KiB
-/home-watch/pricing/                          100   100  100   100   1.1 s     0       0 ms     Total size was 92 KiB
-/who-we-serve/second-home-owners/             100   100  100   100   1.3 s     0       0 ms     Total size was 98 KiB
-/book-a-consult/                              100   100  100   100   1.1 s     0       0 ms     Total size was 87 KiB
+/service-areas/jonestown/                     100   100  100   100   1.1 s     0       0 ms     Total size was 93 KiB
+/learn/vacant-home-insurance-texas/           100   100  100   100   1.1 s     0       0 ms     Total size was 93 KiB
+/learn/                                       100   100  100   100   1.0 s     0       0 ms     Total size was 86 KiB
+/who-we-serve/probate-and-estate-homes/       100   100  100   100   1.3 s     0       0 ms     Total size was 95 KiB
+/for-realtors/                                100   100  100   100   1.1 s     0       0 ms     Total size was 95 KiB

@@ -1,0 +1,291 @@
+---
+/**
+ * /learn/ hub (PLAN 5.4). PK: home watch (informational support).
+ * Lists every PUBLISHED guide from the collection, grouped by topic, so a
+ * guide added later appears here with no code change. A guide whose slug is
+ * not mapped to a group lands in "More guides". Groups with no published
+ * guides render nothing. Then the checklist offer and the closing CTA.
+ * Schema: BreadcrumbList (BaseLayout).
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Tag from '../../components/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import ChecklistOffer from '../../components/ChecklistOffer.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { publishedGuides, getGuide, type Guide } from '../../lib/content';
+import { href } from '../../lib/links';
+import { ROUTES, route } from '../../data/site';
+
+interface Group {
+  id: string;
+  heading: string;
+  intro: string;
+  slugs: string[];
+}
+
+/** Topic groups, in reading order. Slugs follow PLAN 5.4. */
+const GROUPS: Group[] = [
+  {
+    id: 'basics',
+    heading: 'The basics',
+    intro: 'What home watch is, what it is not, and how it compares with the other ways people look after an empty house.',
+    slugs: ['what-is-home-watch', 'home-watch-vs-property-management', 'smart-home-monitoring-vs-home-watch'],
+  },
+  {
+    id: 'cost-and-insurance',
+    heading: 'Cost and insurance',
+    intro: 'What home watch costs, and what your homeowners policy may say once the house sits empty.',
+    slugs: ['home-watch-cost', 'vacant-home-insurance-texas'],
+  },
+  {
+    id: 'leaving-it-empty',
+    heading: 'Leaving a house empty',
+    intro: 'What to do before you leave, what goes wrong in an empty Texas house, and how often someone should look.',
+    slugs: [
+      'leaving-your-house-empty-checklist',
+      'empty-house-problems',
+      'how-often-should-a-vacant-home-be-checked',
+      'second-home-maintenance-schedule',
+      'snowbird-home-checklist-texas',
+      'texas-freeze-vacant-home',
+      'hail-storm-home-check',
+      'ac-failure-empty-house-texas-heat',
+    ],
+  },
+  {
+    id: 'selling-and-estates',
+    heading: 'Selling and estates',
+    intro: 'For owners selling a house they have moved out of, and for executors looking after a house in an estate.',
+    slugs: ['selling-a-vacant-home-austin', 'executor-guide-vacant-estate-home-texas'],
+  },
+  {
+    id: 'choosing-a-provider',
+    heading: 'Choosing a provider',
+    intro: 'How to judge any home watch company, us included: the report, the paperwork and the questions to ask.',
+    slugs: ['home-watch-report-whats-inside', 'nhwa-accreditation-explained', 'questions-to-ask-home-watch-company'],
+  },
+];
+
+const toItem = (g: Guide) => ({ slug: g.data.slug, title: g.data.h1, summary: g.data.summary, href: href(route.guide(g.data.slug)) });
+
+const mapped = new Set(GROUPS.flatMap((g) => g.slugs));
+const groups = [
+  ...GROUPS.map((g) => ({
+    ...g,
+    guides: g.slugs.map((s) => getGuide(s)).filter((x): x is Guide => Boolean(x)).map(toItem),
+  })),
+  {
+    id: 'more',
+    heading: 'More guides',
+    intro: 'Other questions owners ask about empty homes.',
+    slugs: [],
+    guides: publishedGuides.filter((g) => !mapped.has(g.data.slug)).map(toItem),
+  },
+]
+  .map((g) => ({ ...g, guides: g.guides.filter((x) => x.href) }))
+  .filter((g) => g.guides.length > 0);
+
+const start = getGuide('what-is-home-watch');
+const startHref = start ? href(route.guide(start.data.slug)) : null;
+const count = groups.reduce((n, g) => n + g.guides.length, 0);
+const showJump = groups.length > 2;
+---
+
+<BaseLayout
+  title="Home Watch Guides for Owners of Empty Homes | Austin Managed"
+  description="Plain guides to home watch for Texas owners: what it is, what it costs, vacant home insurance and how to judge a provider. Read a guide or book a free consult."
+  breadcrumbs={[{ label: 'Learn' }]}
+  breadcrumbTone="green"
+>
+  <Hero
+    title="Home watch guides for owners of empty homes"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home, with a report after every visit. These guides answer the questions owners ask before they leave a house empty: what it costs, what insurers expect, and how to tell a good provider from a weak one."
+  >
+    {
+      startHref && start && (
+        <Tag slot="aside" hang settle size="lg" tone="stock" href={startHref} class="learn-start" tilt={-1}>
+          <p class="tag-meta">New to home watch? Start here.</p>
+          <p class="learn-start__title">{start.data.h1}</p>
+          <p class="learn-start__body">{start.data.summary}</p>
+        </Tag>
+      )
+    }
+  </Hero>
+
+  <div class="tone-stock learn">
+    {
+      showJump && (
+        <nav class="learn-jump wrap" aria-label="Guide topics">
+          <p class="learn-jump__count tnum">
+            {count} {count === 1 ? 'guide' : 'guides'} by topic:
+          </p>
+          <ul role="list">
+            {groups.map((g) => (
+              <li>
+                <a href={`#${g.id}`}>{g.heading}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )
+    }
+
+    {
+      groups.map((g) => (
+        <section id={g.id} class="learn-group" aria-labelledby={`${g.id}-heading`}>
+          <div class="wrap learn-group__inner">
+            <div class="learn-group__head">
+              <h2 id={`${g.id}-heading`}>{g.heading}</h2>
+              <p>{g.intro}</p>
+            </div>
+            <ul class="learn-list" role="list">
+              {g.guides.map((item) => (
+                <li>
+                  <h3>
+                    <a href={item.href}>
+                      <span>{item.title}</span>
+                      <Icon name="arrow-right" size="1.15rem" />
+                    </a>
+                  </h3>
+                  <p>{item.summary}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <ChecklistOffer />
+
+  <CtaBand
+    variant="closing"
+    heading="Rather talk it through?"
+    body="Book a free consult. We ask how long the house sits empty, confirm we cover your address, and suggest a visit schedule before you pay anything."
+  />
+</BaseLayout>
+
+<style>
+  :global(.learn-start) {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .learn-start__title {
+    margin: 0.35rem 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 650;
+    line-height: 1.15;
+  }
+  .learn-start__body {
+    margin: 0.6rem 0 0;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .learn-jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 1.25rem;
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-meta);
+  }
+  .learn-jump__count {
+    margin: 0;
+    color: var(--muted);
+  }
+  .learn-jump ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .learn-jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--link);
+    text-underline-offset: 0.2em;
+  }
+  .learn-group {
+    scroll-margin-top: 5rem;
+  }
+  .learn-group + .learn-group {
+    border-top: 1px solid var(--rule);
+  }
+  .learn-group__inner {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2.5rem, 2rem + 2.4vw, 4rem);
+  }
+  .learn-group__head h2 {
+    margin: 0;
+    font-size: var(--text-h2);
+    line-height: var(--text-h2--line-height);
+    text-wrap: balance;
+  }
+  .learn-group__head p {
+    margin: 0.75rem 0 0;
+    max-width: 36ch;
+    color: var(--muted);
+  }
+  .learn-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .learn-list li {
+    padding-block: 1rem 1.25rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .learn-list h3 {
+    margin: 0;
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+  .learn-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .learn-list a:hover span,
+  .learn-list a:focus-visible span {
+    text-decoration: underline;
+    text-decoration-color: var(--rail);
+    text-underline-offset: 0.2em;
+  }
+  .learn-list a :global(.icon) {
+    flex: none;
+    color: var(--rail);
+    transition: translate 200ms var(--ease-out-expo);
+  }
+  .learn-list a:hover :global(.icon) {
+    translate: 3px 0;
+  }
+  .learn-list p {
+    margin: 0.35rem 0 0;
+    max-width: 65ch;
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .learn-list a :global(.icon) {
+      transition: none;
+    }
+  }
+  @media (min-width: 56rem) {
+    .learn-group__inner {
+      grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+  }
+</style>

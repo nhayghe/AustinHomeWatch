@@ -1,0 +1,182 @@
+---
+/**
+ * /reviews/: the reviews wall (PLAN 5.5). Honest empty state until real
+ * reviews exist in src/data/reviews.ts. No review or rating schema, no
+ * placeholder quotes, no counts. The Google link renders only when
+ * GBP_REVIEW_URL is set (ReviewsWall handles it).
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import ReviewsWall from '../components/ReviewsWall.astro';
+import SampleReport from '../components/SampleReport.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { checklistItemCount } from '../data/checklist';
+import { priceRangeLabel } from '../data/plans';
+import { ROUTES, route } from '../data/site';
+import { links } from '../lib/links';
+
+const title = 'Reviews of Austin Managed Home Watch | Austin Managed';
+const description =
+  'Austin Managed Home Watch is new, so real client reviews will appear here as they come in. Until then, read the sample report and checklist, or book a consult.';
+
+const meanwhile = links([
+  {
+    href: ROUTES.whatsIncluded,
+    label: 'The visit checklist',
+    description: `All ${checklistItemCount} items a partner checks on every visit, inside and out.`,
+  },
+  {
+    href: ROUTES.pricing,
+    label: 'Plans and pricing',
+    description: `Published prices, ${priceRangeLabel}. No quote needed to see them.`,
+  },
+  {
+    href: ROUTES.about,
+    label: 'Who runs Austin Managed',
+    description: 'The founder, the partner model, and where the work stops.',
+  },
+  {
+    href: route.guide('questions-to-ask-home-watch-company'),
+    label: 'Questions to ask any home watch company',
+    description: 'Including us. A vetting list you can use on anyone.',
+  },
+  {
+    href: ROUTES.faq,
+    label: 'The FAQ',
+    description: 'Straight answers on visits, repairs, coverage and what we do not do.',
+  },
+]);
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'Reviews' }]}>
+  <Hero
+    title="Reviews of Austin Managed Home Watch"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home. Austin Managed is a new service, so there are no client reviews here yet. They will appear on this page when real clients write them."
+  />
+
+  <Section tone="stock" id="reviews">
+    <ReviewsWall showEmptyState />
+  </Section>
+
+  <Section
+    tone="paper"
+    heading="What can you check in the meantime?"
+    intro="Reviews tell you how a company behaved for someone else. Until we have them, everything that matters about the service is published for you to read."
+    id="meanwhile"
+  >
+    <div class="mw">
+      <div class="mw__report">
+        <Tag hang size="lg" tone="outline" tilt={-1} class="mw__tag">
+          <SampleReport variant="tag" />
+        </Tag>
+      </div>
+      <ul class="mw__list" role="list">
+        {
+          meanwhile.map((m) => (
+            <li>
+              <a class="mw__link" href={m.href}>
+                <span class="mw__label">
+                  {m.label} <Icon name="arrow-right" />
+                </span>
+                {m.description && <span class="mw__desc">{m.description}</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </Section>
+
+  <Section tone="stock" heading="How will reviews get here?" id="how-reviews" width="narrow">
+    <div class="how">
+      <p>
+        From clients, in their own words, with their permission. When an owner reviews us on Google or sends a review in
+        writing, it goes on this page as written.
+      </p>
+      <p>
+        We will not write reviews, borrow praise from anywhere else, or show a star rating we have not earned. An empty page
+        is more honest than a full one we made up.
+      </p>
+    </div>
+  </Section>
+
+  <CtaBand
+    variant="closing"
+    heading="Judge the service on your own house"
+    body="Book a free consult. We confirm your address is covered, walk you through the checklist and the report, and put the terms in writing before you pay anything."
+  />
+</BaseLayout>
+
+<style>
+  .mw {
+    display: grid;
+    gap: 3rem;
+  }
+  .mw__report {
+    max-width: 26rem;
+  }
+  .mw__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .mw__list li {
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .mw__link {
+    display: grid;
+    gap: 0.3rem;
+    padding-block: 1.1rem;
+    min-height: 44px;
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .mw__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+    line-height: 1.25;
+    color: var(--link);
+  }
+  .mw__label :global(.icon) {
+    transition: translate 0.25s var(--ease-out-quart);
+  }
+  .mw__link:hover .mw__label,
+  .mw__link:focus-visible .mw__label {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .mw__link:hover .mw__label :global(.icon) {
+    translate: 0.2rem 0;
+  }
+  .mw__desc {
+    color: var(--muted);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mw__label :global(.icon) {
+      transition: none;
+    }
+  }
+  @media (min-width: 60rem) {
+    .mw {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  .how p {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .how p + p {
+    margin-top: 1.1rem;
+  }
+</style>

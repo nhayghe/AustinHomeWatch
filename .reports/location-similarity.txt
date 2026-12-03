@@ -1,53 +1,161 @@
-Location similarity (main body text). Limit 0.6. Generated 2026-12-03T19:00:10.744Z.
+Location similarity (main body text). Limit 0.6. Generated 2026-12-03T19:12:39.110Z.
 
-Pages: 8
+Pages: 16
   austin               1498 words
-  cedar-park           1492 words
-  dripping-springs     1495 words
+  bee-cave             1463 words
+  cedar-park           1490 words
+  driftwood            1388 words
+  dripping-springs     1499 words
   georgetown           1487 words
-  lago-vista           1496 words
-  lakeway              1481 words
-  leander              1390 words
-  round-rock           1449 words
+  jonestown            1437 words
+  lago-vista           1494 words
+  lakeway              1483 words
+  leander              1391 words
+  liberty-hill         1374 words
+  marble-falls         1398 words
+  pflugerville         1385 words
+  round-rock           1448 words
+  spicewood            1396 words
+  west-lake-hills      1404 words
 
 Pairs, most similar first:
   pair                                         jaccard5  sequence
-  austin / cedar-park                             0.183     0.454
-  austin / georgetown                             0.184     0.450
+  austin / cedar-park                             0.181     0.452
+  austin / georgetown                             0.182     0.447
   cedar-park / lakeway                            0.182     0.445
-  cedar-park / georgetown                         0.184     0.444
-  georgetown / lakeway                            0.186     0.442
-  austin / lago-vista                             0.183     0.441
-  dripping-springs / lakeway                      0.185     0.441
-  austin / lakeway                                0.184     0.440
-  lago-vista / lakeway                            0.187     0.438
-  dripping-springs / lago-vista                   0.183     0.435
-  cedar-park / dripping-springs                   0.181     0.431
-  dripping-springs / georgetown                   0.181     0.429
-  austin / dripping-springs                       0.181     0.425
-  georgetown / lago-vista                         0.186     0.413
-  cedar-park / round-rock                         0.162     0.413
+  cedar-park / georgetown                         0.182     0.442
+  dripping-springs / lakeway                      0.186     0.441
+  georgetown / lakeway                            0.185     0.440
+  austin / lakeway                                0.184     0.439
+  liberty-hill / pflugerville                     0.171     0.439
+  austin / lago-vista                             0.183     0.439
+  lago-vista / lakeway                            0.188     0.437
+  dripping-springs / lago-vista                   0.184     0.434
+  cedar-park / dripping-springs                   0.182     0.430
+  dripping-springs / georgetown                   0.181     0.427
+  austin / dripping-springs                       0.183     0.424
+  pflugerville / west-lake-hills                  0.169     0.423
+  liberty-hill / marble-falls                     0.172     0.423
+  bee-cave / marble-falls                         0.164     0.422
+  driftwood / marble-falls                        0.174     0.422
+  marble-falls / west-lake-hills                  0.172     0.422
+  bee-cave / driftwood                            0.164     0.421
+  jonestown / marble-falls                        0.170     0.420
+  leander / liberty-hill                          0.171     0.420
+  jonestown / pflugerville                        0.165     0.420
+  driftwood / liberty-hill                        0.173     0.419
+  georgetown / pflugerville                       0.164     0.418
+  georgetown / liberty-hill                       0.168     0.417
+  marble-falls / spicewood                        0.168     0.417
+  jonestown / spicewood                           0.168     0.417
+  cedar-park / pflugerville                       0.165     0.416
+  driftwood / dripping-springs                    0.170     0.416
+  liberty-hill / west-lake-hills                  0.172     0.415
+  bee-cave / west-lake-hills                      0.160     0.414
+  bee-cave / pflugerville                         0.162     0.412
+  jonestown / west-lake-hills                     0.163     0.412
+  georgetown / lago-vista                         0.185     0.411
+  cedar-park / round-rock                         0.160     0.411
+  bee-cave / liberty-hill                         0.169     0.411
+  jonestown / lakeway                             0.165     0.411
+  marble-falls / pflugerville                     0.167     0.410
   cedar-park / lago-vista                         0.182     0.410
+  georgetown / west-lake-hills                    0.165     0.409
+  pflugerville / round-rock                       0.164     0.409
+  jonestown / lago-vista                          0.168     0.409
+  leander / pflugerville                          0.165     0.407
   georgetown / round-rock                         0.159     0.406
-  austin / round-rock                             0.162     0.406
-  leander / round-rock                            0.164     0.397
-  georgetown / leander                            0.164     0.389
-  cedar-park / leander                            0.161     0.388
-  lakeway / round-rock                            0.159     0.384
-  dripping-springs / round-rock                   0.157     0.382
-  lakeway / leander                               0.162     0.380
-  lago-vista / round-rock                         0.161     0.374
-  austin / leander                                0.161     0.372
-  dripping-springs / leander                      0.160     0.369
-  lago-vista / leander                            0.162     0.368
+  bee-cave / jonestown                            0.163     0.404
+  austin / round-rock                             0.160     0.402
+  bee-cave / lakeway                              0.163     0.402
+  driftwood / spicewood                           0.171     0.402
+  jonestown / liberty-hill                        0.171     0.401
+  driftwood / lakeway                             0.168     0.401
+  georgetown / marble-falls                       0.164     0.401
+  lakeway / west-lake-hills                       0.164     0.400
+  driftwood / jonestown                           0.167     0.398
+  austin / pflugerville                           0.158     0.398
+  georgetown / jonestown                          0.161     0.397
+  pflugerville / spicewood                        0.167     0.397
+  leander / round-rock                            0.163     0.397
+  lakeway / marble-falls                          0.167     0.396
+  austin / west-lake-hills                        0.165     0.395
+  liberty-hill / round-rock                       0.166     0.394
+  leander / spicewood                             0.167     0.393
+  bee-cave / spicewood                            0.160     0.393
+  dripping-springs / marble-falls                 0.163     0.393
+  austin / bee-cave                               0.157     0.392
+  lakeway / liberty-hill                          0.170     0.392
+  jonestown / leander                             0.165     0.392
+  dripping-springs / liberty-hill                 0.161     0.391
+  dripping-springs / spicewood                    0.161     0.391
+  cedar-park / liberty-hill                       0.162     0.390
+  cedar-park / west-lake-hills                    0.162     0.389
+  leander / west-lake-hills                       0.164     0.389
+  georgetown / leander                            0.164     0.388
+  austin / driftwood                              0.163     0.388
+  driftwood / leander                             0.166     0.387
+  bee-cave / georgetown                           0.159     0.387
+  driftwood / west-lake-hills                     0.171     0.386
+  cedar-park / leander                            0.159     0.385
+  austin / liberty-hill                           0.161     0.385
+  lago-vista / liberty-hill                       0.166     0.385
+  driftwood / georgetown                          0.164     0.384
+  lago-vista / marble-falls                       0.166     0.384
+  driftwood / pflugerville                        0.166     0.384
+  leander / marble-falls                          0.165     0.384
+  bee-cave / lago-vista                           0.158     0.383
+  lakeway / round-rock                            0.158     0.383
+  dripping-springs / pflugerville                 0.159     0.383
+  liberty-hill / spicewood                        0.168     0.383
+  lakeway / pflugerville                          0.162     0.382
+  bee-cave / dripping-springs                     0.158     0.381
+  lago-vista / west-lake-hills                    0.160     0.380
+  dripping-springs / round-rock                   0.157     0.380
+  lakeway / spicewood                             0.165     0.379
+  austin / jonestown                              0.159     0.379
+  lakeway / leander                               0.161     0.379
+  georgetown / spicewood                          0.162     0.378
+  round-rock / west-lake-hills                    0.162     0.378
+  cedar-park / spicewood                          0.160     0.378
+  driftwood / lago-vista                          0.165     0.378
+  bee-cave / round-rock                           0.158     0.376
+  driftwood / round-rock                          0.164     0.374
+  spicewood / west-lake-hills                     0.165     0.374
+  cedar-park / marble-falls                       0.161     0.374
+  lago-vista / spicewood                          0.163     0.373
+  bee-cave / cedar-park                           0.158     0.373
+  cedar-park / jonestown                          0.158     0.372
+  marble-falls / round-rock                       0.162     0.371
+  lago-vista / round-rock                         0.159     0.370
+  austin / leander                                0.159     0.370
+  dripping-springs / leander                      0.160     0.367
+  jonestown / round-rock                          0.161     0.367
+  dripping-springs / jonestown                    0.159     0.366
+  lago-vista / leander                            0.160     0.365
+  cedar-park / driftwood                          0.161     0.363
+  austin / marble-falls                           0.163     0.363
+  bee-cave / leander                              0.160     0.362
+  dripping-springs / west-lake-hills              0.160     0.358
+  lago-vista / pflugerville                       0.160     0.356
+  round-rock / spicewood                          0.161     0.353
+  austin / spicewood                              0.161     0.352
 
 Matrix (jaccard5 / sequence):
-                  austin  cedar-park dripping-sp  georgetown  lago-vista     lakeway     leander  round-rock
-austin                 -   0.18/0.45   0.18/0.42   0.18/0.45   0.18/0.44   0.18/0.44   0.16/0.37   0.16/0.41
-cedar-park     0.18/0.45           -   0.18/0.43   0.18/0.44   0.18/0.41   0.18/0.44   0.16/0.39   0.16/0.41
-dripping-sp    0.18/0.42   0.18/0.43           -   0.18/0.43   0.18/0.43   0.19/0.44   0.16/0.37   0.16/0.38
-georgetown     0.18/0.45   0.18/0.44   0.18/0.43           -   0.19/0.41   0.19/0.44   0.16/0.39   0.16/0.41
-lago-vista     0.18/0.44   0.18/0.41   0.18/0.43   0.19/0.41           -   0.19/0.44   0.16/0.37   0.16/0.37
-lakeway        0.18/0.44   0.18/0.44   0.19/0.44   0.19/0.44   0.19/0.44           -   0.16/0.38   0.16/0.38
-leander        0.16/0.37   0.16/0.39   0.16/0.37   0.16/0.39   0.16/0.37   0.16/0.38           -   0.16/0.40
-round-rock     0.16/0.41   0.16/0.41   0.16/0.38   0.16/0.41   0.16/0.37   0.16/0.38   0.16/0.40           -
+                  austin    bee-cave  cedar-park   driftwood dripping-sp  georgetown   jonestown  lago-vista     lakeway     leander liberty-hil marble-fall pflugervill  round-rock   spicewood west-lake-h
+austin                 -   0.16/0.39   0.18/0.45   0.16/0.39   0.18/0.42   0.18/0.45   0.16/0.38   0.18/0.44   0.18/0.44   0.16/0.37   0.16/0.39   0.16/0.36   0.16/0.40   0.16/0.40   0.16/0.35   0.17/0.39
+bee-cave       0.16/0.39           -   0.16/0.37   0.16/0.42   0.16/0.38   0.16/0.39   0.16/0.40   0.16/0.38   0.16/0.40   0.16/0.36   0.17/0.41   0.16/0.42   0.16/0.41   0.16/0.38   0.16/0.39   0.16/0.41
+cedar-park     0.18/0.45   0.16/0.37           -   0.16/0.36   0.18/0.43   0.18/0.44   0.16/0.37   0.18/0.41   0.18/0.44   0.16/0.39   0.16/0.39   0.16/0.37   0.17/0.42   0.16/0.41   0.16/0.38   0.16/0.39
+driftwood      0.16/0.39   0.16/0.42   0.16/0.36           -   0.17/0.42   0.16/0.38   0.17/0.40   0.17/0.38   0.17/0.40   0.17/0.39   0.17/0.42   0.17/0.42   0.17/0.38   0.16/0.37   0.17/0.40   0.17/0.39
+dripping-sp    0.18/0.42   0.16/0.38   0.18/0.43   0.17/0.42           -   0.18/0.43   0.16/0.37   0.18/0.43   0.19/0.44   0.16/0.37   0.16/0.39   0.16/0.39   0.16/0.38   0.16/0.38   0.16/0.39   0.16/0.36
+georgetown     0.18/0.45   0.16/0.39   0.18/0.44   0.16/0.38   0.18/0.43           -   0.16/0.40   0.18/0.41   0.19/0.44   0.16/0.39   0.17/0.42   0.16/0.40   0.16/0.42   0.16/0.41   0.16/0.38   0.17/0.41
+jonestown      0.16/0.38   0.16/0.40   0.16/0.37   0.17/0.40   0.16/0.37   0.16/0.40           -   0.17/0.41   0.16/0.41   0.17/0.39   0.17/0.40   0.17/0.42   0.16/0.42   0.16/0.37   0.17/0.42   0.16/0.41
+lago-vista     0.18/0.44   0.16/0.38   0.18/0.41   0.17/0.38   0.18/0.43   0.18/0.41   0.17/0.41           -   0.19/0.44   0.16/0.36   0.17/0.38   0.17/0.38   0.16/0.36   0.16/0.37   0.16/0.37   0.16/0.38
+lakeway        0.18/0.44   0.16/0.40   0.18/0.44   0.17/0.40   0.19/0.44   0.19/0.44   0.16/0.41   0.19/0.44           -   0.16/0.38   0.17/0.39   0.17/0.40   0.16/0.38   0.16/0.38   0.16/0.38   0.16/0.40
+leander        0.16/0.37   0.16/0.36   0.16/0.39   0.17/0.39   0.16/0.37   0.16/0.39   0.17/0.39   0.16/0.36   0.16/0.38           -   0.17/0.42   0.17/0.38   0.17/0.41   0.16/0.40   0.17/0.39   0.16/0.39
+liberty-hil    0.16/0.39   0.17/0.41   0.16/0.39   0.17/0.42   0.16/0.39   0.17/0.42   0.17/0.40   0.17/0.38   0.17/0.39   0.17/0.42           -   0.17/0.42   0.17/0.44   0.17/0.39   0.17/0.38   0.17/0.42
+marble-fall    0.16/0.36   0.16/0.42   0.16/0.37   0.17/0.42   0.16/0.39   0.16/0.40   0.17/0.42   0.17/0.38   0.17/0.40   0.17/0.38   0.17/0.42           -   0.17/0.41   0.16/0.37   0.17/0.42   0.17/0.42
+pflugervill    0.16/0.40   0.16/0.41   0.17/0.42   0.17/0.38   0.16/0.38   0.16/0.42   0.16/0.42   0.16/0.36   0.16/0.38   0.17/0.41   0.17/0.44   0.17/0.41           -   0.16/0.41   0.17/0.40   0.17/0.42
+round-rock     0.16/0.40   0.16/0.38   0.16/0.41   0.16/0.37   0.16/0.38   0.16/0.41   0.16/0.37   0.16/0.37   0.16/0.38   0.16/0.40   0.17/0.39   0.16/0.37   0.16/0.41           -   0.16/0.35   0.16/0.38
+spicewood      0.16/0.35   0.16/0.39   0.16/0.38   0.17/0.40   0.16/0.39   0.16/0.38   0.17/0.42   0.16/0.37   0.16/0.38   0.17/0.39   0.17/0.38   0.17/0.42   0.17/0.40   0.16/0.35           -   0.16/0.37
+west-lake-h    0.17/0.39   0.16/0.41   0.16/0.39   0.17/0.39   0.16/0.36   0.17/0.41   0.16/0.41   0.16/0.38   0.16/0.40   0.16/0.39   0.17/0.42   0.17/0.42   0.17/0.42   0.16/0.38   0.16/0.37           -

@@ -16,7 +16,7 @@ import { join } from 'node:path';
 import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 import { startServer } from './preview-server.mjs';
-import { requireDist, writeReport } from './lib/html.mjs';
+import { DIST, requireDist, writeReport } from './lib/html.mjs';
 
 requireDist();
 const paths = process.argv.slice(2).filter((a) => a.startsWith('/'));
@@ -46,7 +46,7 @@ if (!chromePath) {
 }
 process.env.CHROME_PATH = chromePath;
 
-const server = startServer({ port: 0, quiet: true });
+const server = startServer({ port: 0, quiet: true, root: DIST });
 await new Promise((r) => server.once('listening', r));
 const origin = `http://127.0.0.1:${server.address().port}`;
 

@@ -1,0 +1,464 @@
+---
+/**
+ * /join-our-team/: provider recruiting (PLAN 5.5). Persuade mode, aimed at
+ * experienced home watch operators, home inspectors and concierge operators.
+ * Rules: insurance appears ONLY as what we ask of providers who apply
+ * (CONVENTIONS section 1 (d)); never a statement about Austin Managed's own
+ * coverage. No pay rates, no route or client counts, no hiring urgency.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Tag from '../components/Tag.astro';
+import HookRail from '../components/HookRail.astro';
+import Icon from '../components/Icon.astro';
+import Faq from '../components/Faq.astro';
+import ProviderForm from '../components/forms/ProviderForm.astro';
+import { checklistItemCount } from '../data/checklist';
+import { ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+const title = 'Join Our Team: Austin Home Watch Partners | Austin Managed';
+const description =
+  'Experienced home watch operators, inspectors and concierge pros: do visits in the Austin area to one checklist and one report. Apply to partner with us today.';
+
+const checklistPage = href(ROUTES.whatsIncluded);
+const reportsPage = href(ROUTES.reports);
+const areasPage = href(ROUTES.serviceAreas);
+
+const standards = [
+  {
+    ask: 'A background check before your first visit',
+    why: 'Owners hand over access to a house they cannot see. They should know the person walking through it has been checked.',
+  },
+  {
+    ask: 'Your own liability insurance',
+    why: 'We ask every provider who applies to carry their own liability insurance for the work they do. The application asks whether you carry it today.',
+  },
+  {
+    ask: 'Discipline with the reporting app',
+    why: 'Every visit is logged in the app as you go: timestamped, GPS-verified photos of each item, and plain notes on anything off. If it is not in the report, the owner cannot see it.',
+  },
+  {
+    ask: 'The one checklist, every visit',
+    why: `The same ${checklistItemCount} items, inside and out, in the same order, whether the house looks fine from the driveway or not.`,
+  },
+];
+
+const steps = [
+  { title: 'Send the application', body: 'Tell us where you can cover, what you have done before, and how to reach you.' },
+  { title: 'We talk', body: 'A conversation about your area, your experience, how you work and how we work.' },
+  {
+    title: 'Checks and paperwork',
+    body: 'A background check and a written agreement, both done before you visit any house under the Austin Managed name.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is this a job?',
+    a: 'No. Partners are independent operators who contract with Austin Managed to do visits. You run your own business; we bring the clients, the checklist and the report format.',
+  },
+  {
+    q: 'Do I need to have done home watch before?',
+    a: 'Not necessarily. Home inspectors, concierge and property care operators, and people from the trades often have exactly the eye this work needs. Tell us what you have done in the application.',
+  },
+  {
+    q: 'Do I need my own insurance?',
+    a: 'We ask every provider who applies to carry their own liability insurance for their work. The application asks whether you carry it today, so we can talk about it on the first call.',
+  },
+  {
+    q: 'How much does it pay?',
+    a: 'We do not publish rates. We talk through rates and scheduling directly with each partner before any agreement is signed.',
+  },
+  {
+    q: 'Which areas do you need covered?',
+    a: 'The Austin metro, Lake Travis and the near Hill Country. Tell us every area you can reach on a regular schedule, even if it is only one or two towns.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'Join Our Team' }]}>
+  <Hero
+    title="Do home watch visits with Austin Managed"
+    lede="Home watch is a scheduled visual inspection of an unoccupied home. Austin Managed brings the owners, the checklist and the report format. Experienced local operators do the visits, under one standard."
+    primaryHref="#apply"
+    primaryLabel="Apply to Partner With Us"
+    secondaryHref={null}
+    trust={false}
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="jt-tag" tilt={-1}>
+      <p class="tag-title">How the work is split</p>
+      <dl class="jt-tag__list">
+        <div>
+          <dt>You</dt>
+          <dd>Drive to the house, walk it to the checklist, and file the report in the app.</dd>
+        </div>
+        <div>
+          <dt>Austin Managed</dt>
+          <dd>Finds the owners, handles billing, sends the reports and coordinates repairs.</dd>
+        </div>
+        <div>
+          <dt>The owner</dt>
+          <dd>Reads the report after every visit, and approves any repair.</dd>
+        </div>
+      </dl>
+    </Tag>
+  </Hero>
+
+  <Section tone="stock" heading="Who do we work with?" id="who">
+    <div class="who">
+      <div class="who__text">
+        <p class="lead">People who already know what an empty house looks like when something is wrong.</p>
+        <p>
+          We contract with independent local operators. Some already run a home watch business and want more owners on
+          their route without doing the marketing. Some are home inspectors with room in their week. Some run concierge or
+          property care businesses and already have owners asking them to look in on a house.
+        </p>
+        <p>
+          What they share matters more than the title: they show up on schedule, they notice small things, and they write
+          down what they saw in a way an owner three states away can understand.
+        </p>
+      </div>
+      <HookRail layout="flow" gap="loose" label="The operators we contract with" class="who__rail">
+        <Tag as="li" hang size="md" tone="outline">
+          <span class="tag-title">Home watch operators</span>
+          <span class="tag-meta">Already doing the work, want more owners</span>
+        </Tag>
+        <Tag as="li" hang size="sm" tone="outline">
+          <span class="tag-title">Home inspectors</span>
+          <span class="tag-meta">A trained eye, room in the week</span>
+        </Tag>
+        <Tag as="li" hang size="md" tone="green">
+          <span class="tag-title">Concierge and property care</span>
+          <span class="tag-meta">Owners already ask you to look in</span>
+        </Tag>
+      </HookRail>
+    </div>
+  </Section>
+
+  <Section
+    tone="paper"
+    heading="What do we ask of every partner?"
+    intro="Owners trust the Austin Managed name with a house they cannot see. These standards are how that trust holds, whoever does the visit."
+    id="standards"
+  >
+    <dl class="std">
+      {
+        standards.map((s) => (
+          <div class="std__row">
+            <dt>
+              <Icon name="check" class="std__icon" />
+              <span>{s.ask}</span>
+            </dt>
+            <dd>{s.why}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="std__links">
+      {
+        checklistPage && (
+          <a class="link-arrow" href={checklistPage}>
+            Read the checklist <Icon name="arrow-right" />
+          </a>
+        )
+      }
+      {
+        reportsPage && (
+          <a class="link-arrow" href={reportsPage}>
+            See what a finished report looks like <Icon name="arrow-right" />
+          </a>
+        )
+      }
+    </p>
+  </Section>
+
+  <Section tone="green" heading="What does Austin Managed handle?" id="handle">
+    <div class="handle">
+      <p class="lead handle__lead">The parts of the business that are not the visit.</p>
+      <ul class="handle__list" role="list">
+        <li>
+          <strong>Finding owners.</strong> The website, the consults, and referrals from agents, attorneys and other
+          professionals.
+        </li>
+        <li>
+          <strong>Billing.</strong> Owners pay Austin Managed. You do not chase invoices.
+        </li>
+        <li>
+          <strong>The owner relationship.</strong> Questions, schedule changes and bad news go through us.
+        </li>
+        <li>
+          <strong>Repairs.</strong> When a visit flags something, we line up a licensed vendor with the owner’s approval.
+        </li>
+        <li>
+          <strong>The standard.</strong> One checklist and one report format, so every owner gets the same thing.
+        </li>
+      </ul>
+    </div>
+  </Section>
+
+  <Section tone="stock" heading="How does applying work?" id="process">
+    <ol class="steps" role="list">
+      {
+        steps.map((s, i) => (
+          <li class="steps__item">
+            <span class="steps__num tnum" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <section class="apply tone-green" id="apply" aria-labelledby="apply-heading">
+    <div class="wrap apply__inner">
+      <div class="apply__intro">
+        <h2 id="apply-heading">Apply to partner with us</h2>
+        <p>
+          A few questions about where you work and what you have done. We read every application, and if your area and
+          experience fit, we will reach out to talk.
+        </p>
+        {
+          areasPage && (
+            <p>
+              <a class="link-arrow" href={areasPage}>
+                See the areas we serve <Icon name="arrow-right" />
+              </a>
+            </p>
+          )
+        }
+      </div>
+      <div class="apply__form">
+        <div class="apply__card tone-paper">
+          <span class="apply__eyelet" aria-hidden="true"></span>
+          <ProviderForm id="provider-apply" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} heading="Questions providers ask" tone="paper" />
+</BaseLayout>
+
+<style>
+  :global(.jt-tag) {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .jt-tag__list {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.85rem;
+  }
+  .jt-tag__list div {
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--rule);
+  }
+  .jt-tag__list dt {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--text-h4);
+    line-height: 1.2;
+  }
+  .jt-tag__list dd {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+
+  /* Who */
+  .who {
+    display: grid;
+    gap: 3rem;
+  }
+  .who__text {
+    max-width: 62ch;
+  }
+  .who__text p {
+    margin: 0;
+  }
+  .who__text p + p {
+    margin-top: 1.1rem;
+  }
+  @media (min-width: 64rem) {
+    .who {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(3rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .who :global(.who__rail) {
+      margin-top: 0.5rem;
+    }
+  }
+
+  /* Standards */
+  .std {
+    margin: 0;
+    max-width: 62rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .std__row {
+    display: grid;
+    gap: 0.5rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .std dt {
+    display: flex;
+    gap: 0.7rem;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+    line-height: 1.25;
+  }
+  .std dt :global(.std__icon) {
+    flex: none;
+    translate: 0 0.15em;
+    color: var(--rail);
+  }
+  .std dd {
+    margin: 0;
+    max-width: 58ch;
+  }
+  .std__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 2rem 0 0;
+  }
+  @media (min-width: 52rem) {
+    .std__row {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: 2.5rem;
+      align-items: baseline;
+    }
+  }
+
+  /* Handle */
+  .handle {
+    display: grid;
+    gap: 2rem;
+  }
+  .handle__lead {
+    margin: 0;
+    max-width: 24ch;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    line-height: 1.25;
+  }
+  .handle__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    max-width: 60ch;
+  }
+  .handle__list li {
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .handle__list li:first-child {
+    padding-top: 0;
+  }
+  @media (min-width: 64rem) {
+    .handle {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+  }
+
+  /* Steps */
+  .steps {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .steps__item {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .steps__num {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+  }
+  .steps h3 {
+    margin: 0.35rem 0 0.4rem;
+    font-size: var(--text-h4);
+  }
+  .steps p {
+    margin: 0;
+    max-width: 34em;
+  }
+  @media (min-width: 52rem) {
+    .steps {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 3rem);
+      border-top: 1px solid var(--rail);
+      padding-top: 1.75rem;
+    }
+    .steps__item {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Apply */
+  .apply__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(3rem, 2.4rem + 3vw, 5.5rem);
+  }
+  .apply__intro h2 {
+    margin: 0;
+    color: var(--color-stock-50);
+  }
+  .apply__intro p {
+    margin: 1rem 0 0;
+    max-width: 40ch;
+    color: var(--color-stock-100);
+  }
+  .apply__form {
+    filter: drop-shadow(0 10px 18px rgb(8 20 16 / 0.35));
+  }
+  .apply__card {
+    position: relative;
+    padding: 2.25rem clamp(1rem, 0.6rem + 2vw, 2.5rem) clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    clip-path: polygon(1.5rem 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%, 0 1.5rem);
+  }
+  .apply__eyelet {
+    position: absolute;
+    top: 0.7rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--color-cabinet-800);
+    box-shadow: 0 0 0 3px var(--color-brass-400);
+  }
+  .apply__form :global(.field) {
+    align-content: start;
+  }
+  @media (min-width: 64rem) {
+    .apply__inner {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: start;
+    }
+  }
+</style>
