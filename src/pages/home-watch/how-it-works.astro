@@ -1,0 +1,419 @@
+---
+/**
+ * A3. /home-watch/how-it-works/ (PLAN 5.1). PK: home watch services near me
+ * (supporting, process intent). Four steps, what we need from the owner,
+ * the first-visit timeline, a sample month (proof) > mid CTA, FAQ, closing.
+ * Undecided terms (key handling, alarm calls, response times) are not
+ * asserted: they are confirmed in writing at the consult.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Tag from '../../components/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import SafeLink from '../../components/SafeLink.astro';
+import SampleReport from '../../components/SampleReport.astro';
+import CoverageNote from '../../components/CoverageNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { ROUTES, TERMS_AT_CONSULT } from '../../data/site';
+import { ADD_ON_FROM } from '../../data/plans';
+import { checklistItemCount } from '../../data/checklist';
+import { links } from '../../lib/links';
+import { service } from '../../lib/schema';
+
+const title = 'How Home Watch Works, Consult to Report | Austin Managed';
+const description =
+  'How home watch services near you work: a free consult, a walkthrough, visits on your schedule and a photo report after each one. Book a free consult today.';
+
+const steps = [
+  {
+    title: 'Consult, walkthrough and setup',
+    body: [
+      'It starts with a free consult. We confirm that a vetted local partner can reach your address on your schedule, and we learn the house: its age, its systems, where the water heater and the shutoff are, whether there is a pool, a well or septic.',
+      `The first visit is the walkthrough. Your house is checked against all ${checklistItemCount} items and photographed as you left it, so every later visit has something to compare against.`,
+    ],
+  },
+  {
+    title: 'A schedule that fits the house',
+    body: [
+      'You pick monthly, twice a month or weekly, based on how long the house sits empty and what your insurance agent tells you. Visits land on a regular rhythm so gaps between them stay even.',
+    ],
+  },
+  {
+    title: 'Visits and reports',
+    body: [
+      'Each visit runs the same checklist, inside and out. When it is done, you get a timestamped, GPS-verified photo report on your phone and in your email, after every visit.',
+      'Most reports say everything is as you left it. That is the point.',
+    ],
+  },
+  {
+    title: 'When something is wrong',
+    body: [
+      'A problem is flagged at the top of the report with a photo, and you are notified. You set the contact order at setup: you first, then a backup person, then any vendors you already use.',
+      'If it needs a repair, we coordinate a licensed vendor visit with your approval and photograph the result on the next visit. We do not do trade work ourselves.',
+    ],
+  },
+];
+
+const needs = [
+  { icon: 'key', title: 'A way in', body: 'How keys or codes are handed over and held is agreed in writing at the consult.' },
+  { icon: 'alert', title: 'Alarm details', body: 'Your alarm company, the code, and how you want the panel left.' },
+  { icon: 'mail', title: 'Your contact order', body: 'You, a backup person nearby, and the order to try them.' },
+  { icon: 'home', title: 'Vendors you trust', body: 'Your plumber, HVAC company or pool service, if you have them. If not, we coordinate licensed ones.' },
+  { icon: 'thermometer', title: 'How you left it', body: 'Thermostat settings, water on or off, lamps and timers, and anything else you want kept as is.' },
+  { icon: 'doc', title: 'Your policy rules', body: 'What your insurance agent said about vacancy and how often checks should happen.' },
+] as const;
+
+const timeline = [
+  { when: 'The consult', what: 'We confirm coverage for your address, talk through the house, and you choose a plan. No payment yet.' },
+  { when: 'Terms in writing', what: `${TERMS_AT_CONSULT} You read them before you agree to anything.` },
+  { when: 'The walkthrough visit', what: 'The whole checklist, with a baseline set of photos of your house as you left it.' },
+  { when: 'The first report', what: 'Sent after the visit. Read it and tell us anything to add to your notes.' },
+  { when: 'Every visit after that', what: 'The same list, the same report format, on the schedule you picked.' },
+];
+
+const month = [
+  { day: 'Week 1', title: 'Regular visit', body: 'Every item checked. Report: all clear, thermostat holding 78°F, water heater pan dry.' },
+  { day: 'Week 2', title: 'Hail moves through', body: `You ask for a post-storm check, an add-on from $${ADD_ON_FROM}. Roofline, gutters and windows photographed from the ground. Nothing broken.` },
+  { day: 'Week 3', title: 'Regular visit, one flag', body: 'Water standing in the pan under the attic air handler. Flagged with a photo, you are notified, and a licensed HVAC visit is coordinated once you approve.' },
+  { day: 'Week 4', title: 'The fix, on record', body: 'The vendor clears the drain line. The next visit photographs the pan dry, and the report says so.' },
+];
+
+const faqs = [
+  {
+    q: 'Do I need to be in Austin for the consult?',
+    a: 'No. The consult works from wherever you are. We talk through the house on the call, and we confirm coverage for your specific address before any payment.',
+  },
+  {
+    q: 'How do you get into the house?',
+    a: `That is agreed at the consult and written into your terms: how a key or code is handed over, where it is kept and who can use it. ${TERMS_AT_CONSULT}`,
+  },
+  {
+    q: 'Can I change my schedule while I am away?',
+    a: 'Tell us your dates and what changed. Plan changes and how they are handled are part of the terms you get in writing at the consult, before service starts.',
+  },
+  {
+    q: 'What if I already have a plumber or a pool service?',
+    a: 'Good. Give us their details at setup and we will coordinate with them first. If you do not have one, we coordinate a licensed vendor, and you approve the visit before it happens.',
+  },
+];
+
+const related = links([
+  { href: ROUTES.whatsIncluded, label: 'The full checklist', description: `All ${checklistItemCount} items a visit covers.` },
+  { href: ROUTES.reports, label: 'The sample report', description: 'What lands on your phone after a visit.' },
+  { href: ROUTES.pricing, label: 'Plans and pricing', description: 'Monthly, twice a month, or weekly.' },
+  { href: ROUTES.serviceAreas, label: 'Service areas', description: 'Where we provide home watch around Austin.' },
+]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Home Watch', href: ROUTES.pillar }, { label: 'How It Works' }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Home watch visits', description, path: ROUTES.howItWorks })]}
+>
+  <Hero
+    title="How home watch works, from the first call to every report"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home. Here is how our home watch services run near you, step by step, and what we need from you to start."
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="hw-hero-tag">
+      <p class="tag-title">Before the first visit</p>
+      <ul class="hw-check" role="list">
+        <li><Icon name="check" /><span>Your address confirmed as covered</span></li>
+        <li><Icon name="check" /><span>Your house, systems and quirks on file</span></li>
+        <li><Icon name="check" /><span>A visit schedule you chose</span></li>
+        <li><Icon name="check" /><span>The terms in writing, read by you</span></li>
+      </ul>
+      <p class="hw-hero-tag__note">Nothing is charged before this.</p>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" heading="The four steps" id="steps">
+    <ol class="hw-steps" role="list">
+      {
+        steps.map((s, i) => (
+          <li>
+            <span class="hw-steps__n tnum" aria-hidden="true">{i + 1}</span>
+            <div>
+              <h3>
+                <span class="visually-hidden">Step {i + 1}: </span>
+                {s.title}
+              </h3>
+              {s.body.map((p) => <p>{p}</p>)}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section heading="What do we need from you?" intro="Most of this comes up naturally at the consult. Having it ready makes setup quicker." id="from-you">
+    <dl class="hw-needs">
+      {
+        needs.map((n) => (
+          <div>
+            <dt>
+              <Icon name={n.icon} />
+              <span>{n.title}</span>
+            </dt>
+            <dd>{n.body}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section tone="stock-deep" heading="What happens before the first visit?" id="timeline">
+    <div class="hw-timeline-wrap">
+      <ol class="hw-timeline" role="list">
+        {
+          timeline.map((t) => (
+            <li>
+              <p class="hw-timeline__when">{t.when}</p>
+              <p class="hw-timeline__what">{t.what}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <CoverageNote class="hw-coverage" />
+    </div>
+  </Section>
+
+  <Section tone="green" heading="What does a month of home watch look like?" id="sample-month">
+    <div class="hw-month">
+      <div>
+        <p class="hw-month__intro">
+          An example month on the twice-a-month plan, with one storm and one problem. It matches the fictional sample report,
+          so you can see the flagged item for yourself.
+        </p>
+        <ol class="hw-month__list" role="list">
+          {
+            month.map((m) => (
+              <li>
+                <p class="hw-month__day">{m.day}</p>
+                <h3>{m.title}</h3>
+                <p>{m.body}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div class="hw-month__phone">
+        <SampleReport variant="phone" />
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand variant="mid" />
+
+  <Faq items={faqs} tone="paper" />
+
+  <Section heading="Keep reading" id="more">
+    <Prose class="hw-more">
+      <p>
+        New to the idea? Start with <SafeLink href={ROUTES.pillar}>what home watch services are</SafeLink> and who they suit.
+      </p>
+    </Prose>
+    <RelatedLinks heading="" items={related} />
+  </Section>
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.hw-hero-tag) {
+    max-width: 22rem;
+  }
+  .hw-check {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    font-size: var(--text-meta);
+    color: var(--color-ink-900);
+  }
+  .hw-check li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.55rem;
+    align-items: start;
+  }
+  .hw-check :global(.icon) {
+    margin-top: 0.2rem;
+    color: var(--color-cabinet-600);
+  }
+  .hw-hero-tag__note {
+    margin: 1rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-stock-300);
+    font-size: var(--text-fine);
+    color: var(--color-ink-600);
+  }
+  .hw-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0;
+    max-width: 62rem;
+  }
+  .hw-steps li {
+    display: grid;
+    grid-template-columns: 3rem minmax(0, 1fr);
+    gap: 1rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .hw-steps__n {
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-cabinet-700);
+  }
+  .hw-steps h3 {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+  .hw-steps p {
+    margin: 0.75rem 0 0;
+    max-width: 64ch;
+  }
+  .hw-needs {
+    margin: 0;
+    display: grid;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule-strong);
+  }
+  .hw-needs div {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hw-needs dt {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+    font-weight: 700;
+  }
+  .hw-needs dt :global(.icon) {
+    color: var(--color-cabinet-600);
+  }
+  .hw-needs dd {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    max-width: 50ch;
+  }
+  .hw-timeline-wrap {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .hw-timeline {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+  }
+  .hw-timeline li {
+    position: relative;
+    padding: 0 0 1.6rem 1.75rem;
+    border-left: 2px solid var(--rail);
+  }
+  .hw-timeline li:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+  .hw-timeline li::before {
+    content: '';
+    position: absolute;
+    left: -0.5rem;
+    top: 0.3rem;
+    width: 0.875rem;
+    height: 0.875rem;
+    border-radius: 50%;
+    background: var(--ground);
+    border: 2px solid var(--rail);
+  }
+  .hw-timeline__when {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .hw-timeline__what {
+    margin: 0.35rem 0 0;
+    max-width: 56ch;
+    color: var(--muted);
+  }
+  .hw-month {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .hw-month__intro {
+    margin: 0 0 2rem;
+    max-width: 52ch;
+    font-size: var(--text-lead);
+    color: var(--color-stock-100);
+  }
+  .hw-month__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .hw-month__list li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    column-gap: 1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .hw-month__day {
+    grid-row: span 2;
+    margin: 0;
+    font-size: var(--text-meta);
+    color: var(--color-brass-300);
+  }
+  .hw-month__list h3 {
+    margin: 0;
+    font-size: var(--text-h4);
+  }
+  .hw-month__list p:not(.hw-month__day) {
+    margin: 0.35rem 0 0;
+    max-width: 54ch;
+  }
+  .hw-month__phone {
+    width: 100%;
+    max-width: 23rem;
+    justify-self: center;
+  }
+  :global(.hw-more) {
+    margin-bottom: 1.5rem;
+  }
+  @media (min-width: 48rem) {
+    .hw-needs {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hw-steps li {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .hw-timeline-wrap {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .hw-month {
+      grid-template-columns: minmax(0, 1fr) 23rem;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+</style>

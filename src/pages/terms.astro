@@ -1,15 +1,102 @@
 ---
-/** Shell only. The real terms are written in Phase 1 (see CHECKPOINT.md). */
+/**
+ * /terms/: website terms of use only. Home watch service is governed by a
+ * separate written service agreement (PLAN 11 item 9). Do not add contract,
+ * cancellation, liability or guarantee terms here.
+ */
 import LegalShell from '../components/LegalShell.astro';
-import { TERMS_AT_CONSULT } from '../data/site';
+import { config } from '../config';
+import { plans, ADD_ON_FROM } from '../data/plans';
+import { ROUTES, SITE, TERMS_AT_CONSULT } from '../data/site';
+import { href } from '../lib/links';
+
+const contact = href(ROUTES.contact);
+const privacy = href(ROUTES.privacy);
+const reports = href(ROUTES.reports);
+const planList = plans.map((p) => `$${p.price} a month (${p.visits.toLowerCase()})`);
 ---
 
+{/*
+  LEGAL REVIEW: a Texas attorney should review these terms before public
+  launch (PLAN section 11 item 9). They cover use of the website only; the
+  client service agreement is a separate document.
+*/}
+
 <LegalShell
-  heading="Terms"
+  heading="Terms of use"
   title="Website Terms of Use | Austin Managed Home Watch, Austin TX"
-  description="Read the terms for using the Austin Managed Home Watch website. Service terms for home watch clients are confirmed in writing at the consult, before service."
+  description="Read the terms for using the Austin Managed Home Watch website. The home watch service itself is set out in a separate written agreement at the consult."
+  updated={new Date('2026-12-03')}
 >
   <p>
-    We are writing the terms for using this website now. {TERMS_AT_CONSULT}
+    These terms cover your use of {SITE.domain}, the website of {SITE.name}. By using the site, you agree to them. They
+    are written in plain language on purpose.
+  </p>
+
+  <h2>The information here is general</h2>
+  <p>
+    The guides, checklists and answers on this site are general information about looking after an empty house in
+    Texas. They are not legal, insurance or tax advice, and they are not a promise about your particular house. For
+    questions about your policy, ask your insurance agent. For questions about an estate or a contract, ask your
+    attorney.
+  </p>
+
+  <h2>The service has its own written agreement</h2>
+  <p>
+    Nothing on this site signs you up for home watch or creates a service contract. Home watch service from Austin
+    Managed is governed by a separate written service agreement. {TERMS_AT_CONSULT} If anything on this site differs
+    from your signed agreement, the agreement is what applies.
+  </p>
+
+  <h2>Prices</h2>
+  <p>
+    The prices shown on this site are our current plan prices: {planList.join(', ')}, with add-ons from ${ADD_ON_FROM}.
+    The price in your signed service agreement is the one that applies to you.
+  </p>
+
+  <h2>Service areas</h2>
+  <p>
+    A town listed on this site is one we work in. It does not mean every address in it is covered. Coverage is
+    confirmed for your specific address at the consult, before any payment.
+  </p>
+
+  <h2>The sample report is fictional</h2>
+  <p>
+    The {reports ? <a href={reports}>sample visit report</a> : 'sample visit report'} and any example visits on this
+    site are made up to show the format. The address, names, times and findings in them are not a real client's house.
+  </p>
+
+  <h2>Using the forms</h2>
+  <p>
+    When you send a form, please give accurate details and only send someone else's details if they have agreed. How we
+    handle what you send is explained in the {privacy ? <a href={privacy}>privacy policy</a> : 'privacy policy'}.
+  </p>
+
+  <h2>Our content</h2>
+  <p>
+    The text, checklists, sample report and design of this site belong to {SITE.name}. You are welcome to print or
+    share a page for your own use, such as sending the checklist to a family member. Please do not copy the site or
+    republish its content as your own.
+  </p>
+
+  <h2>Links to other sites</h2>
+  <p>
+    Some pages link to other websites. We do not control them and are not responsible for what they say or do.
+  </p>
+
+  <h2>Keeping the site accurate</h2>
+  <p>
+    We work to keep this site correct and up to date, but it is provided as it is, and pages can be out of date or
+    have mistakes. If you spot one, please tell us.
+  </p>
+
+  <h2>Changes and questions</h2>
+  <p>
+    We may update these terms. The date at the top shows the latest version. Questions are welcome through the
+    {' '}{contact ? <a href={contact}>contact page</a> : 'contact page'}{config.email && (
+      <>
+        {' '}or by email to <a href={`mailto:${config.email}`}>{config.email}</a>
+      </>
+    )}.
   </p>
 </LegalShell>

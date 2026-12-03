@@ -8,7 +8,7 @@ import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-export const DIST = join(ROOT, 'dist');
+export const DIST = process.env.DIST_DIR ? (process.env.DIST_DIR.startsWith('/') ? process.env.DIST_DIR : join(ROOT, process.env.DIST_DIR)) : join(ROOT, 'dist');
 export const REPORTS = join(ROOT, '.reports');
 export const SITE = 'https://austinmanaged.com';
 
@@ -66,7 +66,7 @@ export function decode(s) {
 }
 
 export function stripTags(html) {
-  return decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
+  return decode(html.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').replace(/ ([.,;:!?)])/g, '$1').replace(/\( /g, '(').trim();
 }
 
 /** Visible body text: no head, scripts, styles, svg <title>/<defs>. */

@@ -1,0 +1,302 @@
+---
+/**
+ * A7. /home-watch/vs-house-sitter/ (PLAN 5.1). PK: home watch vs house
+ * sitting. Honest comparison table (stacks at phone width), when a house
+ * sitter IS the right call, when home watch wins. No sitter prices (none in
+ * the research). Insurance text is about the owner's own policy only.
+ * Schema: Service + FAQPage.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Tag from '../../components/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import SafeLink from '../../components/SafeLink.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import CompareTable from '../../components/pillar-a/CompareTable.astro';
+import { ROUTES, route } from '../../data/site';
+import { priceRangeLabel } from '../../data/plans';
+import { service } from '../../lib/schema';
+
+const title = 'Home Watch vs House Sitting, Compared | Austin Managed';
+const description =
+  'Home watch vs house sitting: who is in your house, what it costs, what you get back, and when a sitter is the better call. Compare, then book a free consult.';
+
+const rows = [
+  {
+    label: 'Who is in your house',
+    cells: ['Nobody between visits. A vetted partner during each scheduled visit.', 'The sitter, day and night, and sometimes their guests.'],
+  },
+  {
+    label: 'Cost',
+    cells: [`A flat monthly plan, ${priceRangeLabel}.`, 'Varies widely. Some sitters charge by the night or month; some stay in exchange for free rent.'],
+  },
+  {
+    label: 'What you get back',
+    cells: ['A timestamped, GPS-verified photo report after every visit.', 'Whatever the sitter sends. Often texts and photos when you ask.'],
+  },
+  {
+    label: 'Accountability',
+    cells: ['The same published checklist, every visit, in writing.', 'Depends on the person. Great sitters are great; there is no checklist by default.'],
+  },
+  {
+    label: 'When something breaks',
+    cells: ['Flagged with a photo, you are notified, a licensed vendor is coordinated with your approval.', 'The sitter calls you, or handles it their own way.'],
+  },
+  {
+    label: 'Pets and plants',
+    cells: ['No pet care. Houseplants are not on the checklist.', '**Yes.** This is what sitters are for.'],
+  },
+  {
+    label: 'Lived-in look',
+    cells: ['Mail and packages collected, timers checked. The house is still empty.', '**Yes.** Lights, a car in the drive, trash out on the right day.'],
+  },
+  {
+    label: 'Wear on the house',
+    cells: ['Close to none. Nobody cooks, showers or sleeps there.', 'Normal living: your kitchen, beds, utilities and water.'],
+  },
+  {
+    label: 'Long absences',
+    cells: ['Built for months empty, on a schedule you set.', 'Harder to arrange for months at a time; the sitter has a life too.'],
+  },
+  {
+    label: 'Your insurance',
+    cells: [
+      'Nobody lives there, so your policy\'s vacancy terms may apply. Ask your agent how vacancy is treated and how often they want it checked.',
+      'Someone living there may change how your policy sees the house. Ask your agent, and ask the sitter what coverage they carry.',
+    ],
+  },
+];
+
+const sitterWins = [
+  { title: 'You have pets', body: 'Dogs, cats, horses or chickens need daily care. Home watch does not feed, walk or medicate animals. A sitter or a pet sitter is the right answer.' },
+  { title: 'Your plants or garden need daily water', body: 'A vegetable garden in July, or a house full of plants, needs someone there every day, not on a visit schedule.' },
+  { title: 'You want the house to look lived in', body: 'A car in the drive and lights on at night say someone is home. A sitter is the only way to get that for real.' },
+  { title: 'Someone you trust is available', body: 'A grown child home from college, a friend between leases, a neighbor who wants the quiet. If you trust them and they are reliable, that is a good setup.' },
+];
+
+const watchWins = [
+  'The house sits empty for weeks or months, with no pets',
+  'You want a written, dated record for your insurance agent, an estate or a listing',
+  'You would rather nobody lived in your space, used your kitchen or slept in your beds',
+  'It is a second home that is empty between your own trips',
+  'You want problems found early and the repair coordinated, not just reported',
+  'You want the same checklist every time, whoever walks the house',
+];
+
+const faqs = [
+  {
+    q: 'Is home watch cheaper than a house sitter?',
+    a: `Sometimes, sometimes not. House sitting rates vary from paid nightly rates to a free stay in exchange for the job. Our plans are ${priceRangeLabel}, flat. Compare what you get back, not only the price.`,
+  },
+  {
+    q: 'Does a house sitter make my house "occupied" for insurance?',
+    a: 'It might, and it might not. Many policies have their own definitions of vacant and unoccupied. **Ask your agent** before you decide, and get the answer in writing if it matters to your coverage.',
+  },
+  {
+    q: 'Can home watch look after my pets?',
+    a: 'No. Home watch is a visual inspection of an empty house. We do not feed, walk or care for animals. If you have pets, you need a sitter or a pet sitter.',
+  },
+  {
+    q: 'Can I use both?',
+    a: 'Yes. Some owners use a sitter while the pets are home and switch to home watch for the months the house is fully empty. If a sitter is living there full time, you probably do not need home watch too.',
+  },
+  {
+    q: 'What about a neighbor who checks in?',
+    a: 'A reliable neighbor is a real option. Give them our [free checklist](/get-the-checklist/) so they know what to look at. Home watch makes sense when you want it on a schedule, in writing, every time.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Home Watch', href: ROUTES.pillar }, { label: 'Home Watch vs House Sitting' }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Home watch compared with house sitting', description, path: ROUTES.vsHouseSitter })]}
+>
+  <Hero
+    title="Home watch vs house sitting: which one does your house need?"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home. House sitting puts a person in it. Both are good answers to different questions. Here is an honest comparison, from a company that only does one of them."
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="vs-hero-tag">
+      <p class="tag-title">The short version</p>
+      <dl class="vs-short">
+        <div>
+          <dt>Pets, plants, a lived-in look</dt>
+          <dd>A house sitter</dd>
+        </div>
+        <div>
+          <dt>An empty house, checked and on record</dt>
+          <dd>Home watch</dd>
+        </div>
+      </dl>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" heading="Home watch and house sitting, side by side" id="compare">
+    <CompareTable
+      caption="Home watch compared with a house sitter"
+      columns={['', 'Home watch', 'House sitter']}
+      rows={rows}
+      highlight={0}
+      note="Sitter arrangements vary a lot. This compares the typical setup. Insurance answers depend on your policy: ask your agent."
+    />
+  </Section>
+
+  <CtaBand
+    variant="mid"
+    heading="Is your house going to sit empty?"
+    body="Book a free consult. We will tell you honestly if a sitter fits better, and if home watch fits, you get the terms in writing before you pay anything."
+  />
+
+  <Section heading="When is a house sitter the right call?" intro="More often than a home watch company usually admits. If any of these describe your situation, start with a sitter." id="sitter">
+    <ul class="vs-sitter" role="list">
+      {
+        sitterWins.map((w) => (
+          <li>
+            <h3>{w.title}</h3>
+            <p>{w.body}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="green" heading="When does home watch win?" id="home-watch">
+    <div class="vs-watch">
+      <ul class="vs-watch__list" role="list">
+        {
+          watchWins.map((w) => (
+            <li>
+              <Icon name="check" />
+              <span>{w}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <Prose class="vs-watch__text">
+        <p>
+          The honest difference: a sitter gives you a person. Home watch gives you a process. Every visit runs the same{' '}
+          <SafeLink href={ROUTES.whatsIncluded}>published checklist</SafeLink> and ends with a{' '}
+          <SafeLink href={ROUTES.reports}>photo report</SafeLink> you can read from anywhere.
+        </p>
+        <p>
+          It is also not a security service and not property management. Nobody lives there, nobody patrols, and nobody
+          rents it out. See <SafeLink href={ROUTES.pillar}>what home watch services include</SafeLink>, and what they do not.
+        </p>
+      </Prose>
+    </div>
+  </Section>
+
+  <Section tone="paper" width="narrow" heading="Who usually picks which?" id="who">
+    <Prose>
+      <p>
+        Families leaving for a few weeks with a dog at home almost always want a sitter. So do gardeners in the middle of a
+        Texas summer.
+      </p>
+      <p>
+        <SafeLink href={route.audience('second-home-owners')}>Second-home owners</SafeLink> on Lake Travis,{' '}
+        <SafeLink href={route.audience('snowbirds')}>snowbirds</SafeLink> gone for the season, executors of an estate home and
+        owners with a house listed for sale usually want home watch. The house is empty by design, and what they need is a
+        record and someone to call the plumber.
+      </p>
+      <h3>What about long-term house sitting?</h3>
+      <p>
+        Long-term house sitting can work well when the fit is right: a sitter who stays for months, keeps the house lived in
+        and looks after the pets. It depends heavily on one person, though. If their plans change, the house is suddenly
+        empty with nobody watching it.
+      </p>
+      <p>
+        Before you agree to any long arrangement, ask your insurance agent how a non-family occupant affects your policy, put
+        the terms in writing, and decide who checks the house if the sitter leaves early.
+      </p>
+    </Prose>
+  </Section>
+
+  <Faq items={faqs} />
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.vs-hero-tag) {
+    max-width: 22rem;
+  }
+  .vs-short {
+    margin: 0.85rem 0 0;
+    color: var(--color-ink-900);
+  }
+  .vs-short div {
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--color-stock-300);
+  }
+  .vs-short dt {
+    font-size: var(--text-meta);
+    color: var(--color-ink-600);
+  }
+  .vs-short dd {
+    margin: 0.15rem 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+  }
+  .vs-sitter {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule-strong);
+  }
+  .vs-sitter li {
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .vs-sitter h3 {
+    margin: 0;
+    font-size: var(--text-h4);
+  }
+  .vs-sitter p {
+    margin: 0.45rem 0 0;
+    max-width: 56ch;
+    color: var(--muted);
+  }
+  .vs-watch {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .vs-watch__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .vs-watch__list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: var(--text-lead);
+    line-height: 1.4;
+  }
+  .vs-watch__list :global(.icon) {
+    margin-top: 0.3rem;
+    color: var(--color-brass-300);
+  }
+  @media (min-width: 48rem) {
+    .vs-sitter {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .vs-watch {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+</style>

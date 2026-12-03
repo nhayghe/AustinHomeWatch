@@ -1,0 +1,477 @@
+---
+/**
+ * A1. Pillar: /home-watch/ (PLAN 5.1). PK: home watch services.
+ * Definition in the first 100 words, who needs it, checklist summary, the
+ * sample report (proof) > mid CTA, cadence and the insurance angle, how it
+ * works, pricing summary, what we do not do, service areas, FAQ (6),
+ * links down to A2 to A7, closing CTA. Schema: Service + FAQPage.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Tag from '../../components/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import SafeLink from '../../components/SafeLink.astro';
+import SampleReport from '../../components/SampleReport.astro';
+import ChecklistSummary from '../../components/ChecklistSummary.astro';
+import HowItWorksSteps from '../../components/HowItWorksSteps.astro';
+import PricingTags from '../../components/PricingTags.astro';
+import NotWhatWeDo from '../../components/NotWhatWeDo.astro';
+import CityTags from '../../components/CityTags.astro';
+import CoverageNote from '../../components/CoverageNote.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import RelatedLinks from '../../components/RelatedLinks.astro';
+import { ROUTES, route, TERMS_AT_CONSULT } from '../../data/site';
+import { ADD_ON_FROM, priceRangeLabel } from '../../data/plans';
+import { checklistItemCount, checklistGroups } from '../../data/checklist';
+import { links } from '../../lib/links';
+import { service } from '../../lib/schema';
+
+const title = 'Home Watch Services for Empty Austin Homes | Austin Managed';
+const description =
+  'Home watch is a scheduled visual inspection of your empty home, with a GPS-verified photo report after every visit. See what we check and book a free consult.';
+
+const who = [
+  {
+    name: 'Second-home owners',
+    href: route.audience('second-home-owners'),
+    line: 'A lake house in Lakeway or a weekend place near Dripping Springs that sits empty between your trips.',
+  },
+  {
+    name: 'Snowbirds and seasonal owners',
+    href: route.audience('snowbirds'),
+    line: 'You spend part of the year somewhere else, and the house waits here through the heat or the freeze.',
+  },
+  {
+    name: 'Homes for sale, sitting empty',
+    href: route.audience('vacant-homes-for-sale'),
+    line: 'Listed and vacant. A drip found on a Tuesday visit beats a stain found by a buyer on Saturday.',
+  },
+  {
+    name: 'Estate and probate homes',
+    href: route.audience('probate-and-estate-homes'),
+    line: 'An executor who lives out of town and needs a dated photo record of the house for the file.',
+  },
+  {
+    name: 'Owners who moved away',
+    href: route.audience('relocating-away'),
+    line: 'You took the job in another city and the Austin house has not sold or been rented yet.',
+  },
+  {
+    name: 'Long trips',
+    href: route.audience('extended-travel'),
+    line: 'A sabbatical, a long stretch caring for family, or months on the road. One to six months away.',
+  },
+];
+
+const cadence = [
+  {
+    when: 'Empty a few weeks at a time, and you are back often',
+    what: 'A monthly visit covers the gap between your own trips.',
+  },
+  {
+    when: 'A second home, or a trip of a month or more',
+    what: 'Twice a month keeps visits about two weeks apart, so a slow leak has less time to spread.',
+  },
+  {
+    when: 'Empty for months, or your policy asks for checks every 7 to 14 days',
+    what: 'Weekly visits give you a dated record every week.',
+  },
+];
+
+const agentQuestions = [
+  'How many days can my house sit empty before the vacancy terms apply?',
+  'Does my policy treat "vacant" and "unoccupied" differently?',
+  'Do you want documented checks while I am away? How often?',
+  'Should the water be shut off, or the heat or AC left on at a set temperature?',
+  'What kind of record of a check would you want to see after a claim?',
+];
+
+const faqs = [
+  {
+    q: 'Is home watch the same as house sitting or property management?',
+    a: 'No. Nobody stays in your house, and we do not lease it, collect rent or manage tenants. Home watch is a scheduled visual inspection of an empty home with a photo report after each visit. If you need someone living there or caring for pets, a [house sitter](/home-watch/vs-house-sitter/) is the better fit.',
+  },
+  {
+    q: 'How often should an empty house be checked?',
+    a: 'It depends on how long the house is empty and what your insurance policy says. Many owners pick twice a month for a second home and weekly for a house that sits empty for months. Some vacant-dwelling policies ask for checks every 7 to 14 days, so ask your agent before you choose a plan.',
+  },
+  {
+    q: 'Will a home watch report satisfy my insurance company?',
+    a: 'We cannot promise that, and nobody else should either. What a report gives you is a dated record: arrival and departure times, GPS location, the checklist and photos. Many policies treat a home empty for 60 days or more differently, so **ask your agent** what they want to see and how often.',
+  },
+  {
+    q: 'What happens when a visit finds a problem?',
+    a: 'The item is flagged in the report with a photo, and you are notified. If it needs a repair, we coordinate a licensed vendor visit with your approval. We do not do the repair ourselves. See a [sample report](/home-watch/reports/) with a flagged item.',
+  },
+  {
+    q: 'Who actually walks my house?',
+    a: 'Visits are performed by vetted local home watch partners working to our checklist and our report format. Austin Managed owns the checklist, the report, billing and your relationship with us, so you have one company to call and one report to read.',
+  },
+  {
+    q: 'Do you need my address to book a consult?',
+    a: 'No. The form asks for your city, and we talk about the address on the call. We confirm coverage for your specific address at the free consult, **before any payment**.',
+  },
+];
+
+const related = links([
+  { href: ROUTES.whatsIncluded, label: 'What a visit checks', description: `All ${checklistItemCount} checklist items, with the Texas reason behind the risky ones.` },
+  { href: ROUTES.howItWorks, label: 'How home watch works', description: 'From the walkthrough to the first report, and what we need from you.' },
+  { href: ROUTES.pricing, label: 'Plans and pricing', description: `Three monthly plans, ${priceRangeLabel}. Add-ons from $${ADD_ON_FROM}.` },
+  { href: ROUTES.reports, label: 'The sample visit report', description: 'An annotated report: GPS, timestamps, photos and a flagged item.' },
+  { href: ROUTES.addOns, label: 'Add-on services', description: 'Post-storm checks, pre-arrival prep and vendor meets.' },
+  { href: ROUTES.vsHouseSitter, label: 'Home watch or a house sitter?', description: 'An honest comparison, including when a sitter is the better call.' },
+]);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Home Watch' }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Home watch services', description, path: ROUTES.pillar })]}
+>
+  <Hero
+    title="Home watch services for empty Austin-area homes"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home. A vetted local partner walks the house inside and out against our published checklist, and you get a timestamped, GPS-verified photo report after every visit."
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock">
+      <SampleReport variant="tag" />
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" heading="What is home watch?" id="what-is-home-watch">
+    <div class="pa-split">
+      <Prose>
+        <p>
+          <strong>Home watch is a scheduled visual inspection of an unoccupied home</strong>, inside and out, by someone who
+          does it for a living. On each visit the inspector walks the house against a written checklist, looks for the early
+          signs of trouble, and sends the owner a dated photo report.
+        </p>
+        <p>
+          Nobody lives in the house. Nobody fixes anything on the spot. The job is to see problems early and tell you about
+          them while they are still small.
+        </p>
+        <p>
+          Home watch services exist because empty houses fail quietly. A supply line drips behind the fridge. The AC trips a
+          breaker in August. A spring storm takes a few shingles. None of it looks dramatic on day one. Most of it is
+          expensive by day thirty.
+        </p>
+        <p>
+          Austin Managed Home Watch runs that service across the Austin metro, Lake Travis and the near Hill Country. Visits
+          are performed by vetted local home watch partners. We own the checklist, the report, the billing and the
+          relationship with you.
+        </p>
+        <p>
+          One more thing it is not: in-home care. Some people search for home watch while looking for help with an aging
+          parent. That is a different service. Ours is for houses, not people.
+        </p>
+      </Prose>
+      <Tag hang tone="outline" size="md" tilt={1.2} class="pa-split__tag">
+        <p class="tag-title">What every visit leaves you</p>
+        <ul class="pa-gets" role="list">
+          <li><Icon name="check" /><span><span class="tnum">{checklistItemCount}</span> checklist items, inside and out</span></li>
+          <li><Icon name="camera" /><span>Photos of what was checked and anything that looks wrong</span></li>
+          <li><Icon name="pin" /><span>GPS location and arrival and departure times</span></li>
+          <li><Icon name="flag" /><span>Problems flagged at the top, with what happens next</span></li>
+          <li><Icon name="mail" /><span>The report on your phone and in your email</span></li>
+        </ul>
+      </Tag>
+    </div>
+  </Section>
+
+  <Section heading="Who needs home watch?" intro="Anyone whose house is empty long enough that nobody would notice a slow problem. In the Austin area, that usually looks like one of these." id="who">
+    <ul class="pa-who" role="list">
+      {
+        who.map((w) => (
+          <li>
+            <p class="pa-who__name">
+              <SafeLink href={w.href}>{w.name}</SafeLink>
+            </p>
+            <p class="pa-who__line">{w.line}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </Section>
+
+  <Section tone="paper" heading="What does a home watch visit check?" id="checklist">
+    <Prose class="pa-lead-prose">
+      <p>
+        Every visit runs the same published checklist: {checklistItemCount} items across {checklistGroups.length} groups,
+        from the roofline to the water heater pan. We publish it on purpose. You should know exactly what someone looks at in
+        your house before you pay for it.
+      </p>
+    </Prose>
+    <ChecklistSummary />
+  </Section>
+
+  <Section tone="green" heading="What do you get after every visit?" id="report">
+    <div class="pa-proof">
+      <div class="pa-proof__text">
+        <Prose>
+          <p>
+            A report, every time. Not a text that says "all good." The report shows when the visit started and ended, where
+            it happened, what was checked and what it looked like.
+          </p>
+          <ul>
+            <li><strong>Timestamped.</strong> Arrival and departure times are recorded at the house, not written up later.</li>
+            <li><strong>GPS-verified.</strong> The location is recorded at the house, so you know the visit happened there.</li>
+            <li><strong>Photographed.</strong> The thermostat reading, the water heater pan, anything flagged.</li>
+            <li><strong>Flagged items first.</strong> If something is wrong, it sits at the top with a photo and the next step.</li>
+          </ul>
+          <p>
+            The sample here is fictional and labelled that way. It uses the real checklist, so it looks exactly like what you
+            would get. <SafeLink href={ROUTES.reports}>Walk through the annotated sample</SafeLink>.
+          </p>
+        </Prose>
+      </div>
+      <div class="pa-proof__report">
+        <SampleReport variant="teaser" />
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand variant="mid" />
+
+  <Section tone="paper" heading="How often should someone check an empty house?" id="cadence">
+    <div class="pa-cadence">
+      <div>
+        <Prose>
+          <p>
+            Often enough that a small problem cannot become a big one between visits. In Central Texas, that window is
+            shorter than most owners expect. Summer humidity, an AC that quits, or a hard freeze can turn a drip into damage
+            in days, not months.
+          </p>
+        </Prose>
+        <dl class="pa-cadence__list">
+          {
+            cadence.map((c) => (
+              <div>
+                <dt>{c.when}</dt>
+                <dd>{c.what}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <Prose>
+          <h3>What about my homeowners insurance?</h3>
+          <p>
+            This is the part many owners miss. Many homeowners policies treat a house that has been vacant for 60 days or
+            more differently from one that is lived in. Texas Department of Insurance guidance points the same way: coverage
+            for some losses can narrow once a home sits empty that long.
+          </p>
+          <p>
+            Some carriers that write vacant-dwelling policies go further and want documented property checks every 7 to 14
+            days. A dated, photographed visit log is exactly that kind of record.
+          </p>
+          <p>
+            We cannot tell you what your policy covers or promise that a report will satisfy your carrier. Your agent can.
+            Ask before you leave, and choose a visit schedule that matches the answer.
+          </p>
+        </Prose>
+      </div>
+      <Tag hang tone="green" size="md" tilt={-1} class="pa-cadence__tag">
+        <p class="tag-title">Questions to ask your agent</p>
+        <ol class="pa-questions">
+          {agentQuestions.map((q) => <li>{q}</li>)}
+        </ol>
+      </Tag>
+    </div>
+  </Section>
+
+  <Section heading="How does home watch work?" id="how">
+    <HowItWorksSteps />
+  </Section>
+
+  <Section tone="paper" heading="What do home watch services cost?" id="pricing">
+    <Prose class="pa-lead-prose">
+      <p>
+        Three monthly plans, {priceRangeLabel}. Every plan includes the full checklist, the photo report after every visit,
+        vendor coordination when something needs a repair, and one bill. The difference is how often someone walks the house.
+      </p>
+    </Prose>
+    <PricingTags />
+    <p class="pa-note measure">
+      Need a one-time visit after a storm, or the house opened up before you arrive? See the{' '}
+      <SafeLink href={ROUTES.addOns}>add-on services</SafeLink>. {TERMS_AT_CONSULT}
+    </p>
+  </Section>
+
+  <Section id="not">
+    <NotWhatWeDo
+      heading="What does Austin Managed not do?"
+      intro="Saying this plainly saves everyone time. Home watch is a narrow job, done well. It is not any of these."
+    />
+    <Prose class="pa-not__after">
+      <p>
+        When a visit finds something that needs a trade, such as a plumber, an electrician or an HVAC technician, we line up a
+        licensed vendor, coordinate the visit with your approval, and photograph the result. Wondering whether you need home
+        watch or a person living in the house? Read the honest comparison of{' '}
+        <SafeLink href={ROUTES.vsHouseSitter}>home watch and house sitting</SafeLink>.
+      </p>
+    </Prose>
+  </Section>
+
+  <Section tone="stock-deep" heading="Where do we provide home watch?" id="areas">
+    <Prose class="pa-lead-prose">
+      <p>
+        The Austin metro, the Lake Travis communities, the northern suburbs and the near Hill Country. See every city on the{' '}
+        <SafeLink href={ROUTES.serviceAreas}>service areas page</SafeLink>.
+      </p>
+    </Prose>
+    <CityTags headingLevel={3} />
+    <CoverageNote class="pa-coverage" />
+  </Section>
+
+  <Faq items={faqs} tone="paper" />
+
+  <Section heading="More about home watch" id="more">
+    <RelatedLinks heading="" items={related} />
+  </Section>
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  .pa-split {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .pa-split :global(.pa-split__tag) {
+    max-width: 22rem;
+    width: 100%;
+  }
+  .pa-gets {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.7rem;
+    font-size: var(--text-meta);
+    color: var(--color-ink-900);
+  }
+  .pa-gets li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.6rem;
+    align-items: start;
+  }
+  .pa-gets :global(.icon) {
+    margin-top: 0.2rem;
+    color: var(--color-cabinet-600);
+  }
+  .pa-who {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule-strong);
+  }
+  .pa-who li {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pa-who__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .pa-who__line {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .pa-note {
+    margin: 2rem 0 0;
+  }
+  .pa-note :global(a),
+  .pa-who__name :global(a) {
+    color: var(--link);
+  }
+  :global(.pa-lead-prose) {
+    margin-bottom: 2.25rem;
+  }
+  .pa-proof {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .pa-proof__report {
+    min-width: 0;
+  }
+  .pa-cadence {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .pa-cadence__list {
+    margin: 1.75rem 0 2.5rem;
+    border-top: 2px solid var(--fg);
+    max-width: 68ch;
+  }
+  .pa-cadence__list div {
+    display: grid;
+    gap: 0.25rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .pa-cadence__list dt {
+    font-weight: 700;
+  }
+  .pa-cadence__list dd {
+    margin: 0;
+    color: var(--muted);
+  }
+  .pa-cadence :global(.pa-cadence__tag) {
+    max-width: 22rem;
+    width: 100%;
+  }
+  .pa-questions {
+    margin: 0.85rem 0 0;
+    padding-left: 1.25rem;
+    display: grid;
+    gap: 0.6rem;
+    font-size: var(--text-meta);
+    color: var(--color-stock-100);
+  }
+  .pa-questions li::marker {
+    font-family: var(--font-display);
+    color: var(--color-brass-300);
+  }
+  :global(.pa-not__after) {
+    margin-top: 2.5rem;
+  }
+  :global(.pa-coverage) {
+    margin-top: 2rem;
+  }
+  @media (min-width: 48rem) {
+    .pa-who {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .pa-split {
+      grid-template-columns: minmax(0, 1fr) 20rem;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .pa-proof {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+    .pa-cadence {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .pa-cadence :global(.pa-cadence__tag) {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+</style>

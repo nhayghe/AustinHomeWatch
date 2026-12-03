@@ -1,0 +1,289 @@
+---
+/**
+ * /get-the-checklist/: the lead-magnet landing (PLAN 7.4). Email capture with
+ * ChecklistForm; the PDF (scripts/build-checklist-pdf.mjs) is delivered by
+ * email through the webhook automation, never linked for direct download.
+ * What is in the PDF, a preview of the 14-day countdown insert, and a soft
+ * consult CTA. No FAQ block on this page (PLAN 5 exception for the landing).
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Prose from '../components/Prose.astro';
+import Tag from '../components/Tag.astro';
+import Icon from '../components/Icon.astro';
+import SafeLink from '../components/SafeLink.astro';
+import CtaBand from '../components/CtaBand.astro';
+import ChecklistForm from '../components/forms/ChecklistForm.astro';
+import { CTA, ROUTES, route } from '../data/site';
+import { checklistGroups, checklistItemCount, highRiskItems } from '../data/checklist';
+import { countdown, COUNTDOWN_TITLE } from '../data/countdown';
+
+const title = 'Free Home Watch Checklist for Texas Homes | Austin Managed';
+const description = `Get the free Austin Home Watch Checklist by email: all ${checklistItemCount} checks a visit runs, plus a 14-day countdown for leaving your Texas home empty. Sign up free.`;
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'Get the Checklist' }]} breadcrumbTone="green">
+  <Hero
+    title="Get the Austin Home Watch Checklist"
+    lede={`Home watch is a scheduled visual inspection of your unoccupied home. This is the list behind every visit we make: ${checklistItemCount} checks, inside and out, as a free PDF sent to your inbox.`}
+    primaryHref="#get"
+    primaryLabel={CTA.checklist}
+    secondaryHref={null}
+    trust={false}
+  />
+
+  <Section tone="paper" id="get">
+    <div class="gc-grid">
+      <div class="gc-form">
+        <h2>Where should we send it?</h2>
+        <p class="gc-form__lede">
+          Enter your email and the checklist arrives by email as a PDF. The city field is optional.
+        </p>
+        <ChecklistForm id="checklist-landing" />
+        <p class="gc-form__fine">
+          Not there after a while? Check your spam or promotions folder. How we handle your email is in our{' '}
+          <SafeLink href={ROUTES.privacy}>privacy policy</SafeLink>.
+        </p>
+      </div>
+      <Tag hang tone="outline" size="lg" tilt={1.4} class="gc-pdf">
+        <p class="gc-pdf__name">The Austin Home Watch Checklist</p>
+        <p class="gc-pdf__count tnum">{checklistItemCount}</p>
+        <p class="gc-pdf__label">checks, in the order we walk a house</p>
+        <ul class="gc-pdf__groups" role="list">
+          {
+            checklistGroups.map((g) => (
+              <li>
+                <span>{g.title}</span>
+                <span class="tnum">{g.items.length}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="gc-pdf__insert">Plus the one-page insert: {COUNTDOWN_TITLE}</p>
+      </Tag>
+    </div>
+  </Section>
+
+  <Section heading="What is in the PDF?" id="whats-inside">
+    <ul class="gc-inside" role="list">
+      <li>
+        <Icon name="check" />
+        <div>
+          <h3>Every check a visit runs</h3>
+          <p>
+            All {checklistItemCount} items from our <SafeLink href={ROUTES.whatsIncluded}>published checklist</SafeLink>, in
+            {checklistGroups.length} groups: exterior, interior, systems, water, security, and pool and exterior systems.
+            It is built from the same list as the website, so the two always match.
+          </p>
+        </div>
+      </li>
+      <li>
+        <Icon name="thermometer" />
+        <div>
+          <h3>The Texas reason behind the risky ones</h3>
+          <p>
+            {highRiskItems.length} items carry a one-line note on why they matter here: AC condensate drains in humid summers,
+            water heater pans in attics, ice maker lines, and pipes exposed to a hard freeze.
+          </p>
+        </div>
+      </li>
+      <li>
+        <Icon name="doc" />
+        <div>
+          <h3>A visit log at the top</h3>
+          <p>Date, arrival and departure times, and who checked. Print it, fill it in, and you have a dated record.</p>
+        </div>
+      </li>
+      <li>
+        <Icon name="calendar" />
+        <div>
+          <h3>The 14-day countdown</h3>
+          <p>A one-page insert for the two weeks before you leave the house empty, in the order the jobs make sense.</p>
+        </div>
+      </li>
+    </ul>
+  </Section>
+
+  <Section tone="green" heading="A look at the 14-day countdown" intro="The insert takes you from the first phone call to locking the door. Here are its six stops." id="countdown">
+    <ol class="gc-countdown" role="list">
+      {
+        countdown.map((step) => (
+          <li>
+            <p class="gc-countdown__when">{step.when}</p>
+            <p class="gc-countdown__title">{step.title}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  <Section tone="paper" width="narrow" heading="Who is the checklist for?" id="who">
+    <Prose>
+      <p>
+        Owners who check their own house on trips back. The neighbor, friend or family member who looks in while you are
+        away. And anyone comparing home watch providers: ask each one whether their visits cover what is on this list.
+      </p>
+      <p>
+        It works for any empty house: a <SafeLink href={route.audience('second-home-owners')}>second home</SafeLink> on the
+        lake, a house <SafeLink href={route.audience('snowbirds')}>left for the season</SafeLink>, or a home waiting to sell.
+      </p>
+    </Prose>
+  </Section>
+
+  <CtaBand
+    variant="closing"
+    heading="Rather have it done for you?"
+    body="We run this checklist on a schedule and send a timestamped, GPS-verified photo report after every visit. Book a free consult and we will confirm your address and walk you through it."
+  />
+</BaseLayout>
+
+<style>
+  .gc-grid {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+  .gc-form h2 {
+    margin: 0;
+  }
+  .gc-form__lede {
+    margin: 0.85rem 0 1.75rem;
+    max-width: 44ch;
+    color: var(--muted);
+  }
+  .gc-form__fine {
+    margin: 1.25rem 0 0;
+    max-width: 52ch;
+    font-size: var(--text-fine);
+    color: var(--fine);
+  }
+  .gc-form__fine :global(a) {
+    color: var(--link);
+  }
+  .gc-grid :global(.gc-pdf) {
+    width: 100%;
+    max-width: 21rem;
+    justify-self: center;
+  }
+  .gc-pdf__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-ink-900);
+  }
+  .gc-pdf__count {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: 650;
+    line-height: 1;
+    color: var(--color-cabinet-800);
+  }
+  .gc-pdf__label {
+    margin: 0.3rem 0 0.9rem;
+    font-size: var(--text-meta);
+    color: var(--color-ink-600);
+  }
+  .gc-pdf__groups {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-fine);
+    color: var(--color-ink-900);
+  }
+  .gc-pdf__groups li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.35rem;
+    border-top: 1px solid var(--color-stock-300);
+  }
+  .gc-pdf__insert {
+    margin: 0.9rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-ink-900);
+    font-size: var(--text-fine);
+    font-weight: 700;
+    color: var(--color-ink-700);
+  }
+  .gc-inside {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    column-gap: clamp(2rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule-strong);
+  }
+  .gc-inside li {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-block: 1.3rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .gc-inside :global(.icon) {
+    margin-top: 0.3rem;
+    color: var(--color-cabinet-600);
+  }
+  .gc-inside h3 {
+    margin: 0;
+    font-size: var(--text-h4);
+  }
+  .gc-inside p {
+    margin: 0.4rem 0 0;
+    max-width: 56ch;
+    color: var(--muted);
+  }
+  .gc-inside p :global(a) {
+    color: var(--link);
+  }
+  .gc-countdown {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
+    border-top: 2px solid var(--rail);
+  }
+  .gc-countdown li {
+    position: relative;
+    padding: 1.4rem 1rem 0.5rem 0;
+  }
+  .gc-countdown li::before {
+    content: '';
+    position: absolute;
+    top: -0.45rem;
+    left: 0;
+    width: 0.8rem;
+    height: 0.8rem;
+    border-radius: 50%;
+    background: var(--ground);
+    border: 2px solid var(--rail);
+  }
+  .gc-countdown__when {
+    margin: 0;
+    font-size: var(--text-meta);
+    color: var(--color-brass-300);
+  }
+  .gc-countdown__title {
+    margin: 0.3rem 0 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  @media (min-width: 48rem) {
+    .gc-inside {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60rem) {
+    .gc-grid {
+      grid-template-columns: minmax(0, 1fr) 21rem;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+  }
+</style>

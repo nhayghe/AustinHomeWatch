@@ -1,0 +1,310 @@
+---
+/**
+ * A6. /home-watch/add-on-services/ (PLAN 5.1). PK: vacant home services.
+ * Post-storm checks, pre-arrival prep, vendor meets, seasonal open and
+ * close, each anchored "from $95" (ADD_ON_FROM). No timing or priority
+ * promises after storms. Schema: Service + FAQPage.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Tag from '../../components/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import SafeLink from '../../components/SafeLink.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { ROUTES, route } from '../../data/site';
+import { ADD_ON_FROM } from '../../data/plans';
+import { service } from '../../lib/schema';
+
+const title = 'Vacant Home Services and Storm Checks | Austin Managed';
+const description = `Vacant home services beyond the regular visit: post-storm checks, pre-arrival prep, vendor meets and seasonal open and close, from $${ADD_ON_FROM}. Book a consult.`;
+const from = `$${ADD_ON_FROM}`;
+
+const addOns = [
+  {
+    id: 'post-storm-check',
+    tone: 'green',
+    heading: 'Post-storm checks: hail, freeze and heat',
+    when: 'After hail, high wind, a hard freeze or a long power outage',
+    icon: 'alert',
+    paras: [
+      'Central Texas weather comes in bursts. Spring hail, summer storms that drop limbs on roofs, the occasional hard freeze, and the outages that come with all three. If you are not there, you do not know what the house looked like the morning after.',
+      'A post-storm check is a one-time visit focused on what weather breaks. It comes with the same timestamped, GPS-verified photo report as a regular visit.',
+    ],
+    checks: [
+      'Roofline, gutters and windows, photographed from the ground',
+      'Limbs down on the roof, fences or lines',
+      'After a freeze: outdoor faucets, backflow preventer and exposed pipes',
+      'After an outage: power back, breakers, fridge and freezer cold, AC or heat running',
+      'Water inside: ceilings, around windows, under the AC',
+    ],
+  },
+  {
+    id: 'pre-arrival-prep',
+    tone: 'paper',
+    heading: 'Pre-arrival prep: walk into a house that is ready',
+    when: 'A day or two before you arrive',
+    icon: 'home',
+    paras: [
+      'You drive in from the airport after a long trip. The house is 88°F, the water is off, and the fridge smells. A pre-arrival visit fixes the first hour of your stay.',
+      'We set the house up the way you ask, walk it once more, and send you the report, so the only surprise is a good one.',
+    ],
+    checks: [
+      'Thermostat set to your arrival temperature',
+      'Water back on if it was shut off, fixtures run',
+      'Fridge and freezer checked and running',
+      'Mail and packages brought in',
+      'Lights, blinds and timers set the way you like',
+    ],
+  },
+  {
+    id: 'vendor-meet',
+    tone: 'stock',
+    heading: 'Vendor meets: someone there when the door has to open',
+    when: 'A contractor, delivery, appraiser or inspector needs in',
+    icon: 'key',
+    paras: [
+      'An empty house still has visitors: the HVAC tech, a furniture delivery, an appraiser for a refinance, a buyer\'s inspector on a listed home. Somebody has to open the door and close it again.',
+      'A vendor meet puts someone at the house to let them in, photograph the work area before and after, and lock up when they are done. It is not project management, and we do not judge the quality of a trade\'s work. It is a reliable person at the door and a record of the visit.',
+    ],
+    checks: [
+      'Let the vendor in at the agreed time',
+      'Photos of the work area before and after',
+      'Doors, gates and alarm set back the way you left them',
+      'A short report with what was done and when',
+    ],
+  },
+  {
+    id: 'seasonal-open-close',
+    tone: 'stock-deep',
+    heading: 'Seasonal open and close for snowbirds',
+    when: 'The day you leave for the season, and before you come back',
+    icon: 'calendar',
+    paras: [
+      'If you spend months away each year, the house needs closing down when you leave and opening up before you return. Done the same way every time, it stops the small things that cause big problems over a long absence.',
+      'Closing sets the house up to sit empty. Opening brings it back to life before you walk in. Both come with a photo report.',
+    ],
+    checks: [
+      'Thermostat set for an empty house, or back to your normal settings',
+      'Water heater and main water set the way you choose',
+      'Fridge, ice maker and small appliances handled',
+      'Blinds, lamps and timers set',
+      'Everything walked and photographed as left',
+    ],
+  },
+] as const;
+
+const faqs = [
+  {
+    q: 'What does an add-on cost?',
+    a: `Each add-on starts from ${from} for a one-time visit. What applies to your house is confirmed in writing at the consult, before any payment.`,
+  },
+  {
+    q: 'Can you check my house right after a storm?',
+    a: 'Ask for a post-storm check any time. After a big storm many owners ask at once, so we do not promise a time on a web page. We schedule it with you and tell you when the visit will happen.',
+  },
+  {
+    q: 'Will you fix storm damage?',
+    a: 'No. We document it with timestamped photos and coordinate a licensed roofer, plumber or other vendor with your approval. Those photos can help when you talk to your insurance agent.',
+  },
+  {
+    q: 'Do you clean or stock the house before I arrive?',
+    a: 'No. Pre-arrival prep sets the house up and checks it. If you want a cleaner in before you arrive, we can coordinate one, and a vendor meet can cover letting them in.',
+  },
+  {
+    q: 'Do add-on visits come with a report?',
+    a: 'Yes. Every add-on visit gets the same timestamped, GPS-verified photo report as a regular visit, sent to your phone and email after the visit.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Home Watch', href: ROUTES.pillar }, { label: 'Add-On Services' }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Vacant home add-on services', description, path: ROUTES.addOns, serviceType: 'Vacant home services' })]}
+>
+  <Hero
+    title="Vacant home services for the days a regular visit does not cover"
+    lede={`Home watch is a scheduled visual inspection of your unoccupied home. These vacant home services are the extra visits around it: after a storm, before you arrive, when a vendor needs in, and at the start and end of a season. Each one from ${from}.`}
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="ao-hero-tag">
+      <p class="tag-title">Add-on visits</p>
+      <ul class="ao-list" role="list">
+        {
+          addOns.map((a) => (
+            <li>
+              <a href={`#${a.id}`}>{a.heading.split(':')[0]}</a>
+              <span class="tnum">from {from}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" width="narrow" space="tight" id="intro">
+    <Prose>
+      <p>
+        A regular plan covers the rhythm: monthly, twice a month, or weekly. Life does not always keep to the rhythm. Hail
+        lands on a Wednesday, you decide to fly in early, the appraiser can only come on Friday.
+      </p>
+      <p>
+        Each add-on is a one-time visit with the same photo report as a regular one. Plans and prices are on the{' '}
+        <SafeLink href={ROUTES.pricing}>pricing page</SafeLink>.
+      </p>
+    </Prose>
+  </Section>
+
+  {
+    addOns.map((a, i) => (
+      <>
+        <Section tone={a.tone} id={a.id}>
+          <div class:list={['ao-block', { 'ao-block--flip': i % 2 === 1 }]}>
+            <div class="ao-block__text">
+              <h2>{a.heading}</h2>
+              <Prose>
+                {a.paras.map((p) => <p>{p}</p>)}
+              </Prose>
+            </div>
+            <Tag hang tone={a.tone === 'green' ? 'stock' : 'outline'} size="md" tilt={i % 2 ? 1.2 : -1.2} class="ao-block__tag">
+              <p class="ao-price tnum">from {from}</p>
+              <p class="ao-when">
+                <Icon name={a.icon} />
+                <span>{a.when}</span>
+              </p>
+              <ul class="ao-checks" role="list">
+                {a.checks.map((c) => (
+                  <li>
+                    <Icon name="check" />
+                    <span>{c}</span>
+                  </li>
+                ))}
+              </ul>
+            </Tag>
+          </div>
+        </Section>
+        {i === 1 && (
+          <CtaBand
+            variant="mid"
+            heading="Want one of these for your house?"
+            body="Book a free consult. We confirm your address, talk through your house and your calendar, and you get the terms in writing before you pay anything."
+          />
+        )}
+      </>
+    ))
+  }
+
+  <Section tone="paper" width="narrow" heading="Who uses these add-ons?" id="who">
+    <Prose>
+      <p>
+        <SafeLink href={route.audience('snowbirds')}>Snowbirds</SafeLink> use the seasonal open and close.{' '}
+        <SafeLink href={route.audience('second-home-owners')}>Second-home owners</SafeLink> lean on pre-arrival prep before
+        a lake weekend. Owners of <SafeLink href={route.audience('vacant-homes-for-sale')}>homes listed for sale</SafeLink> book
+        vendor meets for inspectors and appraisers. And nearly everyone asks for a post-storm check at some point.
+      </p>
+    </Prose>
+  </Section>
+
+  <Faq items={faqs} />
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.ao-hero-tag) {
+    max-width: 23rem;
+  }
+  .ao-list {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-meta);
+    color: var(--color-ink-900);
+  }
+  .ao-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 0.55rem;
+    border-top: 1px solid var(--color-stock-300);
+  }
+  .ao-list a {
+    color: var(--color-cabinet-800);
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .ao-list .tnum {
+    white-space: nowrap;
+    color: var(--color-ink-600);
+  }
+  .ao-block {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .ao-block__text h2 {
+    margin: 0 0 1.25rem;
+    max-width: 22ch;
+  }
+  .ao-block :global(.ao-block__tag) {
+    max-width: 23rem;
+    width: 100%;
+  }
+  .ao-price {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 650;
+    line-height: 1.1;
+    color: var(--color-ink-900);
+  }
+  .ao-when {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+    margin: 0.6rem 0 0.9rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--color-stock-300);
+    font-size: var(--text-meta);
+    font-weight: 700;
+    color: var(--color-ink-700);
+  }
+  .ao-when :global(.icon),
+  .ao-checks :global(.icon) {
+    margin-top: 0.2rem;
+    color: var(--color-cabinet-600);
+  }
+  .ao-checks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+    font-size: var(--text-meta);
+    color: var(--color-ink-900);
+  }
+  .ao-checks li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+    align-items: start;
+  }
+  @media (min-width: 60rem) {
+    .ao-block {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+    .ao-block--flip {
+      grid-template-columns: 22rem minmax(0, 1fr);
+    }
+    .ao-block--flip .ao-block__text {
+      order: 2;
+    }
+  }
+</style>

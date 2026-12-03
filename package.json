@@ -17,7 +17,8 @@
     "check:similarity": "node scripts/check-similarity.mjs",
     "check:lighthouse": "node scripts/check-lighthouse.mjs",
     "check:contrast": "node scripts/check-contrast.mjs",
-    "check:all": "npm run check:contrast && npm run check:copy && npm run check:links && npm run check:schema && npm run check:similarity"
+    "check:all": "npm run check:contrast && npm run check:copy && npm run check:links && npm run check:schema && npm run check:similarity",
+    "build:pdf": "node scripts/build-checklist-pdf.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
@@ -32,6 +33,7 @@
   "devDependencies": {
     "chrome-launcher": "^1.2.3",
     "fontkit": "^3.0.0",
-    "lighthouse": "^13.7.0"
+    "lighthouse": "^13.7.0",
+    "pdfkit": "0.20.2"
   }
 }

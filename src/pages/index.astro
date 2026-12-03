@@ -1,0 +1,456 @@
+---
+/**
+ * Home (PLAN 5.0). The hero is the site's thesis: a full-bleed green field,
+ * the H1 and the CTA pair at left, and one large key tag hanging from a hook
+ * rail at top right whose lower half is the sample visit report. The tag runs
+ * past the hero's bottom edge so the next section begins on the report.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import Tag from '../components/Tag.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import SampleReport from '../components/SampleReport.astro';
+import HowItWorksSteps from '../components/HowItWorksSteps.astro';
+import ChecklistSummary from '../components/ChecklistSummary.astro';
+import PricingTags from '../components/PricingTags.astro';
+import AudienceTags from '../components/AudienceTags.astro';
+import ServiceAreaMap from '../components/ServiceAreaMap.astro';
+import ReviewsWall from '../components/ReviewsWall.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { localBusiness, webSite } from '../lib/schema';
+import { href } from '../lib/links';
+import { CTA, ROUTES, TERMS_AT_CONSULT } from '../data/site';
+import { plans, ADD_ON_FROM } from '../data/plans';
+import { checklistItemCount, checklistGroups } from '../data/checklist';
+
+const book = href(ROUTES.book);
+const pricing = href(ROUTES.pricing);
+const pillar = href(ROUTES.pillar);
+const reports = href(ROUTES.reports);
+const areas = href(ROUTES.serviceAreas);
+const whoWeServe = href(ROUTES.whoWeServe);
+const checklistPage = href(ROUTES.whatsIncluded);
+
+const popular = plans.find((p) => p.popular) ?? plans[1];
+const [low, , high] = plans;
+
+const faqs = [
+  {
+    q: 'What does a home watch visit include?',
+    a: `A walk through your house inside and out against our published checklist of ${checklistItemCount} items: HVAC and temperature, water heater, sinks, toilets and supply lines, the electrical panel, doors, windows, the roof line from the ground, pests, and the mail. After every visit you get a photo report with the time and GPS check-in on it.`,
+  },
+  {
+    q: 'How much does home watch cost in Austin?',
+    a: `Plans are monthly: $${low.price} a month for ${low.visits}, $${popular.price} for ${popular.visits}, and $${high.price} for weekly visits. Add-ons such as a post-storm check or pre-arrival prep start from $${ADD_ON_FROM}. The [plans and pricing](${ROUTES.pricing}) page has the details.`,
+  },
+  {
+    q: 'What happens when a visit finds a problem?',
+    a: 'You get the photo and a plain note on what we saw. If it needs a repair, we line up a licensed vendor, you approve the visit, and the next report shows the fix. We do not do repairs ourselves.',
+  },
+  {
+    q: 'Is this property management or house sitting?',
+    a: 'Neither. Nobody lives in your house, and we do not lease it, collect rent or deal with tenants. Home watch is a scheduled check of an empty home and a report on what we found.',
+  },
+  {
+    q: 'Do you cover my area, and what are the terms?',
+    a: `We serve the Austin metro, Lake Travis and the near Hill Country, and we confirm coverage for your exact address at the free consult, before any payment. ${TERMS_AT_CONSULT}`,
+  },
+];
+---
+
+<BaseLayout
+  title="Home Watch Services in Austin, TX | Austin Managed"
+  description="Home watch in Austin, Lake Travis and the Hill Country: scheduled checks of your empty home and a GPS photo report after every visit. Book a free consult."
+  jsonLd={[localBusiness(), webSite()]}
+>
+  <section class="hh tone-green" aria-labelledby="page-title">
+    <div class="hh__inner wrap">
+      <div class="hh__text">
+        <h1 id="page-title" class="hh__title">Home Watch Services in Austin, Texas</h1>
+        <p class="hh__lede lead">
+          Home watch is a scheduled visual inspection of your unoccupied home, with a timestamped, GPS-verified photo
+          report sent to you after every visit.
+        </p>
+        <div class="hh__actions">
+          {book && <a class="btn btn-primary btn-lg" href={book}>{CTA.primary}</a>}
+          {pricing && <a class="btn btn-secondary btn-lg" href={pricing}>{CTA.secondary}</a>}
+        </div>
+        <TrustStrip class="hh__trust" />
+      </div>
+
+      <div class="hh__cabinet">
+        <span class="hh__rail" aria-hidden="true">
+          <svg class="hh__hook hh__hook--a" viewBox="0 0 12 14" fill="none"><path d="M3 0 V8.5 C3 11.2 5 12.6 7.2 12.6 C9.4 12.6 11 11.2 11 9.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+          <svg class="hh__hook hh__hook--b" viewBox="0 0 12 14" fill="none"><path d="M3 0 V8.5 C3 11.2 5 12.6 7.2 12.6 C9.4 12.6 11 11.2 11 9.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        </span>
+        <Tag hang settle size="lg" tone="stock" tilt={-1} class="hh__tag">
+          <SampleReport variant="tag" />
+        </Tag>
+      </div>
+    </div>
+  </section>
+
+  <section class="tone-paper hw" id="what-is-home-watch" aria-labelledby="what-heading">
+    <div class="wrap hw__inner">
+      <div class="hw__text">
+        <h2 id="what-heading">What is home watch?</h2>
+        <p class="lead">
+          Home watch is a set of scheduled visits to a house nobody is living in right now. A vetted local partner walks
+          it inside and out, checks the same list every time, and sends you photos from that day.
+        </p>
+        <p>
+          It exists for the gap between you and your house. An empty home in Texas does not fail all at once. A
+          condensate line clogs, a supply line weeps, the AC quits in August, or mail piles up and tells the street nobody
+          is home. Each one is small when it is found early. Home watch is how it gets found early, with proof you can
+          see from wherever you are.
+        </p>
+        {
+          pillar && (
+            <a class="link-arrow" href={pillar}>
+              How home watch works in Austin <Icon name="arrow-right" />
+            </a>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <Section heading="How does it work?" id="how" intro="Three steps, and the first one costs nothing.">
+    <HowItWorksSteps />
+  </Section>
+
+  <Section
+    tone="green"
+    heading="What does a visit check?"
+    id="checklist"
+    intro={`The same ${checklistItemCount} items across ${checklistGroups.length} groups on every visit, so nothing depends on someone's memory. The ones that matter most in Texas get the closest look.`}
+  >
+    <ChecklistSummary />
+  </Section>
+
+  <section class="tone-paper hr" id="report" aria-labelledby="report-heading">
+    <div class="wrap section-y hr__inner">
+      <div class="hr__text">
+        <h2 id="report-heading">What do you get back after a visit?</h2>
+        <p class="lead">A report you can read on your phone in a minute, sent after every visit.</p>
+        <ul class="hr__points" role="list">
+          <li><Icon name="clock" /><span><strong>Arrival and departure times</strong>, so you know the visit happened and how long it took.</span></li>
+          <li><Icon name="pin" /><span><strong>A GPS check-in</strong> at your address, not a phone in a parking lot.</span></li>
+          <li><Icon name="camera" /><span><strong>Photos of what we checked</strong>, with a plain note on anything that needs you.</span></li>
+          <li><Icon name="flag" /><span><strong>A flag and a next step</strong> when something is off, including the vendor visit we set up.</span></li>
+        </ul>
+        <p class="muted">
+          The report on this page is a sample with a made-up address. Yours looks the same, with your house in it.
+        </p>
+        {
+          reports && (
+            <a class="link-arrow" href={reports}>
+              Read the full sample report <Icon name="arrow-right" />
+            </a>
+          )
+        }
+      </div>
+      <div class="hr__sample">
+        <SampleReport variant="teaser" link={false} />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand variant="mid" />
+
+  <Section
+    heading="What does home watch cost?"
+    id="pricing"
+    intro={`Three monthly plans. Every one includes the full checklist, the photo report, vendor coordination and one bill. For most empty homes, ${popular.visits} is the sensible starting point.`}
+  >
+    <PricingTags variant="compact" />
+  </Section>
+
+  <Section
+    tone="green"
+    heading="Who is home watch for?"
+    id="who"
+    intro="Anyone whose house sits empty while they are somewhere else. Most empty houses around Austin fall into one of these six."
+  >
+    <AudienceTags planned tone="stock" featured="second-home-owners" />
+    {
+      whoWeServe && (
+        <p class="hwho__more">
+          <a class="link-arrow" href={whoWeServe}>
+            Every kind of owner we serve <Icon name="arrow-right" />
+          </a>
+        </p>
+      )
+    }
+  </Section>
+
+  <section class="tone-paper ha" id="areas" aria-labelledby="areas-heading">
+    <div class="wrap section-y ha__inner">
+      <div class="ha__text">
+        <h2 id="areas-heading">Where do we work?</h2>
+        <p class="lead">
+          Austin, the Lake Travis shore and the near Hill Country, from Georgetown down to Dripping Springs.
+        </p>
+        <p>
+          Lake homes, ranch-edge places with a well and septic, and suburban houses waiting to sell all get the same
+          checklist. We confirm coverage for your exact address at the consult, before any payment.
+        </p>
+        {
+          areas && (
+            <a class="link-arrow" href={areas}>
+              All service areas <Icon name="arrow-right" />
+            </a>
+          )
+        }
+      </div>
+      <div class="ha__map">
+        <ServiceAreaMap />
+      </div>
+    </div>
+  </section>
+
+  <ReviewsWall />
+
+  <Faq items={faqs} tone="stock-deep" />
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  /* Hero ------------------------------------------------------------------ */
+  .hh {
+    --overhang: clamp(9rem, 6rem + 10vw, 15rem);
+    position: relative;
+    z-index: 2;
+    overflow-x: clip;
+  }
+  .hh__inner {
+    display: grid;
+    gap: 2.25rem;
+    padding-top: clamp(2rem, 1.4rem + 2.6vw, 4rem);
+  }
+  .hh__title {
+    margin: 0;
+    max-width: 12em;
+    font-size: clamp(2.5rem, 1.6rem + 3.9vw, 5rem);
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--color-stock-50);
+  }
+  .hh__lede {
+    margin: 1.25rem 0 0;
+    max-width: 34em;
+    color: var(--color-stock-100);
+  }
+  .hh__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .hh :global(.hh__trust) {
+    margin-top: 1.75rem;
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule);
+  }
+
+  /* The cabinet: a hook rail with the one tag hanging from it. */
+  .hh__cabinet {
+    position: relative;
+    margin-bottom: calc(-1 * var(--overhang));
+  }
+  .hh__rail {
+    position: absolute;
+    top: 0;
+    left: -0.5rem;
+    right: -0.5rem;
+    height: 1px;
+    background: var(--rail);
+    color: var(--rail);
+  }
+  .hh__hook {
+    position: absolute;
+    top: -1px;
+    width: 12px;
+    height: 14px;
+  }
+  .hh__hook--a {
+    left: 8%;
+  }
+  .hh__hook--b {
+    right: 8%;
+  }
+  .hh :global(.hh__tag) {
+    width: 100%;
+    max-width: 30rem;
+    margin-inline: auto;
+  }
+  .hh :global(.hh__tag.tag--hang::before) {
+    display: none;
+  }
+
+  @media (max-width: 30rem) {
+    .hh__inner {
+      gap: 1.75rem;
+      padding-top: 1.5rem;
+    }
+    .hh__lede {
+      margin-top: 1rem;
+      font-size: var(--text-body);
+    }
+    .hh__actions {
+      margin-top: 1.5rem;
+    }
+    .hh__actions .btn {
+      width: 100%;
+    }
+    /* Compact trust row so the tag starts above the fold. */
+    .hh :global(.hh__trust) {
+      margin-top: 1.25rem;
+      padding-top: 0.9rem;
+      gap: 0.4rem;
+      font-size: var(--text-fine);
+    }
+    .hh__hook {
+      display: none;
+    }
+    .hh :global(.hh__tag) {
+      --tilt: -0.5deg;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .hh {
+      --overhang: clamp(16rem, 8rem + 12vw, 22rem);
+    }
+    .hh__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(2.5rem, 4vw, 5rem);
+      align-items: start;
+      padding-bottom: 2.5rem;
+    }
+    .hh__text {
+      padding-top: clamp(0.5rem, 2vw, 2.5rem);
+    }
+    .hh__cabinet {
+      margin-top: calc(-1 * clamp(2rem, 1.4rem + 2.6vw, 4rem) + 1.75rem);
+    }
+  }
+
+  /* What is home watch: starts beside (or under) the hanging report ------ */
+  .hw__inner {
+    padding-top: calc(var(--overhang, 10rem) + clamp(2.5rem, 2rem + 2vw, 4rem));
+    padding-bottom: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);
+  }
+  .hw {
+    --overhang: clamp(9rem, 6rem + 10vw, 15rem);
+  }
+  .hw__text {
+    max-width: 40rem;
+  }
+  .hw__text h2 {
+    margin: 0;
+  }
+  .hw__text p {
+    margin: 1rem 0 0;
+  }
+  .hw__text .lead {
+    margin-top: 1.25rem;
+  }
+  .hw__text :global(.link-arrow) {
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 60rem) {
+    .hw__inner {
+      display: grid;
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(2.5rem, 4vw, 5rem);
+      padding-top: clamp(3.5rem, 2.6rem + 3.6vw, 6rem);
+    }
+  }
+
+  /* Report ----------------------------------------------------------------- */
+  .hr__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .hr__text h2 {
+    margin: 0;
+  }
+  .hr__text .lead {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+  .hr__points {
+    margin: 1.75rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .hr__points li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.75rem;
+    align-items: start;
+  }
+  .hr__points :global(.icon) {
+    margin-top: 0.3rem;
+    color: var(--color-cabinet-600);
+  }
+  .hr__text .muted {
+    margin: 1.75rem 0 0;
+    font-size: var(--text-meta);
+  }
+  .hr__text :global(.link-arrow) {
+    margin-top: 1rem;
+  }
+  .hr__sample {
+    min-width: 0;
+  }
+  @media (min-width: 60rem) {
+    .hr__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 5vw, 6rem);
+      align-items: start;
+    }
+    .hr__text {
+      position: sticky;
+      top: 7rem;
+    }
+  }
+
+  /* Audiences, areas -------------------------------------------------------- */
+  .hwho__more {
+    margin: 2.5rem 0 0;
+  }
+  .ha__inner {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .ha__text h2 {
+    margin: 0;
+  }
+  .ha__text .lead {
+    margin: 1rem 0 0;
+    color: var(--muted);
+  }
+  .ha__text p {
+    margin: 1rem 0 0;
+  }
+  .ha__text :global(.link-arrow) {
+    margin-top: 1.5rem;
+  }
+  .ha__map {
+    min-width: 0;
+  }
+  @media (min-width: 60rem) {
+    .ha__inner {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: clamp(3rem, 5vw, 6rem);
+      align-items: center;
+    }
+  }
+</style>

@@ -1,0 +1,236 @@
+---
+/**
+ * A2. /home-watch/whats-included/ (PLAN 5.1). PK: home watch checklist.
+ * The full checklist from src/data/checklist.ts (the same source as the
+ * lead-magnet PDF), the Texas high-risk items, the lead-magnet band mid-page
+ * and at the end. Schema: Service + FAQPage.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Tag from '../../components/Tag.astro';
+import SafeLink from '../../components/SafeLink.astro';
+import ChecklistFull from '../../components/ChecklistFull.astro';
+import ChecklistOffer from '../../components/ChecklistOffer.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { ROUTES } from '../../data/site';
+import { checklistGroups, checklistItemCount, getChecklistItem, getChecklistGroup } from '../../data/checklist';
+import { service } from '../../lib/schema';
+
+const title = 'Home Watch Checklist: Every Item We Check | Austin Managed';
+const description =
+  'The full home watch checklist we run on every visit, inside and out, with the Texas reason behind the riskiest items. Read it, then get the free PDF by email.';
+
+const example = getChecklistItem('sys-condensate');
+const exampleGroup = getChecklistGroup('systems');
+
+const risks = [
+  {
+    id: 'sys-condensate',
+    heading: 'The AC condensate drain',
+    body: 'Your AC pulls water out of the air all summer and sends it down a small drain line. When that line clogs, the pan under the air handler fills, and the next stop is your ceiling.',
+  },
+  {
+    id: 'wat-heater',
+    heading: 'The water heater pan',
+    body: 'Tank water heaters here often sit in attics and closets, and many drip before they fail. A wet pan is the early warning, if someone sees it.',
+  },
+  {
+    id: 'wat-icemaker',
+    heading: 'Ice maker and fridge water lines',
+    body: 'The thin line that feeds the ice maker runs behind the fridge where nobody looks. A slow leak there can soak a subfloor for weeks in an empty house.',
+  },
+  {
+    id: 'wat-exposed-pipes',
+    heading: 'Pipes exposed to a freeze',
+    body: 'Hard freezes are rare here, so many houses are not built for them. Outdoor faucets, backflow preventers and pipes in attics and crawl spaces split first, so they get checked first.',
+  },
+  {
+    id: 'sys-hvac',
+    heading: 'An AC that quits in August',
+    body: 'A closed house with no cooling holds heat and humidity, which is how mold and warped floors start. The thermostat reading is photographed every visit.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is the checklist the same for every house?',
+    a: `Yes. Every visit runs the same ${checklistItemCount}-item list. Items for features a house does not have, such as a pool, a well, septic or a generator, are marked "not at this house" in the report so you can see they were not skipped by accident.`,
+  },
+  {
+    q: 'Is a home watch visit the same as a home inspection?',
+    a: 'No. A home watch visit is a visual check of an empty house on a schedule. It is not a licensed home inspection. The roof is checked from the ground, walls are not opened, and systems are checked by whether they run and hold their settings, not by testing them like a technician would.',
+  },
+  {
+    q: 'Can I use the checklist myself?',
+    a: 'Yes. It is free, and the PDF is the same list we run on visits. [Get the checklist by email](/get-the-checklist/) and use it on your own trips back, or hand it to a neighbor or family member who checks on the house.',
+  },
+  {
+    q: 'What happens when an item does not pass?',
+    a: 'It is flagged at the top of the report with a photo and a note, and you are notified. If it needs a repair, we coordinate a licensed vendor with your approval. See how that looks in the [sample report](/home-watch/reports/).',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Home Watch', href: ROUTES.pillar }, { label: "What's Included" }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Home watch visit checklist', description, path: ROUTES.whatsIncluded })]}
+>
+  <Hero
+    title="The home watch checklist: what every visit checks"
+    lede={`Home watch is a scheduled visual inspection of your unoccupied home. This is the home watch checklist behind every visit: ${checklistItemCount} items in ${checklistGroups.length} groups, inside and out, with the Texas reason behind the riskiest ones.`}
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="wi-hero-tag">
+      <p class="wi-hero-tag__group">{exampleGroup.title}</p>
+      <p class="tag-title">{example.label}</p>
+      <p class="wi-hero-tag__why">{example.why}</p>
+      <p class="wi-hero-tag__meta">One line from the list, exactly as it reads below.</p>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" heading="How does the checklist work on a visit?" width="narrow" id="how-it-runs">
+    <Prose>
+      <p>
+        The person on the visit walks your house in the same order every time: outside first, then every room, then the
+        systems, the water, security and anything outdoors like a pool or a well. Each item gets a pass, a flag, or "not at
+        this house."
+      </p>
+      <p>
+        Key readings get a photo every visit, such as the thermostat and the water heater pan. Anything that looks wrong gets
+        a photo too, and it goes to the top of your report. The full report is timestamped and GPS-verified, so you can see
+        when the visit happened and that it happened at your house.
+      </p>
+      <p>
+        We publish the whole list so you know exactly what you are paying for. The value is in doing it on schedule, every
+        time, and writing it down.
+      </p>
+    </Prose>
+  </Section>
+
+  <Section heading="The full home watch checklist" id="full-checklist">
+    <ChecklistFull headingLevel={3} />
+  </Section>
+
+  <ChecklistOffer
+    id="checklist-offer-mid"
+    heading="Want this list as a PDF?"
+    body={`The same ${checklistItemCount} checks, laid out to print and carry, plus a 14-day countdown for leaving a Texas house empty. Free, sent to your inbox.`}
+  />
+
+  <Section tone="green" heading="Which checks matter most in Texas?" id="texas-risks">
+    <p class="wi-intro lead">
+      Most empty-house damage in Central Texas starts with water or heat. These five items are where we look hardest.
+    </p>
+    <ol class="wi-risks" role="list">
+      {
+        risks.map((r) => {
+          const item = getChecklistItem(r.id);
+          return (
+            <li>
+              <h3>{r.heading}</h3>
+              <p class="wi-risks__item">On the list as: {item.label}</p>
+              <p>{r.body}</p>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </Section>
+
+  <CtaBand
+    variant="mid"
+    heading="Want these checks done for you?"
+    body="Book a free consult. We confirm your address, go over your house and its systems, and you see the terms in writing before you pay anything."
+  />
+
+  <Section tone="paper" heading="What does the checklist not cover?" width="narrow" id="limits">
+    <Prose>
+      <p>A checklist is only useful if it is honest about its edges. A home watch visit is not:</p>
+      <ul>
+        <li><strong>A home inspection.</strong> Nobody climbs the roof, opens walls or tests systems like a licensed inspector.</li>
+        <li><strong>A repair visit.</strong> When something needs a plumber, an electrician or an HVAC technician, we coordinate a licensed vendor with your approval.</li>
+        <li><strong>Cleaning, yard work or pool service.</strong> We note what needs doing and can line up the people who do it.</li>
+        <li><strong>Security or alarm response.</strong> The visit checks for signs of entry. It is not a patrol.</li>
+      </ul>
+      <p>
+        Something unusual about your house? Tell us at the free consult. See <SafeLink href={ROUTES.howItWorks}>how home watch
+        works</SafeLink>.
+      </p>
+    </Prose>
+  </Section>
+
+  <Faq items={faqs} />
+
+  <ChecklistOffer id="checklist-offer-end" />
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.wi-hero-tag) {
+    max-width: 24rem;
+  }
+  .wi-hero-tag__group {
+    margin: 0 0 0.5rem;
+    font-size: var(--text-fine);
+    color: var(--color-ink-600);
+  }
+  .wi-hero-tag__why {
+    margin: 0.85rem 0 0;
+    font-size: var(--text-meta);
+    color: var(--color-ink-700);
+  }
+  .wi-hero-tag__meta {
+    margin: 1rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-stock-300);
+    font-size: var(--text-fine);
+    color: var(--color-ink-600);
+  }
+  .wi-intro {
+    margin: -1rem 0 2.5rem;
+    max-width: 40em;
+    color: var(--muted);
+  }
+  .wi-risks {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    column-gap: clamp(2rem, 5vw, 4.5rem);
+    border-top: 1px solid var(--rule-strong);
+  }
+  .wi-risks li {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .wi-risks h3 {
+    margin: 0;
+    font-size: var(--text-h4);
+  }
+  .wi-risks p {
+    margin: 0.6rem 0 0;
+    max-width: 60ch;
+  }
+  .wi-risks .wi-risks__item {
+    margin-top: 0.35rem;
+    font-size: var(--text-fine);
+    color: var(--muted);
+  }
+  @media (min-width: 56rem) {
+    .wi-risks {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .wi-risks li:first-child {
+      grid-column: 1 / -1;
+    }
+    .wi-risks li:first-child p {
+      max-width: 70ch;
+    }
+  }
+</style>

@@ -1,0 +1,427 @@
+---
+/**
+ * /about/: founder story and the network model (PLAN 5.5). Persuade mode.
+ * No founder photo exists (PLAN 11 item 10): render no image and no
+ * placeholder. No years in business, counts, employers or invented biography.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Section from '../components/Section.astro';
+import Tag from '../components/Tag.astro';
+import HookRail from '../components/HookRail.astro';
+import Icon from '../components/Icon.astro';
+import NotWhatWeDo from '../components/NotWhatWeDo.astro';
+import CoverageNote from '../components/CoverageNote.astro';
+import CityTags from '../components/CityTags.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { checklistItemCount } from '../data/checklist';
+import { ROUTES, SITE } from '../data/site';
+import { href } from '../lib/links';
+
+const title = 'About Austin Managed: Home Watch Run Like a System';
+const description =
+  'Meet Nick Hayghe and learn how Austin Managed runs home watch: one checklist, one report format and vetted local partners. Book a free consult to talk it over.';
+
+const parallels = [
+  {
+    it: 'Watching servers in a room nobody sits in',
+    home: 'Visiting a house nobody is living in',
+  },
+  {
+    it: 'The same runbook, every check, no shortcuts',
+    home: `The same ${checklistItemCount}-item checklist on every visit, inside and out`,
+  },
+  {
+    it: 'A ticket with a time on it for everything touched',
+    home: 'A timestamped, GPS-verified photo report after every visit',
+  },
+  {
+    it: 'Small warnings handled before they become outages',
+    home: 'A drip under a sink reported before it becomes a ceiling',
+  },
+  {
+    it: 'The right specialist called, with the owner’s say-so',
+    home: 'A licensed vendor coordinated, with your approval',
+  },
+];
+
+const howLink = href(ROUTES.howItWorks);
+const reportsLink = href(ROUTES.reports);
+const areasLink = href(ROUTES.serviceAreas);
+const faqLink = href(ROUTES.faq);
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'About' }]}>
+  <Hero
+    title="About Austin Managed Home Watch"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home. We run it the way good IT teams run systems nobody is looking at: the same checklist every time, a written record of every check, and a clear plan when something is off."
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="about-tag">
+      <p class="tag-title">How the work is split</p>
+      <dl class="about-tag__list">
+        <div>
+          <dt>Austin Managed</dt>
+          <dd>The checklist, the report format, the billing, and your point of contact.</dd>
+        </div>
+        <div>
+          <dt>A vetted local partner</dt>
+          <dd>Drives to your house and does the visit, to our checklist.</dd>
+        </div>
+        <div>
+          <dt>You</dt>
+          <dd>Get the photo report after every visit, and approve any repair.</dd>
+        </div>
+      </dl>
+    </Tag>
+  </Hero>
+
+  <Section tone="stock" heading="Who runs Austin Managed?" id="founder">
+    <div class="founder">
+      <div class="founder__text">
+        <p class="lead">
+          Austin Managed Home Watch was started by Nick Hayghe, who lives in Austin. His background is in technology and
+          managed IT services, the kind of work where you look after systems for people who are not in the room.
+        </p>
+        <p>
+          That work teaches a few habits. You write the checklist down and follow it every time, even when nothing looks
+          wrong. You keep a record that shows what was checked and when. And you tell the owner early, in plain words,
+          before a small warning turns into an expensive problem.
+        </p>
+        <p>
+          An empty house is a lot like a server room nobody visits. Things fail quietly. An AC drain clogs, a supply line
+          weeps, a breaker trips, mail piles up on the porch. Nobody notices until someone walks in, and by then the
+          damage has had time to grow.
+        </p>
+        <p>
+          Home watch is the fix for that, and it is not new. What Austin Managed adds is the discipline: one standard,
+          written down, checked the same way on every visit, with proof you can see from wherever you are.
+        </p>
+      </div>
+      <figure class="founder__sign" aria-label="Founder">
+        <p class="founder__name">{SITE.founder.name}</p>
+        <p class="founder__role">Founder, Austin Managed Home Watch</p>
+        <p class="founder__place"><Icon name="pin" size="1.1rem" /> Austin, Texas</p>
+      </figure>
+    </div>
+  </Section>
+
+  <Section
+    tone="paper"
+    heading="Where do the checklists and reports come from?"
+    intro="From managed IT. The habits that keep a company's systems running map almost one to one onto keeping an empty house safe."
+    id="systems"
+  >
+    <div class="parallels" role="table" aria-label="Managed IT habits and the home watch version of each">
+      <div class="parallels__head" role="row">
+        <span role="columnheader">In managed IT</span>
+        <span role="columnheader">At your house</span>
+      </div>
+      {
+        parallels.map((p) => (
+          <div class="parallels__row" role="row">
+            <span class="parallels__it" role="cell">{p.it}</span>
+            <span class="parallels__arrow" aria-hidden="true">
+              <Icon name="arrow-right" size="1.25rem" />
+            </span>
+            <span class="parallels__home" role="cell">{p.home}</span>
+          </div>
+        ))
+      }
+    </div>
+    <p class="parallels__links">
+      {reportsLink && (
+        <a class="link-arrow" href={reportsLink}>
+          See a sample visit report <Icon name="arrow-right" />
+        </a>
+      )}
+      {howLink && (
+        <a class="link-arrow" href={howLink}>
+          How home watch works <Icon name="arrow-right" />
+        </a>
+      )}
+    </p>
+  </Section>
+
+  <Section tone="green" heading="Why a network of local partners?" id="model">
+    <div class="model">
+      <div class="model__text">
+        <p class="lead">
+          Here is the model, stated plainly: Nick does not do the visits himself. Vetted local home watch partners do,
+          under the Austin Managed name and to the Austin Managed standard.
+        </p>
+        <p>
+          A single person with a truck can only cover so many miles of the Austin area. Lakeway, Georgetown and Dripping
+          Springs are each a long drive from the others. Local partners who already work near your house can visit on
+          schedule without spending half the day on MoPac or 71.
+        </p>
+        <p>
+          What stays the same no matter who drives to your house is the part you care about. Every partner works from one
+          checklist and files one report format. Austin Managed owns the billing and the relationship with you, so you
+          have one contact, one bill, and reports that look the same every time.
+        </p>
+        <p>
+          If a visit turns up something wrong, you hear it from us, with photos. If it needs a repair, we line up a
+          licensed vendor with your approval. We document it, we tell you, and we coordinate. We do not do the repair.
+        </p>
+      </div>
+      <HookRail layout="flow" gap="loose" label="One standard across every visit" class="model__rail">
+        <Tag as="li" hang size="md" tone="stock">
+          <span class="tag-title">One checklist</span>
+          <span class="tag-meta tnum">{checklistItemCount} items, inside and out</span>
+        </Tag>
+        <Tag as="li" hang size="sm" tone="stock">
+          <span class="tag-title">One report</span>
+          <span class="tag-meta">Photos, time and GPS</span>
+        </Tag>
+        <Tag as="li" hang size="md" tone="stock">
+          <span class="tag-title">One contact</span>
+          <span class="tag-meta">Austin Managed, not a stranger</span>
+        </Tag>
+        <Tag as="li" hang size="sm" tone="stock">
+          <span class="tag-title">One bill</span>
+          <span class="tag-meta">Every month</span>
+        </Tag>
+      </HookRail>
+    </div>
+  </Section>
+
+  <Section tone="stock" heading="Where do we work?" id="service-area">
+    <div class="area">
+      <div class="area__text">
+        <p>
+          Austin Managed serves the Austin metro, the Lake Travis area and the near Hill Country. We would rather say no
+          to a house than promise visits we cannot make on schedule.
+        </p>
+        <p>
+          That is why coverage is confirmed address by address, not city by city. A town being listed on this site means
+          we work there. It does not mean every road in it is covered yet. We check your exact address at the consult,
+          before you pay anything.
+        </p>
+        {areasLink && (
+          <p>
+            <a class="link-arrow" href={areasLink}>
+              See every service area <Icon name="arrow-right" />
+            </a>
+          </p>
+        )}
+        <CoverageNote class="area__note" />
+      </div>
+      <div class="area__cities">
+        <CityTags tone="outline" headingLevel={3} />
+      </div>
+    </div>
+  </Section>
+
+  <Section tone="paper">
+    <NotWhatWeDo
+      intro="Part of running this like a system is being clear about where the job stops. These are the things we will tell you no on, up front."
+    />
+    {
+      faqLink && (
+        <p class="not__more">
+          <a class="link-arrow" href={faqLink}>
+            Read the full FAQ <Icon name="arrow-right" />
+          </a>
+        </p>
+      )
+    }
+  </Section>
+
+  <CtaBand
+    variant="closing"
+    heading="Talk it over with Austin Managed"
+    body="Book a free consult. We confirm your address, go over your house, and put the terms in writing before anything starts or anything is charged."
+  />
+</BaseLayout>
+
+<style>
+  /* Hero tag: who does what */
+  :global(.about-tag) {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .about-tag__list {
+    margin: 1rem 0 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .about-tag__list div {
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--rule);
+  }
+  .about-tag__list dt {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--text-h4);
+    line-height: 1.2;
+  }
+  .about-tag__list dd {
+    margin: 0.25rem 0 0;
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+
+  /* Founder */
+  .founder {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .founder__text {
+    max-width: 66ch;
+  }
+  @media (min-width: 64rem) {
+    .founder {
+      grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .founder__sign {
+      margin-top: 0.5rem;
+    }
+  }
+  .founder__text p {
+    margin: 0;
+  }
+  .founder__text p + p {
+    margin-top: 1.1rem;
+  }
+  .founder__sign {
+    margin: 0;
+    align-self: start;
+    padding-top: 1.25rem;
+    border-top: 2px solid var(--fg);
+    max-width: 20rem;
+  }
+  .founder__name {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 650;
+    line-height: 1.15;
+  }
+  .founder__role {
+    margin: 0.35rem 0 0;
+    color: var(--muted);
+  }
+  .founder__place {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0.75rem 0 0;
+    font-size: var(--text-meta);
+    font-weight: 600;
+  }
+  .founder__place :global(.icon) {
+    color: var(--rail);
+  }
+
+  /* IT to house parallels */
+  .parallels {
+    max-width: 62rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .parallels__head {
+    display: none;
+  }
+  .parallels__row {
+    display: grid;
+    gap: 0.35rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+  .parallels__it {
+    color: var(--muted);
+    font-size: var(--text-meta);
+  }
+  .parallels__home {
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .parallels__arrow {
+    display: none;
+    color: var(--rail);
+  }
+  .parallels__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2rem;
+    margin: 2rem 0 0;
+  }
+  @media (min-width: 48rem) {
+    .parallels__head {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) 2.5rem minmax(0, 6fr);
+      padding-block: 0.75rem;
+      font-size: var(--text-fine);
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--rule-strong);
+    }
+    .parallels__head span:last-child {
+      grid-column: 3;
+    }
+    .parallels__row {
+      grid-template-columns: minmax(0, 5fr) 2.5rem minmax(0, 6fr);
+      align-items: baseline;
+      gap: 0;
+    }
+    .parallels__it {
+      font-size: var(--text-body);
+    }
+    .parallels__arrow {
+      display: block;
+      align-self: center;
+    }
+  }
+
+  /* Model */
+  .model {
+    display: grid;
+    gap: 3rem;
+  }
+  .model__text {
+    max-width: 64ch;
+  }
+  .model__text p {
+    margin: 0;
+  }
+  .model__text p + p {
+    margin-top: 1.1rem;
+  }
+  @media (min-width: 64rem) {
+    .model {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: clamp(3rem, 5vw, 5rem);
+      align-items: start;
+    }
+    .model :global(.model__rail) {
+      margin-top: 0.5rem;
+    }
+  }
+
+  /* Service area */
+  .area {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .area__text {
+    max-width: 62ch;
+  }
+  .area__text > p {
+    margin: 0 0 1.1rem;
+  }
+  .area :global(.area__note) {
+    margin-top: 1.75rem;
+  }
+  @media (min-width: 64rem) {
+    .area {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+  }
+
+  .not__more {
+    margin: 2rem 0 0;
+  }
+</style>

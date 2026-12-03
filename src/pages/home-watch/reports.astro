@@ -1,0 +1,316 @@
+---
+/**
+ * A5. /home-watch/reports/ (PLAN 5.1). PK: home watch report.
+ * The full fictional sample report, annotated (desktop), the phone view,
+ * what GPS / timestamp / photo verification mean, how a flagged item is
+ * escalated (mechanism only, no response times), delivery = "after every
+ * visit". Schema: Service + FAQPage.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import SafeLink from '../../components/SafeLink.astro';
+import SampleReport from '../../components/SampleReport.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { ROUTES } from '../../data/site';
+import { SAMPLE_LABEL } from '../../data/sampleReport';
+import { checklistItemCount } from '../../data/checklist';
+import { service } from '../../lib/schema';
+
+const title = 'Home Watch Report: An Annotated Sample | Austin Managed';
+const description =
+  'See a full home watch report: timestamps, GPS check-in, photos, every checklist item and a flagged problem, annotated line by line. Then book a free consult.';
+
+const notes = [
+  { title: 'The house and the date', body: 'The address, the day and your plan. This address is made up.' },
+  { title: 'Arrived, left, time on site', body: 'Timestamped arrival and departure, so you can see the visit happened and how long it took.' },
+  { title: 'Temperatures', body: 'Inside temperature, the thermostat setting and the weather outside. In a Texas summer, this is the line to read first.' },
+  { title: 'GPS check-in', body: 'The location is recorded at the house when the visit starts. The sample rounds it; yours shows your address.' },
+  { title: 'The flagged item', body: 'Anything wrong goes to the top, with a note, a photo number and each step taken since.' },
+  { title: 'Photos', body: 'Numbered and timed: key readings, plus anything flagged.' },
+  { title: 'Every checklist item', body: `All ${checklistItemCount} items, grouped. Each one is marked clear, flagged, or not at this house.` },
+];
+
+const verify = [
+  {
+    term: 'Timestamped',
+    body: 'Arrival and departure times are recorded when they happen, not typed in afterward. You can see each visit happened on schedule and how long it lasted.',
+  },
+  {
+    term: 'GPS-verified',
+    body: 'The check-in location is captured at the house. It proves where the visit happened. It does not prove every room was walked, which is why the checklist and photos are there too.',
+  },
+  {
+    term: 'Photographed',
+    body: 'Photos carry their own time. Key readings like the thermostat and the water heater pan are photographed every visit, so you can compare one visit to the last.',
+  },
+];
+
+const escalation = [
+  { title: 'Flagged in the report', body: 'The item goes to the top of the report with a photo and a plain note about what was seen.' },
+  { title: 'You are notified', body: 'You hear about it directly, not only when you open the report. You set the contact order at setup: you, then a backup person.' },
+  { title: 'A vendor visit, with your approval', body: 'If it needs a repair, we coordinate a licensed vendor. Nothing is booked on your house without your say-so.' },
+  { title: 'The result, on record', body: 'The next visit photographs the fix, and the report says so. Both the flag and the fix stay on record in your reports.' },
+];
+
+const faqs = [
+  {
+    q: 'When do I get the report?',
+    a: 'After every visit. It goes to your phone and your email, so you do not need to log in anywhere to read it.',
+  },
+  {
+    q: 'Is the sample a real house?',
+    a: 'No. The address is made up and the report is labelled as a sample. Everything else matches what you would get: the same checklist, the same layout, the same kind of photos.',
+  },
+  {
+    q: 'Can I share a report with my insurance agent or family?',
+    a: 'Yes. It is your report. Forward it to your agent, a family member, a listing agent or the executor of an estate. Ask your agent what they want to see while the house is empty.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Home Watch', href: ROUTES.pillar }, { label: 'Reports' }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Home watch visit reports', description, path: ROUTES.reports })]}
+>
+  <Hero
+    title="The home watch report you get after every visit"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home. The home watch report is how you see it happened: timestamped, GPS-verified, photographed, item by item. Here is a full sample, annotated."
+  />
+
+  <Section tone="paper" heading="A full sample report, annotated" intro={`${SAMPLE_LABEL} It uses the real checklist, so it reads exactly like yours would.`} id="report">
+    <div class="rp-annotated">
+      <aside class="rp-notes" aria-labelledby="rp-notes-heading">
+        <h3 id="rp-notes-heading">How to read it, top to bottom</h3>
+        <ol role="list">
+          {
+            notes.map((n, i) => (
+              <li>
+                <span class="rp-notes__n tnum" aria-hidden="true">{i + 1}</span>
+                <div>
+                  <p class="rp-notes__title">{n.title}</p>
+                  <p>{n.body}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </aside>
+      <div class="rp-report">
+        <SampleReport variant="full" headingLevel={3} />
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand
+    variant="mid"
+    heading="Want a report like this for your house?"
+    body="Book a free consult. We confirm your address, go over the checklist for your house, and you get the terms in writing before you pay anything."
+  />
+
+  <Section tone="green" heading="What do GPS, timestamp and photo verification mean?" id="verification">
+    <dl class="rp-verify">
+      {
+        verify.map((v) => (
+          <div>
+            <dt>{v.term}</dt>
+            <dd>{v.body}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </Section>
+
+  <Section heading="What it looks like on your phone" id="phone">
+    <div class="rp-phone">
+      <div class="rp-phone__device">
+        <SampleReport variant="phone" link={false} />
+      </div>
+      <Prose>
+        <p>
+          The same report, sized for a phone. The flagged item and the totals come first, so you can read the important part
+          in a few seconds while you are somewhere else entirely.
+        </p>
+        <p>
+          It arrives after every visit, on your phone and in your email. Keep it, forward it, or file it with your insurance
+          papers. Every report stays in your email as a dated record.
+        </p>
+        <p>
+          Want to see what is on the list behind each line? Read the <SafeLink href={ROUTES.whatsIncluded}>full home watch
+          checklist</SafeLink>.
+        </p>
+      </Prose>
+    </div>
+  </Section>
+
+  <Section tone="stock-deep" heading="What happens when a visit finds a problem?" id="escalation">
+    <ol class="rp-steps" role="list">
+      {
+        escalation.map((s, i) => (
+          <li>
+            <span class="rp-steps__n tnum" aria-hidden="true">{i + 1}</span>
+            <h3>
+              <span class="visually-hidden">Step {i + 1}: </span>
+              {s.title}
+            </h3>
+            <p>{s.body}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="rp-steps__note measure">
+      We do not do the repair ourselves. Home watch is the eyes on the house and the coordination; the licensed trade does the
+      work. See <SafeLink href={ROUTES.howItWorks}>how home watch works</SafeLink> from the first call on.
+    </p>
+  </Section>
+
+  <Faq items={faqs} tone="paper" />
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  .rp-annotated {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .rp-report {
+    min-width: 0;
+  }
+  .rp-notes h3 {
+    margin: 0 0 1rem;
+    font-size: var(--text-h4);
+  }
+  .rp-notes ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .rp-notes li {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.5rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rp-notes__n {
+    font-family: var(--font-display);
+    font-weight: 650;
+    font-size: var(--text-h4);
+    line-height: 1.2;
+    color: var(--color-cabinet-700);
+  }
+  .rp-notes p {
+    margin: 0;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .rp-notes .rp-notes__title {
+    font-weight: 700;
+    color: var(--fg);
+    margin-bottom: 0.15rem;
+  }
+  .rp-verify {
+    margin: 0;
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .rp-verify div {
+    display: grid;
+    gap: 0.4rem 2rem;
+    padding-block: 1.4rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .rp-verify dt {
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .rp-verify dd {
+    margin: 0;
+    max-width: 60ch;
+  }
+  .rp-verify__foot {
+    margin: 2rem 0 0;
+    max-width: 52ch;
+    font-size: var(--text-lead);
+    color: var(--color-stock-100);
+  }
+  .rp-phone {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+  .rp-phone__device {
+    width: 100%;
+    max-width: 23rem;
+    justify-self: center;
+  }
+  .rp-steps {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 2rem;
+  }
+  .rp-steps li {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-content: start;
+  }
+  .rp-steps__n {
+    grid-row: span 2;
+    font-family: var(--font-display);
+    font-size: var(--text-h2);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--color-cabinet-700);
+  }
+  .rp-steps h3 {
+    margin: 0;
+    font-size: var(--text-h4);
+  }
+  .rp-steps p {
+    margin: 0.4rem 0 0;
+    color: var(--muted);
+  }
+  .rp-steps__note {
+    margin: 2.5rem 0 0;
+  }
+  @media (min-width: 48rem) {
+    .rp-verify div {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+    .rp-steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.5rem clamp(2rem, 5vw, 4rem);
+    }
+  }
+  @media (min-width: 64rem) {
+    .rp-annotated {
+      grid-template-columns: 19rem minmax(0, 1fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+    .rp-notes {
+      position: sticky;
+      top: 7rem;
+    }
+    .rp-phone {
+      grid-template-columns: 23rem minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+    .rp-steps {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+</style>

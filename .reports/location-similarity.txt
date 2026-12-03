@@ -1,7 +1,53 @@
-Location similarity (main body text). Limit 0.6. Generated 2026-12-03T18:34:58.841Z.
+Location similarity (main body text). Limit 0.6. Generated 2026-12-03T19:00:10.744Z.
 
-Pages: 0
+Pages: 8
+  austin               1498 words
+  cedar-park           1492 words
+  dripping-springs     1495 words
+  georgetown           1487 words
+  lago-vista           1496 words
+  lakeway              1481 words
+  leander              1390 words
+  round-rock           1449 words
 
 Pairs, most similar first:
   pair                                         jaccard5  sequence
-  (fewer than two location pages: nothing to compare)
+  austin / cedar-park                             0.183     0.454
+  austin / georgetown                             0.184     0.450
+  cedar-park / lakeway                            0.182     0.445
+  cedar-park / georgetown                         0.184     0.444
+  georgetown / lakeway                            0.186     0.442
+  austin / lago-vista                             0.183     0.441
+  dripping-springs / lakeway                      0.185     0.441
+  austin / lakeway                                0.184     0.440
+  lago-vista / lakeway                            0.187     0.438
+  dripping-springs / lago-vista                   0.183     0.435
+  cedar-park / dripping-springs                   0.181     0.431
+  dripping-springs / georgetown                   0.181     0.429
+  austin / dripping-springs                       0.181     0.425
+  georgetown / lago-vista                         0.186     0.413
+  cedar-park / round-rock                         0.162     0.413
+  cedar-park / lago-vista                         0.182     0.410
+  georgetown / round-rock                         0.159     0.406
+  austin / round-rock                             0.162     0.406
+  leander / round-rock                            0.164     0.397
+  georgetown / leander                            0.164     0.389
+  cedar-park / leander                            0.161     0.388
+  lakeway / round-rock                            0.159     0.384
+  dripping-springs / round-rock                   0.157     0.382
+  lakeway / leander                               0.162     0.380
+  lago-vista / round-rock                         0.161     0.374
+  austin / leander                                0.161     0.372
+  dripping-springs / leander                      0.160     0.369
+  lago-vista / leander                            0.162     0.368
+
+Matrix (jaccard5 / sequence):
+                  austin  cedar-park dripping-sp  georgetown  lago-vista     lakeway     leander  round-rock
+austin                 -   0.18/0.45   0.18/0.42   0.18/0.45   0.18/0.44   0.18/0.44   0.16/0.37   0.16/0.41
+cedar-park     0.18/0.45           -   0.18/0.43   0.18/0.44   0.18/0.41   0.18/0.44   0.16/0.39   0.16/0.41
+dripping-sp    0.18/0.42   0.18/0.43           -   0.18/0.43   0.18/0.43   0.19/0.44   0.16/0.37   0.16/0.38
+georgetown     0.18/0.45   0.18/0.44   0.18/0.43           -   0.19/0.41   0.19/0.44   0.16/0.39   0.16/0.41
+lago-vista     0.18/0.44   0.18/0.41   0.18/0.43   0.19/0.41           -   0.19/0.44   0.16/0.37   0.16/0.37
+lakeway        0.18/0.44   0.18/0.44   0.19/0.44   0.19/0.44   0.19/0.44           -   0.16/0.38   0.16/0.38
+leander        0.16/0.37   0.16/0.39   0.16/0.37   0.16/0.39   0.16/0.37   0.16/0.38           -   0.16/0.40
+round-rock     0.16/0.41   0.16/0.41   0.16/0.38   0.16/0.41   0.16/0.37   0.16/0.38   0.16/0.40           -

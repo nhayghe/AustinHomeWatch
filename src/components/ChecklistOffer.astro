@@ -8,6 +8,8 @@
  * Props
  * - heading: override (default "Get the Austin Home Watch Checklist")
  * - body:    override the paragraph
+ * - id:      id prefix for the section heading (default 'checklist-offer');
+ *            pass a different one when the band appears twice on a page
  *
  * Usage
  *   <ChecklistOffer />
@@ -20,8 +22,10 @@ import { href } from '../lib/links';
 interface Props {
   heading?: string;
   body?: string;
+  id?: string;
 }
 const target = href(ROUTES.checklist);
+const headingId = `${Astro.props.id ?? 'checklist-offer'}-heading`;
 const heading = Astro.props.heading ?? 'Get the Austin Home Watch Checklist';
 const body =
   Astro.props.body ??
@@ -30,10 +34,10 @@ const body =
 
 {
   target && (
-    <section class="offer tone-stock-deep" aria-labelledby="checklist-offer-heading">
+    <section class="offer tone-stock-deep" aria-labelledby={headingId}>
       <div class="offer__inner wrap">
         <div class="offer__text">
-          <h2 id="checklist-offer-heading">{heading}</h2>
+          <h2 id={headingId}>{heading}</h2>
           <p>{body}</p>
           <a class="btn btn-secondary btn-lg" href={target}>
             {CTA.checklist}

@@ -1,0 +1,276 @@
+---
+/**
+ * /book-a-consult/: THE conversion page (PLAN 5.5, 7). reducedNav, no
+ * sidebar. Mobile first: short heading, then the form above the fold.
+ * - Full ConsultForm (?plan= preselect is handled by the form script).
+ * - TrustStrip stacked beside the form, CoverageNote under it.
+ * - Booking embed slot renders only when PUBLIC_BOOKING_EMBED_URL is set.
+ * - What happens next: 3 honest steps, no time promises. RESPONSE_COMMITMENT
+ *   prints only when set.
+ * - 4 FAQs (FAQPage schema).
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Section from '../components/Section.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import CoverageNote from '../components/CoverageNote.astro';
+import Faq from '../components/Faq.astro';
+import ConsultForm from '../components/forms/ConsultForm.astro';
+import { config } from '../config';
+import { HOME_WATCH_DEFINITION, ROUTES } from '../data/site';
+import { service } from '../lib/schema';
+
+const title = 'Book a Free Home Watch Consult | Austin Managed Home Watch';
+const description =
+  'Book a free home watch consult for your empty Austin-area house. We confirm your address is covered and put the terms in writing before you pay anything.';
+
+const steps = [
+  {
+    title: 'We get in touch',
+    body: 'We reach you the way you asked, by call, text or email, to find a time for the consult.',
+  },
+  {
+    title: 'The free consult',
+    body: 'We confirm a vetted local partner can reach your address on your schedule, and go over the house, its systems and how long it will sit empty.',
+  },
+  {
+    title: 'Terms in writing, then visits',
+    body: 'You get the service agreement in writing. Nothing is charged and no visit happens until you say yes.',
+  },
+];
+
+const faqs = [
+  {
+    q: 'Is the consult really free?',
+    a: 'Yes. The consult costs nothing and does not sign you up for anything. You decide after you have seen the terms in writing.',
+  },
+  {
+    q: 'Why is my address not on the form?',
+    a: 'A web form is no place for the address of an empty house. We ask for the city here and the street address on the call, and confirm coverage for that address before any payment.',
+  },
+  {
+    q: 'Which plan should I pick?',
+    a: `You do not have to pick one to book. We talk through how long the house sits empty and what your policy asks for, then suggest a cadence. You can [compare the plans](${ROUTES.pricing}) before the call.`,
+  },
+  {
+    q: 'What about contract length, keys and cancelling?',
+    a: 'Those terms are set out in writing in the service agreement. We walk through them with you at the consult, before any service starts or any payment is taken.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  reducedNav
+  breadcrumbs={[{ label: 'Book a Consult' }]}
+  jsonLd={[
+    service({
+      name: 'Free home watch consult',
+      description: 'A free consult to confirm coverage for your address, go over your house and schedule, and put service terms in writing.',
+      path: ROUTES.book,
+    }),
+  ]}
+>
+  <section class="book tone-green" aria-labelledby="page-title">
+    <div class="wrap book__inner">
+      <header class="book__head">
+        <h1 id="page-title">Book a free home watch consult</h1>
+        <p class="book__lede">
+          Home watch is {HOME_WATCH_DEFINITION}. Tell us about the house; we confirm coverage before you pay anything.
+        </p>
+      </header>
+
+      <div class="book__form" id="consult">
+        <div class="book__card tone-paper">
+          <span class="book__eyelet" aria-hidden="true"></span>
+          <ConsultForm id="book-consult" />
+        </div>
+      </div>
+
+      <aside class="book__aside" aria-label="What you get">
+        <TrustStrip layout="stack" class="book__trust" />
+        {config.responseCommitment && <p class="book__commit">{config.responseCommitment}</p>}
+        <CoverageNote class="book__coverage" />
+      </aside>
+    </div>
+  </section>
+
+  <Section tone="stock" heading="What happens next" id="next">
+    <ol class="next" role="list">
+      {
+        steps.map((s, i) => (
+          <li class="next__step">
+            <span class="next__num tnum" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </Section>
+
+  {
+    config.bookingEmbedUrl && (
+      <Section tone="paper" heading="Prefer to pick a time yourself?" id="schedule">
+        <div class="embed">
+          <iframe
+            src={config.bookingEmbedUrl}
+            title="Pick a time for your free home watch consult"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+          />
+        </div>
+      </Section>
+    )
+  }
+
+  <Faq items={faqs} heading="Before you book" tone="paper" />
+</BaseLayout>
+
+<style>
+  .book__inner {
+    display: grid;
+    gap: 1.25rem;
+    padding-block: 0.5rem clamp(2.5rem, 2rem + 3vw, 5rem);
+  }
+  .book h1 {
+    margin: 0;
+    color: var(--color-stock-50);
+    font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem);
+    text-wrap: balance;
+  }
+  .book__lede {
+    margin: 0.6rem 0 0;
+    max-width: 36em;
+    color: var(--color-stock-100);
+  }
+  .book__form {
+    filter: drop-shadow(0 10px 18px rgb(8 20 16 / 0.35));
+  }
+  .book__card {
+    position: relative;
+    padding: 2.25rem clamp(1rem, 0.6rem + 2vw, 2.5rem) clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+    clip-path: polygon(1.5rem 0, calc(100% - 1.5rem) 0, 100% 1.5rem, 100% 100%, 0 100%, 0 1.5rem);
+  }
+  .book__eyelet {
+    position: absolute;
+    top: 0.7rem;
+    left: 50%;
+    width: 0.9rem;
+    height: 0.9rem;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: var(--color-cabinet-800);
+    box-shadow: 0 0 0 3px var(--color-brass-400);
+  }
+  .book__aside {
+    color: var(--color-stock-100);
+  }
+  .book :global(.book__trust) {
+    padding-top: 0.25rem;
+  }
+  .book__commit {
+    margin: 1.25rem 0 0;
+    font-weight: 700;
+    color: var(--color-stock-50);
+  }
+  .book :global(.book__coverage) {
+    margin-top: 1.5rem;
+  }
+
+  /* Phones: larger tap targets and inputs */
+  .book__form :global(input:not([type='radio']):not([type='checkbox'])),
+  .book__form :global(select),
+  .book__form :global(textarea) {
+    font-size: 1.125rem;
+  }
+  .book__form :global(.btn) {
+    width: 100%;
+  }
+
+  @media (min-width: 64rem) {
+    .book__inner {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      column-gap: clamp(2.5rem, 5vw, 5rem);
+      row-gap: 2rem;
+      padding-top: 1rem;
+    }
+    .book__head {
+      grid-column: 1 / -1;
+    }
+    .book__aside {
+      padding-top: 2.5rem;
+    }
+    .book__form :global(.btn) {
+      width: auto;
+    }
+  }
+
+  /* What happens next */
+  .next {
+    display: grid;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: none;
+  }
+  .next__step {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    gap: 1rem;
+    align-items: start;
+    align-content: start;
+  }
+  .next__num {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1.5px solid var(--rule-strong);
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 650;
+  }
+  .next h3 {
+    margin: 0.35rem 0 0.4rem;
+    font-size: var(--text-h4);
+  }
+  .next p {
+    margin: 0;
+    max-width: 34em;
+  }
+  @media (min-width: 52rem) {
+    .next {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.5rem, 3vw, 3rem);
+      border-top: 1px solid var(--rail);
+      padding-top: 1.75rem;
+    }
+    .next__step {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Booking embed */
+  .embed {
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .embed iframe {
+    display: block;
+    width: 100%;
+    min-height: 44rem;
+    border: 0;
+  }
+  /* Keep inputs at their natural height when a neighbour in the row has a hint. */
+  .book__form :global(.field) {
+    align-content: start;
+  }
+</style>

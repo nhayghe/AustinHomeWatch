@@ -1,0 +1,252 @@
+---
+/**
+ * /who-we-serve/ hub (PLAN 5.3): overview plus all six audiences, each in an
+ * anchored section (id = slug) so the home page and other pages can link to
+ * an audience before its own page exists. Audiences with a published page
+ * link to it; the rest link onward to related pages that exist.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Tag from '../../components/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import AudienceTags from '../../components/AudienceTags.astro';
+import NotWhatWeDo from '../../components/NotWhatWeDo.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { AUDIENCES } from '../../data/audiences';
+import { getAudience } from '../../lib/content';
+import { href } from '../../lib/links';
+import { ROUTES, route } from '../../data/site';
+import { renderInline } from '../../lib/markdown';
+
+interface Block {
+  question: string;
+  body: string[];
+  fits: string;
+  more?: { href: string; label: string }[];
+}
+
+const blocks: Record<string, Block> = {
+  'second-home-owners': {
+    question: 'Do you have a lake house or a Hill Country place you use a few weeks a year?',
+    body: [
+      'Then your house spends most of the year empty, often a long drive from where you live. We check it between your trips, with extra attention to the things town houses rarely have: wells, septic, propane, generators, big lots and long rooflines.',
+      'Twice a month is the usual baseline, and a pre-arrival visit can have the house cool and the water run before you get there.',
+    ],
+    fits: 'Lakeway, Lago Vista, Spicewood, Marble Falls and the rest of the lake.',
+  },
+  snowbirds: {
+    question: 'Are you gone for a season, three to six months at a time?',
+    body: [
+      'Whether you leave Georgetown for the summer or come to Texas only for the winter, the house sits empty for months. Visits keep the AC, the water and the mail in check, and opening and closing visits bracket the season.',
+      'A good neighbor is a gift. A schedule, a checklist and a photo report are a system.',
+    ],
+    fits: 'Sun City and the rest of Georgetown, Austin, Dripping Springs.',
+  },
+  'vacant-homes-for-sale': {
+    question: 'Is your house listed and empty?',
+    body: [
+      'A vacant listing has to stay show-ready, and a leak found by a buyer at the inspection can cost far more than the repair. Visits catch water, heat and pest problems early, collect the flyers and door hangers, and give you and your listing agent a dated record of the condition.',
+      'Many homeowners policies change once a house sits empty for a while, often 60 days. Ask your agent what yours says.',
+    ],
+    fits: 'Sellers who have already moved, and the listing agents who work with them.',
+    more: [{ href: ROUTES.forRealtors, label: 'For Realtors with vacant listings' }],
+  },
+  'probate-and-estate-homes': {
+    question: 'Are you the executor of an estate with an empty house in it?',
+    body: [
+      'Texas law generally expects the personal representative to keep estate property in good repair until it is sold or distributed. Your attorney can tell you what that means for your estate. A dated photo report after every visit is a plain record for the estate file.',
+      'If you live out of town, we are the people who see the house, and we coordinate vendors with you, the attorney or the Realtor.',
+    ],
+    fits: 'Executors, administrators and the attorneys who advise them.',
+    more: [{ href: ROUTES.partners, label: 'For attorneys and other partners' }],
+  },
+  'relocating-away': {
+    question: 'Did you move away before the Austin house sold?',
+    body: [
+      'A new job starts on its own schedule, and the old house does not always sell on the same one. Until it closes, visits keep it in the condition you left it, catch problems before a buyer does, and meet a vendor at the house without you flying back.',
+      'When the house sells, the last report shows the condition you handed over.',
+    ],
+    fits: 'Owners in growing suburbs like Leander, Cedar Park and Pflugerville, and anyone between two houses.',
+  },
+  'extended-travel': {
+    question: 'Are you away for one to six months?',
+    body: [
+      'A work assignment, a sabbatical, a long stretch in an RV or a deployment can leave a house empty for months. Home watch is not house sitting: nobody stays in your home. A partner visits on schedule and you see the report wherever you are.',
+      'You come home to the house as you left it, and a dated record of every visit while you were gone.',
+    ],
+    fits: 'Travelers, people on assignment and military families.',
+    more: [{ href: ROUTES.vsHouseSitter, label: 'Home watch or a house sitter?' }],
+  },
+};
+
+const sections = AUDIENCES.map((a) => {
+  const entry = getAudience(a.slug);
+  const page = href(route.audience(a.slug));
+  const block = blocks[a.slug];
+  const more = (block.more ?? [])
+    .map((m) => ({ ...m, href: href(m.href) }))
+    .filter((m): m is { href: string; label: string } => Boolean(m.href));
+  return {
+    slug: a.slug,
+    name: entry?.data.name ?? a.name,
+    ...block,
+    page,
+    more,
+  };
+});
+const pillar = href(ROUTES.pillar);
+---
+
+<BaseLayout
+  title="Who We Serve: Home Watch for Empty Homes | Austin Managed"
+  description="Home watch for second homes, snowbirds, vacant listings, estate homes, relocating owners and long trips around Austin. Find your fit and book a free consult."
+  breadcrumbs={[{ label: 'Who We Serve' }]}
+>
+  <Hero
+    title="Who uses home watch in Austin?"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home. The owners who need it have one thing in common: the house is empty and they are somewhere else."
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="hub-tag" tilt={-1}>
+      <p class="tag-title">Same visit, six reasons</p>
+      <p class="hub-tag__body">
+        Every owner gets the same checklist and a GPS photo report after every visit. What changes is the schedule and
+        what we watch most closely.
+      </p>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" heading="Which one sounds like you?" id="overview" intro="Pick the closest fit. Plenty of owners are two of these at once, and the consult sorts out the right schedule either way.">
+    <AudienceTags planned featured="second-home-owners" />
+  </Section>
+
+  <div class="tone-stock hub-list">
+    {
+      sections.map((s, i) => (
+        <section id={s.slug} class:list={['hub-item', { 'hub-item--alt': i % 2 === 1 }]} aria-labelledby={`${s.slug}-heading`}>
+          <div class="wrap hub-item__inner">
+            <div class="hub-item__label">
+              <Tag hang size="sm" tone={i % 2 === 1 ? 'green' : 'outline'} tilt={i % 2 === 1 ? 1 : -1}>
+                <span class="tag-title">{s.name}</span>
+              </Tag>
+            </div>
+            <div class="hub-item__body">
+              <h2 id={`${s.slug}-heading`}>{s.question}</h2>
+              {s.body.map((p) => (
+                <p set:html={renderInline(p)} />
+              ))}
+              <p class="hub-item__fits">
+                <Icon name="key" />
+                <span>{s.fits}</span>
+              </p>
+              {(s.page || s.more.length > 0) && (
+                <ul class="hub-item__links" role="list">
+                  {s.page && (
+                    <li>
+                      <a class="link-arrow" href={s.page}>
+                        Home watch for {s.name.toLowerCase()} <Icon name="arrow-right" />
+                      </a>
+                    </li>
+                  )}
+                  {s.more.map((m) => (
+                    <li>
+                      <a class="link-arrow" href={m.href}>
+                        {m.label} <Icon name="arrow-right" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <CtaBand variant="mid" heading="Not sure which fits your house?" body="Book a free consult. We ask how the house is used, confirm we cover your address, and suggest a schedule before you pay anything." />
+
+  <Section tone="paper" heading="What we do not do, for anyone" id="not" intro="The same limits apply whichever kind of owner you are. Saying so up front saves both of us time.">
+    <NotWhatWeDo heading="" />
+    {
+      pillar && (
+        <p class="hub-more">
+          <a class="link-arrow" href={pillar}>
+            How home watch works <Icon name="arrow-right" />
+          </a>
+        </p>
+      )
+    }
+  </Section>
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.hub-tag) {
+    max-width: 24rem;
+    margin-inline: auto;
+  }
+  .hub-tag__body {
+    margin: 0.75rem 0 0;
+    color: var(--muted);
+  }
+  .hub-item {
+    border-top: 1px solid var(--rule);
+    scroll-margin-top: 5rem;
+  }
+  .hub-item--alt {
+    background: var(--color-stock-50);
+  }
+  .hub-item__inner {
+    display: grid;
+    gap: 1.5rem;
+    padding-block: clamp(2.5rem, 2rem + 2.4vw, 4.25rem);
+  }
+  .hub-item__label {
+    justify-self: start;
+    min-width: 12rem;
+  }
+  .hub-item__body {
+    max-width: 44rem;
+  }
+  .hub-item__body h2 {
+    margin: 0;
+    font-size: var(--text-h3);
+    line-height: var(--text-h3--line-height);
+  }
+  .hub-item__body p {
+    margin: 1rem 0 0;
+  }
+  .hub-item__fits {
+    display: flex;
+    gap: 0.6rem;
+    align-items: flex-start;
+    font-size: var(--text-meta);
+    color: var(--muted);
+  }
+  .hub-item__fits :global(.icon) {
+    flex: none;
+    margin-top: 0.2rem;
+    color: var(--rail);
+  }
+  .hub-item__links {
+    margin: 1.25rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .hub-more {
+    margin: 2rem 0 0;
+  }
+  @media (min-width: 52rem) {
+    .hub-item__inner {
+      grid-template-columns: 16rem minmax(0, 1fr);
+      gap: clamp(2rem, 5vw, 5rem);
+    }
+    .hub-item__label {
+      justify-self: stretch;
+    }
+  }
+</style>

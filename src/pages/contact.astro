@@ -1,0 +1,160 @@
+---
+/**
+ * /contact/: short contact framing + compact consult form (PLAN 5.5).
+ * No phone (BUSINESS_PHONE is empty; never print a number here). Email shows
+ * only when BUSINESS_EMAIL is set. Response time prints only from
+ * RESPONSE_COMMITMENT (src/config.ts); no invented promise.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import CoverageNote from '../components/CoverageNote.astro';
+import ConsultForm from '../components/forms/ConsultForm.astro';
+import { config } from '../config';
+import { HOME_WATCH_DEFINITION, NAP, ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+const title = 'Contact Austin Managed Home Watch | Austin and Lake Travis';
+const description =
+  'Reach Austin Managed Home Watch about checks for your empty Austin-area house. Send the short form and we will get in touch to book your free consult with you.';
+
+const faq = href(ROUTES.faq);
+const areas = href(ROUTES.serviceAreas);
+const pricing = href(ROUTES.pricing);
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'Contact' }]} breadcrumbTone="stock">
+  <section class="contact tone-stock" aria-labelledby="page-title">
+    <div class="wrap contact__inner">
+      <div class="contact__intro">
+        <h1 id="page-title">Contact Austin Managed</h1>
+        <p class="lead contact__lede">
+          Tell us a little about the house and we will get in touch to set up a free consult. Home watch is
+          {' '}{HOME_WATCH_DEFINITION}, with a photo report after every visit.
+        </p>
+        {config.responseCommitment && <p class="contact__commit">{config.responseCommitment}</p>}
+
+        <dl class="contact__facts">
+          {
+            config.email && (
+              <div>
+                <dt>
+                  <Icon name="mail" size="1.25rem" /> Email
+                </dt>
+                <dd>
+                  <a href={`mailto:${config.email}`}>{config.email}</a>
+                </dd>
+              </div>
+            )
+          }
+          <div>
+            <dt>
+              <Icon name="pin" size="1.25rem" /> Where we work
+            </dt>
+            <dd>
+              {NAP.area}.{' '}
+              {areas && <a href={areas}>See the service areas</a>}
+            </dd>
+          </div>
+          <div>
+            <dt>
+              <Icon name="home" size="1.25rem" /> Before you write
+            </dt>
+            <dd>
+              Most questions about visits, reports, pricing and what we do not do are answered in the{' '}
+              {faq ? <a href={faq}>FAQ</a> : 'FAQ'}
+              {pricing && (
+                <>
+                  {' '}and on the <a href={pricing}>plans and pricing</a> page
+                </>
+              )}.
+            </dd>
+          </div>
+        </dl>
+
+        <CoverageNote class="contact__coverage" />
+      </div>
+
+      <div class="contact__form tone-paper" id="consult">
+        <h2 class="contact__form-title">Send us the short version</h2>
+        <p class="contact__form-note">Just the city, not the address. We ask for that on the call.</p>
+        <ConsultForm variant="compact" id="contact-consult" />
+        <TrustStrip layout="stack" class="contact__trust" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .contact__inner {
+    display: grid;
+    gap: 2.5rem;
+    padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) clamp(3rem, 2rem + 4vw, 6rem);
+  }
+  .contact h1 {
+    margin: 0;
+  }
+  .contact__lede {
+    margin: 1rem 0 0;
+    max-width: 34em;
+    color: var(--muted);
+  }
+  .contact__commit {
+    margin: 1rem 0 0;
+    font-weight: 700;
+  }
+  .contact__facts {
+    display: grid;
+    gap: 1.25rem;
+    margin: 2.25rem 0 0;
+    max-width: 40rem;
+  }
+  .contact__facts div {
+    padding-top: 1.1rem;
+    border-top: 1px solid var(--rule-strong);
+  }
+  .contact__facts dt {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+  }
+  .contact__facts dt :global(.icon) {
+    color: var(--rail);
+  }
+  .contact__facts dd {
+    margin: 0.35rem 0 0;
+  }
+  .contact :global(.contact__coverage) {
+    margin-top: 2.25rem;
+  }
+  .contact__form {
+    align-self: start;
+    padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem);
+    border: 1px solid var(--rule-strong);
+    border-radius: 4px;
+  }
+  .contact__form-title {
+    margin: 0;
+    font-size: var(--text-h3);
+  }
+  .contact__form-note {
+    margin: 0.5rem 0 1.5rem;
+    color: var(--muted);
+  }
+  .contact :global(.contact__trust) {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+  }
+  @media (min-width: 60rem) {
+    .contact__inner {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+  }
+  /* Keep inputs at their natural height when a neighbour in the row has a hint. */
+  .contact__form :global(.field) {
+    align-content: start;
+  }
+</style>

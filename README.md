@@ -76,6 +76,15 @@ node scripts/preview-server.mjs 127.0.0.1 4321
 
 Fired through `src/scripts/track.ts` (no-ops without GA4): `consult_form_start`, `consult_form_submit`, `checklist_submit`, `partner_form_submit`, `provider_form_submit`, `call_click` (any `tel:` link; params `city`, `placement`), `pricing_plan_click` (any `[data-plan]`; param `plan`), `report_sample_view` (first `[data-report-sample]` 20% visible). Mark the thank-you page views or the submit events as conversions in GA4.
 
+## Lead magnet PDF
+
+`npm run build:pdf` writes `lead-magnet/austin-home-watch-checklist.pdf`: "The Austin Home Watch Checklist" plus the one-page "Leaving Your Texas Home Empty: 14-Day Countdown" insert.
+
+- Content comes from `src/data/checklist.ts` (the same source as `/home-watch/whats-included/`, so they never drift) and `src/data/countdown.ts` (also the source for guide G4). Prices, CTA and domain come from `src/data/plans.ts` and `src/data/site.ts`; colors from the tokens in `src/styles/global.css`. Never edit the PDF by hand: change the data and rerun.
+- Fonts: Besley and Atkinson Hyperlegible Next, instanced from the fontsource variable WOFF2 files and embedded as subsets. If that ever fails, the script falls back to standard PDF fonts and prints a warning.
+- The file is deliberately **not** in `public/` and is never linked. It is delivered by email: when a `checklist` form submission reaches the webhook, the automation (n8n) emails this PDF to the submitted address. Upload or attach the current file in that automation after every rebuild.
+- Rerun it whenever the checklist or countdown data changes. The script fails if the countdown no longer fits on one page.
+
 ## Content
 
 Collections live in `src/content/{locations,audiences,guides}/`, one `.mdx` file per entry (plain `.md` fails the build on purpose: MDX links go through the link helper). Schemas: `src/content.config.ts`. Complete frontmatter examples: `docs/CONVENTIONS.md` section 5.

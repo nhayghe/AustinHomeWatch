@@ -1,0 +1,233 @@
+---
+/**
+ * /faq/: the consolidated FAQ (PLAN 5.5). Read mode: quiet stock ground,
+ * reading measure, grouped under H2s. One FAQPage schema for the whole page
+ * (each group's Faq renders with schema={false}; the page emits faqPage()).
+ *
+ * Undecided terms (keys, contract, cancel, pause, alarm calls, response time)
+ * are answered with "set out in writing in the service agreement", never an
+ * invented policy (CONVENTIONS section 1). The insurance/bond/NHWA answer is
+ * the one place on these pages where those words appear.
+ */
+import BaseLayout from '../components/BaseLayout.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { faqPage, type FaqItem } from '../lib/schema';
+import { checklistItemCount } from '../data/checklist';
+import { plans, ADD_ON_FROM } from '../data/plans';
+import { HOME_WATCH_DEFINITION, ROUTES } from '../data/site';
+import { href } from '../lib/links';
+
+const title = 'Home Watch FAQ: Plain Answers | Austin Managed Home Watch';
+const description =
+  'Read straight answers on home watch in Austin: what a visit checks, reports, pricing, keys, repairs and what we do not do. Then book a free consult with us.';
+
+const price = (id: string) => `$${plans.find((p) => p.id === id)!.price}`;
+const AGREEMENT =
+  'These terms are set out in writing in the service agreement. We walk through them with you at the consult, before any service starts or any payment is taken.';
+
+const groups: { id: string; heading: string; items: FaqItem[] }[] = [
+  {
+    id: 'basics',
+    heading: 'The basics',
+    items: [
+      {
+        q: 'What is home watch?',
+        a: `Home watch is ${HOME_WATCH_DEFINITION}. Someone walks through the house on a set schedule, inside and out, checks it against a written checklist, and sends you a photo report.\n\nIt is for houses nobody is living in right now: second homes, snowbird homes, homes for sale, estate homes and homes left behind during a long trip or a move. Our page on [home watch services](${ROUTES.pillar}) covers it in more depth.`,
+      },
+      {
+        q: 'What do you check on a visit?',
+        a: `Every visit follows the same ${checklistItemCount}-item checklist. It covers the outside of the house, the inside, the AC and other systems, water (sinks, toilets, the water heater, signs of leaks), doors, windows and locks, and the pool equipment where there is a pool.\n\nWe also deal with what makes a house look empty, like mail and packages on the porch. The [full checklist](${ROUTES.whatsIncluded}) lists every item.`,
+      },
+      {
+        q: 'What does Austin Managed not do?',
+        a: 'Home watch is one job. We are not property management, house sitting, pet sitting, a security or alarm response service, a cleaning service or a landscaper. We do not do plumbing, electrical or HVAC repairs; licensed vendors do, and we coordinate them.',
+      },
+      {
+        q: 'Can you take care of pets or water plants?',
+        a: 'No. Nobody stays in the house and we do not feed, walk or care for animals. If you have pets or a lot of plants that need regular care, a house sitter is the better fit. See [how the two compare](/home-watch/vs-house-sitter/) for more.',
+      },
+      {
+        q: 'Can you look after a rental with tenants in it?',
+        a: 'No. Leasing, rent and tenants are property management, which is licensed work in Texas and not what we do. Home watch is for houses that are empty. Read [how home watch differs from property management](/learn/home-watch-vs-property-management/) for the details.',
+      },
+    ],
+  },
+  {
+    id: 'reports',
+    heading: 'What happens on a visit and after it?',
+    items: [
+      {
+        q: 'How do the visit reports work?',
+        a: `After every visit you get a report on your phone and by email. Each photo carries a timestamp and a GPS location, so you can see when the visit happened and that it happened at your house.\n\nAnything that needs your attention is flagged at the top, with the photo. You can [see a sample report](${ROUTES.reports}) before you book.`,
+      },
+      {
+        q: 'What if something breaks while I am away?',
+        a: 'We document it with photos, tell you right away, and, with your approval, coordinate a licensed vendor to fix it. You see what was found and what was done. We do not do the repair ourselves.',
+      },
+      {
+        q: 'Do you do repairs?',
+        a: 'No. We are not plumbers, electricians or HVAC techs, and we do not do trade work. We find the problem, document it and coordinate a licensed vendor you approve. Small things like a tripped breaker or a dripping faucet left on are noted on the report.',
+      },
+    ],
+  },
+  {
+    id: 'pricing',
+    heading: 'What does it cost?',
+    items: [
+      {
+        q: 'How much does home watch cost?',
+        a: `Plans are ${price('monthly')} a month for 1 visit, ${price('twice-monthly')} a month for 2 visits, and ${price('weekly')} a month for weekly visits. Every plan includes the full checklist, a photo report after every visit, vendor coordination and one monthly bill. One-time checks and add-ons start from $${ADD_ON_FROM}. You can [compare the plans](${ROUTES.pricing}) side by side.`,
+      },
+      {
+        q: 'How often should an empty house be checked?',
+        a: 'It depends on the house and how long it sits. Many homeowner policies treat a house that has been vacant for a while differently, and some ask for documented checks every 7 to 14 days. Ask your agent what your policy says, then pick a plan that matches it.',
+      },
+      {
+        q: 'Do you offer one-time checks?',
+        a: `Yes, as add-ons from $${ADD_ON_FROM}: a check after a storm or a freeze, getting the house ready before you arrive, or meeting a vendor or delivery at the house. The [add-on services](${ROUTES.addOns}) page has the details.`,
+      },
+      {
+        q: 'Is there a contract, and how do I cancel?',
+        a: AGREEMENT,
+      },
+      {
+        q: 'Can I pause service for the months I am home?',
+        a: `${AGREEMENT} Tell us your seasons at the consult so the plan fits how you use the house.`,
+      },
+    ],
+  },
+  {
+    id: 'keys',
+    heading: 'Keys, alarms and response',
+    items: [
+      {
+        q: 'How do you handle my keys and alarm codes?',
+        a: `${AGREEMENT} That includes how keys and codes are kept and who can use them. We do not ask for your street address on any web form; we ask for it on the call.`,
+      },
+      {
+        q: 'Will you respond if my alarm goes off?',
+        a: `We are not a security or alarm response service, and we do not replace a monitoring company. Where we fit in your contact list is set out in writing in the service agreement and walked through at the consult, before any service starts or any payment is taken.`,
+      },
+      {
+        q: 'How fast do you respond when something is wrong?',
+        a: AGREEMENT,
+      },
+    ],
+  },
+  {
+    id: 'trust',
+    heading: 'Who is behind it?',
+    items: [
+      {
+        q: 'Who actually does the visits?',
+        a: `Vetted local home watch partners do the visits, under the Austin Managed name and to the Austin Managed checklist and report format. Austin Managed owns the billing and your relationship with us. Founder Nick Hayghe does not do the visits himself. The [about page](${ROUTES.about}) explains why it works this way.`,
+      },
+      {
+        q: 'Are you insured, bonded or accredited?',
+        a: 'No. Austin Managed does not currently carry its own business insurance or a bond, and it is not a member of or accredited by the National Home Watch Association.\n\nIn practice, that means you should read the service agreement before you sign it. We walk through it with you at the consult, before any service starts or any payment is taken.\n\nAsk any home watch provider you talk to the same question, and ask to see the paperwork behind the answer.',
+      },
+      {
+        q: 'Do you cover my area?',
+        a: `We serve the Austin metro, Lake Travis and the near Hill Country. Coverage is confirmed address by address: at the free consult we check that a vetted local partner can reach your home on your schedule, before any payment. The [service areas](${ROUTES.serviceAreas}) page lists every town we work in.`,
+      },
+    ],
+  },
+  {
+    id: 'start',
+    heading: 'Getting started',
+    items: [
+      {
+        q: 'How do I start?',
+        a: `Use the [free consult form](${ROUTES.book}) to tell us your name, phone, the city the house is in and what is going on with it. We get in touch, confirm your address is covered, go over the house and your schedule, and give you the terms in writing. Visits start only after you say yes.`,
+      },
+    ],
+  },
+];
+
+const all = groups.flatMap((g) => g.items);
+const book = href(ROUTES.book);
+---
+
+<BaseLayout title={title} description={description} breadcrumbs={[{ label: 'FAQ' }]} breadcrumbTone="stock" jsonLd={[faqPage(all)]}>
+  <header class="faq-head tone-stock">
+    <div class="wrap-narrow faq-head__inner">
+      <h1>Home watch questions, answered plainly</h1>
+      <p class="lead faq-head__lede">
+        Home watch is {HOME_WATCH_DEFINITION}. These are the questions owners ask us most, including the ones with
+        answers you might not expect.
+      </p>
+      <nav class="faq-toc" aria-label="Questions by topic">
+        <ul role="list">
+          {
+            groups.map((g) => (
+              <li>
+                <a href={`#${g.id}`}>{g.heading}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="faq-groups tone-stock">
+    {groups.map((g) => <Faq items={g.items} heading={g.heading} id={g.id} mode="open" schema={false} />)}
+  </div>
+
+  {
+    book && (
+      <CtaBand
+        variant="closing"
+        heading="Still have a question?"
+        body="Ask it at a free consult. We go over your house and your schedule and put the terms in writing before anything starts."
+      />
+    )
+  }
+</BaseLayout>
+
+<style>
+  .faq-head__inner {
+    padding-block: clamp(1.5rem, 1rem + 2vw, 3rem) 0.5rem;
+  }
+  .faq-head h1 {
+    margin: 0;
+  }
+  .faq-head__lede {
+    margin: 1rem 0 0;
+    max-width: 38em;
+    color: var(--muted);
+  }
+  .faq-toc {
+    margin-top: 2rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--rule-strong);
+  }
+  .faq-toc ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .faq-toc a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-weight: 600;
+  }
+  .faq-groups :global(.faq .section-y) {
+    padding-block: clamp(2rem, 1.5rem + 2vw, 3.25rem) 0;
+  }
+  .faq-groups :global(.faq:last-child .section-y) {
+    padding-bottom: clamp(3rem, 2rem + 4vw, 5rem);
+  }
+  .faq-groups :global(.faq h2) {
+    font-size: var(--text-h3);
+    scroll-margin-top: 6rem;
+  }
+  .faq-groups :global(.faq) {
+    scroll-margin-top: 5rem;
+  }
+</style>

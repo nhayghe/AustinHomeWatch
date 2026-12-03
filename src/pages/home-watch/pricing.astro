@@ -1,0 +1,283 @@
+---
+/**
+ * A4. /home-watch/pricing/ (PLAN 5.1). PK: home watch services cost.
+ * Plans first (not per-visit math), what every plan includes, the sample
+ * report as proof > mid CTA, per-visit market context without competitor
+ * names, add-on list ("from $95"), what affects price (no invented
+ * surcharges), terms (confirmed in writing at the consult), billing FAQ.
+ * Schema: Service with the three plans as Offers. CtaBand secondary={false}.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Tag from '../../components/Tag.astro';
+import Icon from '../../components/Icon.astro';
+import SafeLink from '../../components/SafeLink.astro';
+import PricingTags from '../../components/PricingTags.astro';
+import SampleReport from '../../components/SampleReport.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import CompareTable from '../../components/pillar-a/CompareTable.astro';
+import { ROUTES, TERMS_AT_CONSULT } from '../../data/site';
+import { plans, INCLUDED_EVERY_PLAN, ADD_ON_FROM, priceRangeLabel, lowestPrice, highestPrice } from '../../data/plans';
+import { checklistItemCount } from '../../data/checklist';
+import { service } from '../../lib/schema';
+
+const title = 'Home Watch Services Cost: Plans and Pricing | Austin Managed';
+const description = `What home watch services cost with Austin Managed: three monthly plans from $${lowestPrice} to $${highestPrice}, a photo report after every visit. Book a free consult.`;
+
+const from = `from $${ADD_ON_FROM}`;
+const yes = 'Included';
+
+const planRows = [
+  { label: 'Visits', cells: plans.map((p) => p.visits) },
+  { label: 'Monthly price', cells: plans.map((p) => `**$${p.price}** a month`) },
+  { label: `Full ${checklistItemCount}-item checklist`, cells: plans.map(() => yes) },
+  { label: 'Photo report after every visit', cells: plans.map(() => yes) },
+  { label: 'GPS and timestamp on every report', cells: plans.map(() => yes) },
+  { label: 'Vendor coordination for repairs', cells: plans.map(() => yes) },
+  { label: 'One monthly bill', cells: plans.map(() => yes) },
+  { label: 'Add-on visits', cells: plans.map(() => `Available, ${from}`) },
+];
+const popularIndex = plans.findIndex((p) => p.popular);
+
+const addOns = [
+  { label: 'Post-storm check', cells: ['After hail, high wind, a hard freeze or a long power outage: roofline, windows, pipes, power and water.', from] },
+  { label: 'Pre-arrival prep', cells: ['Thermostat set, water on, fridge checked, mail and packages brought in before you get there.', from] },
+  { label: 'Vendor meet', cells: ['Someone at the house to let in a contractor, a delivery or an appraiser, and photograph the result.', from] },
+  { label: 'Seasonal open or close', cells: ['Opening the house when you arrive for the season, or closing it down when you leave.', from] },
+];
+
+const faqs = [
+  {
+    q: 'How much do home watch services cost?',
+    a: `Our plans are $${plans[0].price} a month for one visit, $${plans[1].price} a month for two visits, and $${plans[2].price} a month for weekly visits. Add-on visits start ${from}. Those are the prices.`,
+  },
+  {
+    q: 'Are there sign-up fees, discounts or trial periods?',
+    a: 'No. The plans and add-ons on this page are the whole price list. If something about your house is unusual, we talk about it at the free consult, before you agree to anything.',
+  },
+  {
+    q: 'When do I start paying?',
+    a: 'Not before the consult. We confirm coverage for your address and you get the terms in writing before any payment and before the first visit.',
+  },
+  {
+    q: 'Is there a contract? Can I cancel or pause?',
+    a: `${TERMS_AT_CONSULT} We will not quote you terms on a web page that have not been written down for your house.`,
+  },
+  {
+    q: 'How am I billed?',
+    a: 'One monthly bill for your plan. Add-ons are separate from the plan price and start from $' + ADD_ON_FROM + '. Ask at the consult how they show up on your bill.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Home Watch', href: ROUTES.pillar }, { label: 'Pricing' }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Home watch plans', description, path: ROUTES.pricing, offers: true })]}
+>
+  <Hero
+    title="What home watch services cost"
+    lede={`Home watch is a scheduled visual inspection of your unoccupied home. With us, home watch services cost ${priceRangeLabel}, depending on how often someone walks the house. Every plan comes with the same checklist and a photo report after every visit.`}
+    secondaryHref={null}
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="pr-hero-tag">
+      <p class="tag-title">On every plan</p>
+      <ul class="pr-incl" role="list">
+        {
+          INCLUDED_EVERY_PLAN.map((line) => (
+            <li>
+              <Icon name="check" />
+              <span>{line}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="pr-hero-tag__range tnum">{priceRangeLabel}</p>
+    </Tag>
+  </Hero>
+
+  <Section heading="Pick how often someone walks the house" intro="Same checklist, same report, same vendor coordination on all three. The only difference is how often the house gets a visit." id="plans">
+    <PricingTags />
+  </Section>
+
+  <Section tone="paper" heading="What does every plan include?" id="included">
+    <div class="pr-included">
+      <CompareTable
+        caption="The three plans side by side"
+        columns={['', ...plans.map((p) => p.name)]}
+        rows={planRows}
+        highlight={popularIndex}
+        class="pr-table"
+      />
+      <Prose class="pr-included__text">
+        <p>
+          A plan is more than a visit. You are paying for a system that runs the same way every time, whoever walks the house.
+        </p>
+        <ul>
+          <li><strong>One published checklist</strong>, so you know what was looked at.</li>
+          <li><strong>The same photo report</strong> after every visit, timestamped and GPS-verified.</li>
+          <li><strong>Vendor coordination</strong> when something needs a licensed repair, with your approval.</li>
+          <li><strong>One bill</strong> and one company to deal with.</li>
+        </ul>
+      </Prose>
+    </div>
+  </Section>
+
+  <Section tone="green" heading="What you get for the money" id="report">
+    <div class="pr-proof">
+      <Prose>
+        <p>
+          This is what lands on your phone and in your email after every visit. The sample is fictional and labelled that way,
+          but it uses the real checklist, so it reads exactly like yours would.
+        </p>
+        <p>
+          It shows when the visit started and ended, where it happened, what was checked, and the one thing that needed
+          attention, with what happened next.
+        </p>
+        <p><SafeLink href={ROUTES.reports}>See the full annotated sample report</SafeLink>.</p>
+      </Prose>
+      <div class="pr-proof__report">
+        <SampleReport variant="teaser" link={false} />
+      </div>
+    </div>
+  </Section>
+
+  <CtaBand
+    variant="mid"
+    secondary={false}
+    heading="Not sure which plan fits your house?"
+    body="Book a free consult. We confirm your address, look at how long the house sits empty and what your insurance agent wants, and suggest a schedule."
+  />
+
+  <Section tone="paper" heading="How does this compare with paying per visit?" width="narrow" id="per-visit">
+    <Prose>
+      <p>
+        For context, per-visit home watch pricing around Austin runs about $80 to $100 a visit. If all you want is someone to
+        walk through now and then, paying per visit can be the simpler choice, and we would rather tell you that up front.
+      </p>
+      <p>
+        A plan is built for owners who want more than a walk-through: the same {checklistItemCount}-item checklist every time,
+        a report you can file or forward to your insurance agent, someone coordinating the plumber when the report finds a
+        leak, and one bill instead of a string of invoices.
+      </p>
+    </Prose>
+  </Section>
+
+  <Section heading="Add-on services" intro={`One-time visits on top of your plan, each ${from}.`} id="add-ons">
+    <CompareTable caption="Add-on price list" columns={['Add-on', 'What it covers', 'Price']} rows={addOns} class="pr-addons" />
+    <p class="pr-more">
+      <SafeLink href={ROUTES.addOns}>More about each add-on service</SafeLink>
+    </p>
+  </Section>
+
+  <Section tone="stock-deep" id="price-terms">
+    <div class="pr-two">
+      <div>
+        <h2>What affects the price?</h2>
+        <p>
+          The plan price is the price. You choose how often someone visits, and that sets what you pay each month.
+        </p>
+        <p>
+          If something about your home is unusual, such as a very large house, a long drive out past our usual area, or a pool
+          and a guest house, we talk about it at the free consult, before you agree to anything.
+        </p>
+      </div>
+      <div>
+        <h2>Contracts, cancelling and pausing</h2>
+        <p>{TERMS_AT_CONSULT}</p>
+        <p>
+          You will see them, in writing, for your house and your schedule, before any payment and before the first visit.
+        </p>
+      </div>
+    </div>
+  </Section>
+
+  <Faq items={faqs} heading="Billing questions" tone="paper" />
+
+  <CtaBand variant="closing" secondary={false} />
+</BaseLayout>
+
+<style>
+  :global(.pr-hero-tag) {
+    max-width: 22rem;
+  }
+  .pr-incl {
+    margin: 0.85rem 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+    font-size: var(--text-meta);
+    color: var(--color-ink-900);
+  }
+  .pr-incl li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.55rem;
+    align-items: start;
+  }
+  .pr-incl :global(.icon) {
+    margin-top: 0.2rem;
+    color: var(--color-cabinet-600);
+  }
+  .pr-hero-tag__range {
+    margin: 1.1rem 0 0;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--color-stock-300);
+    font-family: var(--font-display);
+    font-size: var(--text-h4);
+    font-weight: 600;
+    color: var(--color-ink-900);
+  }
+  .pr-included {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .pr-proof {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .pr-proof__report {
+    min-width: 0;
+  }
+  .pr-more {
+    margin: 1.5rem 0 0;
+  }
+  .pr-two {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .pr-two h2 {
+    margin: 0 0 1rem;
+    font-size: var(--text-h3);
+  }
+  .pr-two p {
+    margin: 0 0 0.85rem;
+    max-width: 56ch;
+  }
+  :global(.pr-addons) td:last-child {
+    white-space: nowrap;
+    font-weight: 700;
+  }
+  @media (min-width: 60rem) {
+    .pr-included {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+    .pr-proof {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 5vw, 5rem);
+    }
+    .pr-two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+  }
+</style>

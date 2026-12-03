@@ -9,30 +9,52 @@
  * - tone:  'outline' (on stock, default) | 'stock' (on green) | 'green'
  * - summaries: show the one-line summary (default true)
  * - items: override the list (styleguide demos only); unlinked when the page does not exist
+ * - planned: also show audiences from src/data/audiences.ts whose page is not
+ *            published yet, linked to their section on the hub
+ *            (/who-we-serve/#<slug>) (default false: published only)
+ * - featured: slug drawn as a larger tag (default none)
  *
  * Usage
  *   <AudienceTags />
  *   <AudienceTags slugs={['second-home-owners', 'snowbirds']} />
+ *   <AudienceTags planned tone="stock" featured="second-home-owners" />
  */
 import Tag from './Tag.astro';
 import HookRail from './HookRail.astro';
 import { publishedAudiences } from '../lib/content';
-import { route } from '../data/site';
+import { hasRoute } from '../lib/links';
+import { ROUTES, route } from '../data/site';
+import { AUDIENCES } from '../data/audiences';
 
 interface Item {
   slug: string;
   name: string;
   summary: string;
+  /** Link target; default route.audience(slug). */
+  target?: string;
 }
 interface Props {
   slugs?: string[];
   tone?: 'outline' | 'stock' | 'green';
   summaries?: boolean;
   items?: Item[];
+  planned?: boolean;
+  featured?: string;
 }
-const { slugs, tone = 'outline', summaries = true, items } = Astro.props;
-const all: Item[] = items ?? publishedAudiences.map((a) => ({ slug: a.data.slug, name: a.data.name, summary: a.data.summary }));
+const { slugs, tone = 'outline', summaries = true, items, planned = false, featured } = Astro.props;
+const published: Item[] = publishedAudiences.map((a) => ({ slug: a.data.slug, name: a.data.name, summary: a.data.summary }));
+const withPlanned: Item[] = [
+  ...AUDIENCES.map(
+    (a) =>
+      published.find((p) => p.slug === a.slug) ??
+      (hasRoute(route.audience(a.slug)) ? a : { ...a, target: `${ROUTES.whoWeServe}#${a.slug}` }),
+  ),
+  ...published.filter((p) => !AUDIENCES.some((a) => a.slug === p.slug)),
+];
+const all: Item[] = items ?? (planned ? withPlanned : published);
 const list = slugs ? slugs.map((s) => all.find((a) => a.slug === s)).filter((a): a is Item => Boolean(a)) : all;
+const sizeOf = (a: Item) =>
+  a.slug === featured ? 'md' : summaries && a.summary.length > 90 ? 'md' : 'sm';
 ---
 
 {
@@ -40,7 +62,7 @@ const list = slugs ? slugs.map((s) => all.find((a) => a.slug === s)).filter((a):
     <div class="audience-tags">
     <HookRail label="Who we serve" gap="loose">
       {list.map((a) => (
-        <Tag as="li" hang tone={tone} size={summaries && a.summary.length > 90 ? 'md' : 'sm'} href={route.audience(a.slug)} class="audience-tag">
+        <Tag as="li" hang tone={tone} size={sizeOf(a)} href={a.target ?? route.audience(a.slug)} class:list={['audience-tag', { 'audience-tag--featured': a.slug === featured }]}>
           <span class="tag-title">{a.name}</span>
           {summaries && <span class="audience-tag__summary">{a.summary}</span>}
         </Tag>
@@ -54,6 +76,10 @@ const list = slugs ? slugs.map((s) => all.find((a) => a.slug === s)).filter((a):
   .audience-tags :global(.audience-tag) {
     flex: 1 1 15.5rem;
     max-width: 22rem;
+  }
+  .audience-tags :global(.audience-tag--featured) {
+    flex: 1.6 1 20rem;
+    max-width: 30rem;
   }
   .audience-tag__summary {
     display: block;

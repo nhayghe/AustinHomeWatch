@@ -1,0 +1,244 @@
+---
+/**
+ * /service-areas/: Pillar B hub (PLAN 5.2). The schematic map, every
+ * published city grouped by region with one paragraph per region, how
+ * coverage is confirmed, FAQ. Region paragraphs never name a city: the city
+ * tags come from published location entries, so the copy stays true as
+ * Tier 2 and Tier 3 cities are published.
+ */
+import BaseLayout from '../../components/BaseLayout.astro';
+import Hero from '../../components/Hero.astro';
+import Section from '../../components/Section.astro';
+import Prose from '../../components/Prose.astro';
+import Tag from '../../components/Tag.astro';
+import HookRail from '../../components/HookRail.astro';
+import ServiceAreaMap from '../../components/ServiceAreaMap.astro';
+import CoverageNote from '../../components/CoverageNote.astro';
+import HowItWorksSteps from '../../components/HowItWorksSteps.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Faq from '../../components/Faq.astro';
+import { locationsByRegion, publishedLocations, type RegionId } from '../../lib/content';
+import { service } from '../../lib/schema';
+import { href } from '../../lib/links';
+import { ROUTES, route } from '../../data/site';
+
+const title = 'Home Watch Service Areas Around Austin, TX | Austin Managed';
+const description =
+  'See where Austin Managed provides home watch: Austin, Lake Travis, the north suburbs and the Hill Country. Find your city, then book a free home watch consult.';
+
+const regionCopy: Record<RegionId, { heading: string; body: string }> = {
+  austin: {
+    heading: 'Austin itself',
+    body: 'Inside the city, the houses run from pier-and-beam cottages in the central neighborhoods to newer builds on the edges, each with its own weak spots. Owners here are usually away on a long trip, or have moved and are holding the house until it sells. Within city limits, power and water come from Austin Energy and Austin Water, and a visit is rarely far from MoPac or I-35.',
+  },
+  'lake-travis': {
+    heading: 'Lake Travis',
+    body: 'Around the lake, the empty houses are mostly second homes and seasonal places: waterfront homes, golf course streets and hillside lots whose owners live an hour or more away. Damp air off the water, rain running down steep driveways and lake levels that rise and fall with LCRA releases shape what a visit watches.',
+  },
+  north: {
+    heading: 'North of Austin',
+    body: 'Along I-35 and the 183A toll road sit some of the fastest-growing suburbs in the country. Most homes are in newer subdivisions with an HOA, attic AC equipment and irrigation on timers. The owners who need home watch here are often traveling for work, relocating, away for the season, or waiting to move into a new build. Spring hail is the shared local risk.',
+  },
+  'hill-country-southwest': {
+    heading: 'Hill Country and southwest',
+    body: 'West and southwest of the city, houses sit on acreage behind ranch gates, often with a private well, a septic system or a propane tank, and the checklist covers each of those where your property has one. Fire weather in dry summers and cold, open nights in winter are the risks owners name first. Many of these are second homes or snowbird houses, a long drive from where their owners spend the season.',
+  },
+};
+
+const groups = locationsByRegion().map((g) => ({ ...g, copy: regionCopy[g.id] }));
+const cityCount = publishedLocations.length;
+const pricing = href(ROUTES.pricing);
+
+const faqs = [
+  {
+    q: 'My town is not listed. Can you still watch my home?',
+    a: 'We only promise coverage in the areas listed on this page. If your home is close to one of them, ask anyway: at the free consult we will tell you plainly whether a vetted local partner can reach your address on your schedule, before you pay anything.',
+  },
+  {
+    q: 'Who actually visits my house?',
+    a: 'Visits are made by vetted local home watch partners working under the Austin Managed name. We own the checklist, the report format, the billing and your relationship with us, so the visit and the report look the same wherever your house is. Whether a partner can reach your particular address is confirmed at the consult.',
+  },
+  {
+    q: 'Is a visit at the lake the same as a visit in the suburbs?',
+    a: 'The checklist is the same everywhere. Some items only apply where the property has them, such as a pool, a well, a septic system, a propane tank or a standby generator. Each city page explains what tends to matter most in that area.',
+  },
+  {
+    q: 'How do I find out if my exact address is covered?',
+    a: 'Book a free home watch consult. We confirm coverage address by address, talk through your house and your schedule, and only then do you decide whether to start. Nothing is charged before coverage is confirmed.',
+  },
+];
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  breadcrumbs={[{ label: 'Service Areas' }]}
+  breadcrumbTone="green"
+  jsonLd={[service({ name: 'Home watch service areas around Austin, TX', description, path: ROUTES.serviceAreas })]}
+>
+  <Hero
+    title="Home Watch Service Areas Around Austin"
+    lede="Home watch is a scheduled visual inspection of your unoccupied home, with a photo report after every visit. Here is where we offer it, from central Austin out to Lake Travis, the north suburbs and the Hill Country."
+  >
+    <Tag slot="aside" hang settle size="lg" tone="stock" class="hub-tag">
+      <p class="tag-title">Where we watch</p>
+      <ul class="hub-tag__list" role="list">
+        {
+          groups.map((g) => (
+            <li>
+              <span>{g.label}</span>
+              <span class="tnum">{g.locations.length}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="hub-tag__note">
+        <span class="tnum">{cityCount}</span> cities with their own page. Every address is confirmed at the consult.
+      </p>
+    </Tag>
+  </Hero>
+
+  <Section tone="paper" heading="Find your city on the map" id="map">
+    <div class="hub-map">
+      <Prose class="hub-map__text">
+        <p>
+          The map is a sketch, not a survey: the river and Lake Travis for orientation, and a tag for each city that has
+          its own page. Select a city to read about the houses there, what tends to go wrong in them, and the local
+          details a visit needs to know.
+        </p>
+      </Prose>
+      <div class="hub-map__figure">
+        <ServiceAreaMap />
+      </div>
+    </div>
+  </Section>
+
+  <Section heading="Cities by region" id="regions">
+    <div class="hub-regions">
+      {
+        groups.map((g) => (
+          <section class="hub-region" aria-labelledby={`region-${g.id}`}>
+            <div class="hub-region__text">
+              <h3 id={`region-${g.id}`}>{g.copy.heading}</h3>
+              <p>{g.copy.body}</p>
+            </div>
+            <HookRail gap="tight" label={`${g.label} cities`} class="hub-region__rail">
+              {g.locations.map((l) => (
+                <Tag as="li" hang size="sm" tone="outline" href={route.location(l.data.slug)}>
+                  <span class="tag-title">{l.data.name}</span>
+                  <span class="tag-meta">{l.data.county} County</span>
+                </Tag>
+              ))}
+            </HookRail>
+          </section>
+        ))
+      }
+    </div>
+  </Section>
+
+  <Section tone="paper" heading="Why each city gets its own page" id="local">
+    <Prose>
+      <p>
+        An empty house fails in local ways. Older homes tend to leak under sinks and around original water heaters.
+        Newer ones send trouble down from the attic, where the AC drains. Lake houses fight damp air. Acreage brings
+        wells, septic fields and long driveways nobody passes.
+      </p>
+      <p>
+        Each city page covers the neighborhoods, the utilities to have on hand, the risks that show up most, and the
+        questions owners there ask. The visit itself does not change: the same published checklist, and the same
+        timestamped, GPS-verified photo report to your phone and email afterward.
+      </p>
+      {
+        pricing && (
+          <p>
+            Plans are monthly, and the prices are <a href={pricing}>published on our pricing page</a> for every area
+            on this map.
+          </p>
+        )
+      }
+    </Prose>
+    <CoverageNote class="hub-coverage" />
+  </Section>
+
+  <CtaBand variant="mid" />
+
+  <Section heading="How does home watch work?" id="how">
+    <HowItWorksSteps />
+  </Section>
+
+  <Faq items={faqs} heading="Service area questions" tone="stock-deep" />
+
+  <CtaBand variant="closing" />
+</BaseLayout>
+
+<style>
+  :global(.hub-tag) {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .hub-tag__list {
+    margin: 1rem 0 0;
+    padding: 0.75rem 0 0;
+    border-top: 1px solid var(--rule);
+    list-style: none;
+    display: grid;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+  }
+  .hub-tag__list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .hub-tag__note {
+    margin: 1rem 0 0;
+    font-size: var(--text-fine);
+    color: var(--muted);
+  }
+  .hub-map {
+    display: grid;
+    gap: 2rem;
+  }
+  .hub-regions {
+    display: grid;
+    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+  .hub-region {
+    display: grid;
+    gap: 1.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--rule);
+  }
+  .hub-region h3 {
+    margin: 0 0 0.75rem;
+    font-size: var(--text-h3);
+  }
+  .hub-region p {
+    margin: 0;
+    max-width: 68ch;
+  }
+  .hub-coverage {
+    margin-top: 2rem;
+    max-width: 68ch;
+  }
+  /* On phones the map is replaced by a list in ServiceAreaMap; the region
+     lists right below already carry every city link, so skip the section. */
+  @media (max-width: 39.99rem) {
+    :global(section#map) {
+      display: none;
+    }
+  }
+  @media (min-width: 60rem) {
+    .hub-map {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: start;
+      gap: clamp(2.5rem, 5vw, 4rem);
+    }
+    .hub-region {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+      align-items: start;
+    }
+  }
+</style>

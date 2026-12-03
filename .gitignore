@@ -11,3 +11,4 @@ dist/
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/config.local.json
+.tmp/

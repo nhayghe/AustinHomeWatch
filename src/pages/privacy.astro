@@ -1,16 +1,156 @@
 ---
-/** Shell only. The real privacy text is written in Phase 1 (see CHECKPOINT.md). */
+/**
+ * /privacy/: plain-language privacy policy, accurate to what this build does.
+ * Analytics and Turnstile sections render from src/config.ts, so the page
+ * says what is actually switched on at build time.
+ */
 import LegalShell from '../components/LegalShell.astro';
-import { config } from '../config';
+import { config, formEndpoint } from '../config';
+import { ROUTES, SITE } from '../data/site';
+import { href } from '../lib/links';
+
+const contact = href(ROUTES.contact);
+const terms = href(ROUTES.terms);
+const ga = Boolean(config.ga4Id);
+const clarity = Boolean(config.clarityId);
+const turnstile = Boolean(config.turnstileSiteKey) && formEndpoint.kind !== 'none';
 ---
+
+{/*
+  LEGAL REVIEW: a Texas attorney should review this privacy policy before
+  public launch (PLAN section 11 item 9). It describes the site's actual data
+  practices as built; update it whenever a form field, processor or analytics
+  tool changes.
+*/}
 
 <LegalShell
   heading="Privacy"
   title="Privacy Policy | Austin Managed Home Watch, Austin, Texas"
-  description="Read how Austin Managed Home Watch handles the details you send through our forms and the analytics on this site. The full policy is being written now."
+  description="Read what Austin Managed Home Watch collects through its forms and analytics, where it goes, and how to ask us to delete it. Contact us with any question."
+  updated={new Date('2026-12-03')}
 >
   <p>
-    We are writing this page now. When it is published it will say exactly what we collect through our forms and site
-    analytics, why, and who sees it.{config.email && <> Until then, email <a href={`mailto:${config.email}`}>{config.email}</a> with any question about your data.</>}
+    This page explains what {SITE.name} collects on {SITE.domain}, where it goes and what you can ask us to do with
+    it. We have kept it short and specific to this site.
+  </p>
+
+  <h2>What you send us through the forms</h2>
+  <p>We only collect what you type into a form. The forms ask for:</p>
+  <ul>
+    <li>
+      <strong>Consult form:</strong> your name, phone number, email (optional), the city the house is in, what is going
+      on with the house (for example, a second home or a home for sale), how you would like us to reach you (optional),
+      and a message (optional). If you came from a plan on the pricing page, the form also records which plan. We do
+      not ask for the street address on any form.
+    </li>
+    <li><strong>Checklist form:</strong> your email and, if you choose, your city.</li>
+    <li>
+      <strong>Partner form:</strong> your name, company (optional), what kind of partner you are, phone, email and a
+      message (optional).
+    </li>
+    <li>
+      <strong>Home watch provider application:</strong> your name, the areas you serve, your experience (optional),
+      whether you carry your own insurance (yes or no), whether you consent to a background check, phone, email and a
+      message (optional).
+    </li>
+  </ul>
+  <p>
+    Each form also sends a few technical details: which form it was, the page you sent it from, and the thank-you page
+    to show next. If your browser runs JavaScript, it adds the time you sent it and the page address. Every form has a
+    hidden field meant to catch spam bots; people never see or fill it.
+  </p>
+
+  <h2>Texting</h2>
+  <p>The consult form includes this line, and it is the only texting consent we ask for:</p>
+  <blockquote>
+    <p>If you choose text, you agree we may text you about your consult. Message and data rates may apply.</p>
+  </blockquote>
+  <p>If you would rather not get texts, choose call or email, or tell us to stop.</p>
+
+  <h2>Where form submissions go</h2>
+  <p>
+    When you press send, your answers go to a form-processing webhook, an automated service that receives the form and
+    passes it to us by email. If a form on this site is ever set to open your own email app instead, your answers go to
+    us as an ordinary email from your account.
+  </p>
+  <p>We use what you send to answer the request you made: to set up a consult, send the checklist, or reply to you.</p>
+
+  <h2>Who else sees it</h2>
+  <p>
+    We do not sell your information, and we do not rent or trade it. It is seen by us and by the services that run the
+    site and forms described on this page. If you become a client, the local home watch partner who does your visits
+    gets the details they need to do them, as set out in your written service agreement.
+  </p>
+
+  <h2>Analytics</h2>
+  {
+    ga ? (
+      <p>
+        This site uses Google Analytics 4 to count visits and see which pages are useful. Google receives information
+        such as the pages you view, your browser and device type, and an approximate location based on your IP address,
+        and it sets cookies to tell visits apart. You can block it with your browser's privacy settings or Google's
+        opt-out browser add-on.
+      </p>
+    ) : (
+      <p>
+        This site does not currently run Google Analytics. If we turn it on, this section will say so and describe what
+        it collects.
+      </p>
+    )
+  }
+  {
+    clarity ? (
+      <p>
+        This site uses Microsoft Clarity to see how pages are used, such as where people click and how far they scroll.
+        Clarity records those interactions and sets cookies. By default, Clarity masks what you type into form fields.
+        You can block it with your browser's privacy settings.
+      </p>
+    ) : (
+      <p>
+        This site does not currently run Microsoft Clarity. If we turn it on, this section will say so and describe what
+        it records.
+      </p>
+    )
+  }
+  <p>We do not use advertising trackers on this site.</p>
+
+  <h2>Spam protection</h2>
+  {
+    turnstile ? (
+      <p>
+        Our forms use Cloudflare Turnstile to check that a person, not a bot, is sending them. To do that, Cloudflare
+        looks at information about your browser and device. It does not ask you to solve puzzles in most cases.
+      </p>
+    ) : (
+      <p>
+        Our forms use a hidden spam-trap field. They do not currently use Cloudflare Turnstile; if we add it, this section
+        will say so.
+      </p>
+    )
+  }
+
+  <h2>Fonts and server logs</h2>
+  <p>
+    The fonts on this site are served from our own site, not from a font service. Like any website, the server that
+    delivers these pages keeps standard request logs, such as IP address, browser and the page requested.
+  </p>
+
+  <h2>Asking us to delete or show your information</h2>
+  <p>
+    You can ask us what we have from you, ask us to correct it, or ask us to delete it. Send the request through the
+    {' '}{contact ? <a href={contact}>contact page</a> : 'contact page'}{config.email && (
+      <>
+        {' '}or by email to <a href={`mailto:${config.email}`}>{config.email}</a>
+      </>
+    )}, and tell us the name and email or phone number you used so we can find it.
+  </p>
+
+  <h2>Children</h2>
+  <p>This site is for homeowners and the people who help them. It is not meant for children under 13.</p>
+
+  <h2>Changes to this page</h2>
+  <p>
+    If what we collect or the services we use change, we will update this page and the date at the top. The
+    {' '}{terms ? <a href={terms}>terms of use</a> : 'terms of use'} cover the rest of how this site works.
   </p>
 </LegalShell>
