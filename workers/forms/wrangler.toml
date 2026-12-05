@@ -1,0 +1,9 @@
+name = "austinmanaged-forms"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+# Custom domain is attached in the Cloudflare dashboard / API:
+# forms.austinmanaged.com -> this Worker.
+# Secret (set in the dashboard, never in this file):
+#   SMTP2GO_API_KEY
