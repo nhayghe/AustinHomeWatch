@@ -7,6 +7,7 @@
  * - title, description: page meta
  * - heading:  the H1
  * - lede:     one or two sentences
+ * - download: optional direct-download CTA shown under the lede
  * - steps:    what happens next (rendered as a short numbered list)
  * - links:    onward links (filtered by the link helper)
  */
@@ -14,16 +15,19 @@ import BaseLayout from './BaseLayout.astro';
 import Tag from './Tag.astro';
 import RelatedLinks from './RelatedLinks.astro';
 import { config } from '../config';
+import { href } from '../lib/links';
 
 interface Props {
   title: string;
   description: string;
   heading: string;
   lede: string;
+  download?: { href: string; label: string };
   steps?: string[];
   links?: { href: string; label: string; description?: string }[];
 }
-const { title, description, heading, lede, steps = [], links = [] } = Astro.props;
+const { title, description, heading, lede, download, steps = [], links = [] } = Astro.props;
+const downloadHref = download ? href(download.href) : null;
 ---
 
 <BaseLayout title={title} description={description} noindex>
@@ -33,6 +37,13 @@ const { title, description, heading, lede, steps = [], links = [] } = Astro.prop
         <h1 id="page-title">{heading}</h1>
         <p class="lead ty__lede">{lede}</p>
         {config.responseCommitment && <p class="ty__commit">{config.responseCommitment}</p>}
+        {downloadHref && download && (
+          <p class="ty__download">
+            <a class="btn btn-primary btn-lg" href={downloadHref} download>
+              {download.label}
+            </a>
+          </p>
+        )}
       </div>
       <Tag hang settle size="md" tone="stock" class="ty__tag">
         <svg class="ty__check" viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
@@ -82,6 +93,9 @@ const { title, description, heading, lede, steps = [], links = [] } = Astro.prop
   .ty__commit {
     margin: 1rem 0 0;
     font-weight: 700;
+  }
+  .ty__download {
+    margin: 1.75rem 0 0;
   }
   .ty :global(.ty__tag) {
     max-width: 15rem;

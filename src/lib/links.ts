@@ -64,6 +64,9 @@ export function href(target: string | null | undefined): string | null {
   const match = target.match(/^([^?#]*)(\?[^#]*)?(#.*)?$/);
   const base = normalizePath(match?.[1] || '/');
   const suffix = `${match?.[2] ?? ''}${match?.[3] ?? ''}`;
+  // Files under public/downloads/ (the checklist PDF) are served as-is; they
+  // are not routes, so pass them through. check:links verifies they exist in dist/.
+  if (base.startsWith('/downloads/')) return `${base}${suffix}`;
   const canonical = ALIASES[base] ?? base;
   return routes.has(canonical) ? `${canonical}${suffix}` : null;
 }

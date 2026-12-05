@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 /**
- * build:pdf: generates the lead magnet (PLAN 7.4)
+ * build:pdf: generates the checklist lead magnet (PLAN 7.4, CHECKLIST-PDF-BRIEF)
  *
- *   npm run build:pdf
+ *   npm run build:pdf   (also runs in prebuild, so dist/ never drifts)
  *
- * Output: lead-magnet/austin-home-watch-checklist.pdf (NOT in public/: the PDF
- * is delivered by email through the webhook automation after the checklist
- * form is submitted, never linked for direct download).
+ * Output: public/downloads/empty-house-checklist.pdf, served at
+ * /downloads/empty-house-checklist.pdf. The checklist confirmation email
+ * (workers/forms) and the checklist thank-you page both point here.
  *
- * Content comes from the same sources as the site, so they never drift:
+ * Reproducible: CreationDate is pinned and all content comes from the data
+ * files below, so re-running writes a byte-identical PDF until the data
+ * changes. Content sources, shared with the site so they never drift:
  *   - src/data/checklist.ts  (the /home-watch/whats-included/ checklist)
  *   - src/data/countdown.ts  (the 14-day countdown insert, reused by guide G4)
  *   - src/data/plans.ts, src/data/site.ts (price range, CTA, domain)
@@ -27,11 +29,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import PDFDocument from 'pdfkit';
 import * as fontkit from 'fontkit';
+import { MARK_BODY, MARK_RING, MARK_RING_WIDTH } from '../src/lib/logo.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(import.meta.url);
-const OUT_DIR = join(ROOT, 'lead-magnet');
-const OUT = join(OUT_DIR, 'austin-home-watch-checklist.pdf');
+const OUT_DIR = join(ROOT, 'public/downloads');
+const OUT = join(OUT_DIR, 'empty-house-checklist.pdf');
 
 const { checklistGroups, checklistItemCount } = await import(join(ROOT, 'src/data/checklist.ts'));
 const { countdown, countdownSeasonal, COUNTDOWN_TITLE, COUNTDOWN_INTRO } = await import(join(ROOT, 'src/data/countdown.ts'));
@@ -74,6 +77,8 @@ const doc = new PDFDocument({
   lang: 'en-US',
   displayTitle: true,
   info: {
+    // Pinned so re-running the script is byte-identical until the data changes.
+    CreationDate: new Date(Date.UTC(2026, 11, 4)),
     Title: 'The Austin Home Watch Checklist',
     Author: SITE.name,
     Subject: `The ${checklistItemCount}-item home watch checklist, plus ${COUNTDOWN_TITLE}`,
@@ -121,21 +126,17 @@ const text = (str, x, y, opts = {}) => {
 const height = (str, width, { font = F.body, size = 10.5, ...rest } = {}) =>
   doc.font(font).fontSize(size).heightOfString(str, { width, lineGap: 2, ...rest });
 
-/** The brand tag: clipped top corners and a punched eyelet. */
-function drawTag(x, y, w, h, { fill = C.paper, stroke = null } = {}) {
-  const cut = Math.min(14, w * 0.12);
-  doc
-    .moveTo(x + cut, y)
-    .lineTo(x + w - cut, y)
-    .lineTo(x + w, y + cut)
-    .lineTo(x + w, y + h)
-    .lineTo(x, y + h)
-    .lineTo(x, y + cut)
-    .closePath();
-  if (stroke) doc.fillAndStroke(fill, stroke);
-  else doc.fill(fill);
-  doc.circle(x + w / 2, y + 13, 4.2).fill(C.brass);
-  doc.circle(x + w / 2, y + 13, 2.2).fill(C.green);
+/**
+ * The Gable Tag mark (src/lib/logo.mjs) scaled to `w` points wide.
+ * The keyhole is a true knockout, so whatever is under the mark shows through.
+ */
+function drawMark(x, y, w, { fg, ring = null }) {
+  const s = w / 64;
+  doc.save();
+  doc.translate(x, y).scale(s);
+  doc.path(MARK_BODY).fill(fg, 'even-odd');
+  if (ring) doc.path(MARK_RING).lineWidth(MARK_RING_WIDTH).stroke(ring);
+  doc.restore();
 }
 
 function checkbox(x, y, size = 9) {
@@ -160,17 +161,19 @@ const BAND_H = 212;
 doc.rect(0, 0, PAGE_W, BAND_H).fill(C.green);
 doc.moveTo(0, BAND_H).lineTo(PAGE_W, BAND_H).lineWidth(2).stroke(C.brass);
 
-const tagW = 118;
-const tagH = 132;
-const tagX = PAGE_W - M.right - tagW;
-const tagY = 46;
-doc.moveTo(tagX + tagW / 2, 0).lineTo(tagX + tagW / 2, tagY + 13).lineWidth(0.8).stroke(C.green200);
-drawTag(tagX, tagY, tagW, tagH);
-text(String(checklistItemCount), tagX, tagY + 30, { font: F.display, size: 42, color: C.ink, width: tagW, align: 'center' });
-text('checks on\nevery visit', tagX, tagY + 90, { font: F.bold, size: 10, color: C.ink600, width: tagW, align: 'center', lineGap: 1 });
+// The Gable Tag mark hangs from a string; the string shows through the
+// knocked-out keyhole. On the 64 grid at MARK_W/64 scale, the tag body spans
+// y 5-59 and the keyhole head centers at (32, 29).
+const MARK_W = 128;
+const markX = PAGE_W - M.right - MARK_W + 12;
+const markY = 22;
+const markS = MARK_W / 64;
+doc.moveTo(markX + 32 * markS, 0).lineTo(markX + 32 * markS, markY + 29 * markS).lineWidth(0.8).stroke(C.green200);
+drawMark(markX, markY, MARK_W, { fg: C.paper, ring: C.brass });
+text(`${checklistItemCount} checks on every visit`, markX, markY + 59 * markS + 10, { font: F.bold, size: 10, color: C.green200, width: MARK_W, align: 'center' });
 
-const bandTextW = tagX - M.left - 28;
-text(SITE.name, M.left, 46, { font: F.bold, size: 9.5, color: C.green200, width: bandTextW });
+const bandTextW = markX - M.left - 24;
+text(`${SITE.name}  |  ${SITE.domain}`, M.left, 46, { font: F.bold, size: 9.5, color: C.green200, width: bandTextW });
 text('The Austin Home Watch Checklist', M.left, 66, { font: F.display, size: 30, color: C.paper, width: bandTextW, lineGap: -7 });
 text(
   `The ${checklistItemCount} checks a home watch visit runs, inside and out, with the Texas reason behind the riskiest ones.`,
@@ -313,11 +316,11 @@ for (let i = range.start; i < range.start + range.count; i += 1) {
   doc.page.margins.bottom = 0;
   const fy = PAGE_H - 40;
   doc.moveTo(M.left, fy - 8).lineTo(PAGE_W - M.right, fy - 8).lineWidth(0.5).stroke(C.stock400);
-  doc.font(F.body).fontSize(8.5).fillColor(C.ink500).text(`${SITE.name}  |  ${SITE.domain}  |  The Austin Home Watch Checklist`, M.left, fy, {
-    width: CONTENT_W - 60,
+  doc.font(F.body).fontSize(8.5).fillColor(C.ink500).text(`${SITE.name} - ${SITE.domain}`, M.left, fy, {
+    width: CONTENT_W - 90,
     lineBreak: false,
   });
-  doc.text(`${i + 1} of ${range.count}`, PAGE_W - M.right - 60, fy, { width: 60, align: 'right', lineBreak: false });
+  doc.text(`Page ${i + 1} of ${range.count}`, PAGE_W - M.right - 90, fy, { width: 90, align: 'right', lineBreak: false });
   doc.page.margins.bottom = savedBottom;
 }
 

@@ -20,7 +20,7 @@ const FROM = { email: "forms@contact.austinmanaged.com", name: "Austin Managed H
 const NOTIFY_TO = ["nick@hayghe.io"];
 const OWNER_REPLY = "nick@austinmanaged.com";
 const ALLOWED_ORIGINS = ["https://austinmanaged.com", "https://www.austinmanaged.com"];
-const CHECKLIST_URL = "https://austinmanaged.com/learn/leaving-your-house-empty-checklist/";
+const CHECKLIST_PDF_URL = "https://austinmanaged.com/downloads/empty-house-checklist.pdf";
 
 const SUBJECTS = {
   consult: (d) => `New consult request: ${d.name || "unknown"} (${d.city || "city not given"})`,
@@ -48,8 +48,8 @@ const CONFIRMATIONS = {
     body: () => [
       "Hi,",
       "",
-      "Here is the checklist you asked for, the same one our partners work through before a house sits empty:",
-      CHECKLIST_URL,
+      "Here is the checklist you asked for, the same one our partners work through before a house sits empty. It is a printable PDF:",
+      CHECKLIST_PDF_URL,
       "",
       "If you would rather have someone local run through it in person on a schedule, a free consult is the first step and there is no charge for it.",
       "",
