@@ -48,7 +48,8 @@ const CONFIRMATIONS = {
     body: () => [
       "Hi,",
       "",
-      "Here is the checklist you asked for, the same one our partners work through before a house sits empty. It is a printable PDF:",
+      "Here is the checklist you asked for, the same one our partners work through before a house sits empty. Your checklist is attached to this email as a PDF, so you can print it and tick items off by hand.",
+      "You can also download it here:",
       CHECKLIST_PDF_URL,
       "",
       "If you would rather have someone local run through it in person on a schedule, a free consult is the first step and there is no charge for it.",
@@ -93,7 +94,7 @@ function corsHeaders(request) {
   };
 }
 
-async function sendEmail(env, { to, subject, text, replyTo }) {
+async function sendEmail(env, { to, subject, text, replyTo, attachments }) {
   const res = await fetch("https://api.smtp2go.com/v3/email/send", {
     method: "POST",
     headers: {
@@ -106,6 +107,7 @@ async function sendEmail(env, { to, subject, text, replyTo }) {
       subject,
       text_body: text,
       ...(replyTo ? { custom_headers: [{ header: "Reply-To", value: replyTo }] } : {}),
+      ...(attachments && attachments.length ? { attachments } : {}),
     }),
   });
   const data = await res.json().catch(() => ({}));
@@ -113,6 +115,28 @@ async function sendEmail(env, { to, subject, text, replyTo }) {
     throw new Error(`SMTP2GO send failed: ${res.status} ${JSON.stringify(data).slice(0, 300)}`);
   }
   return data;
+}
+
+function arrayBufferToBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = "";
+  const chunkSize = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunkSize));
+  }
+  return btoa(binary);
+}
+
+async function fetchChecklistPdfAttachment() {
+  try {
+    const res = await fetch(CHECKLIST_PDF_URL);
+    if (!res.ok) return null;
+    const buf = await res.arrayBuffer();
+    if (!buf || buf.byteLength === 0) return null;
+    return [{ filename: "empty-house-checklist.pdf", fileblob: arrayBufferToBase64(buf), mimetype: "application/pdf" }];
+  } catch {
+    return null;
+  }
 }
 
 function notificationBody(type, d) {
@@ -186,11 +210,13 @@ export default {
         replyTo: email,
       });
       const conf = CONFIRMATIONS[type];
+      const attachments = type === "checklist" ? await fetchChecklistPdfAttachment() : null;
       await sendEmail(env, {
         to: [email],
         subject: conf.subject,
         text: conf.body(data),
         replyTo: OWNER_REPLY,
+        ...(attachments ? { attachments } : {}),
       });
     } catch (err) {
       console.error(String(err));
