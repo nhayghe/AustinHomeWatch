@@ -18,7 +18,7 @@
 
 const FROM = { email: "forms@contact.austinmanaged.com", name: "Austin Managed Home Watch" };
 const NOTIFY_TO = ["nick@hayghe.io"];
-const OWNER_REPLY = "nick@hayghe.io";
+const OWNER_REPLY = "nick@austinmanaged.com";
 const ALLOWED_ORIGINS = ["https://austinmanaged.com", "https://www.austinmanaged.com"];
 const CHECKLIST_URL = "https://austinmanaged.com/learn/leaving-your-house-empty-checklist/";
 
